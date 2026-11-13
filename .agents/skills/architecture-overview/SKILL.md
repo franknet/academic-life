@@ -30,7 +30,8 @@ The Dependency Rule: **Domain is independent of all outer layers.** Data and Pre
 ```
 lib/
 ├── di/
-│   └── dependecies_manager.dart     # Central GetIt dependency registration
+│   ├── dependecies_manager.dart     # DependenciesManager singleton (initializes core & feature DIs)
+│   └── disciplines_di.dart          # DisciplinesDI feature registration (DataSources, Repos, UseCases, BLoCs)
 ├── core/
 │   ├── networking/http_client.dart  # HttpClient abstraction + HttpClientDio
 │   └── extensions/widget_extensions.dart # Flutter widget extensions
@@ -55,12 +56,12 @@ lib/
         │   └── repository_impl.dart       # Implements DisciplinesRepository
         └── presentation/            # User Interface & State Management
             ├── bloc/
-            │   ├── discipline/      # Single discipline form & state
+            │   ├── discipline/      # Single discipline form & state (receives usecase)
             │   │   ├── discipline_event.dart
             │   │   ├── discipline_state.dart
             │   │   ├── discipline_bloc.dart
             │   │   └── discipline_selectors.dart
-            │   └── disciplines/     # Disciplines listing
+            │   └── disciplines/     # Disciplines listing (receives usecase)
             │       ├── disciplines_event.dart
             │       ├── disciplines_state.dart
             │       └── disciplines_bloc.dart
@@ -79,5 +80,6 @@ lib/
 
 - **Languages**: Brazilian Portuguese (`pt-BR`) for user-visible UI labels. English for code, class names, files, and comments.
 - **Styling**: Always use tokens from `AppTextStyle` and extension methods from `widget_extensions.dart` (`.withPadding()`, `.safeArea()`, `.expanded()`, `.centered()`).
-- **Dependency Injection**: Registered centrally in `lib/di/dependecies_manager.dart` using `DependenciesManager`.
-- **Navigation**: Registered in `lib/main_navigation.dart` via GoRouter with `BlocProvider` configured at route level.
+- **BLoCs**: Must receive use cases via constructor injection. Every event handler must call `emit()`.
+- **Dependency Injection**: Each feature defines its own DI module (`lib/di/<feature>_di.dart`) with `static void register(GetIt getIt)`. Registered centrally via `DependenciesManager.instance.init()`.
+- **Navigation**: Registered in `lib/main_navigation.dart` via GoRouter with `BlocProvider` configured at route level resolving BLoCs through `DependenciesManager.instance.get<T>()`.

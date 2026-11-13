@@ -16,20 +16,21 @@ Run this workflow whenever adding a new feature or module to the Academic Life p
 ## Step 2: Generate Layers (In Order)
 1. **Domain**:
    - `lib/features/<name>/domain/entities/<name>_entity.dart`
-   - `lib/features/<name>/domain/repositories/<name>_repository.dart`
+   - `lib/features/<name>/domain/repository.dart`
    - `lib/features/<name>/domain/usecases/`
 2. **Data**:
    - `lib/features/<name>/data/models/<name>_model.dart`
-   - `lib/features/<name>/data/datasources/`
-   - `lib/features/<name>/data/repositories/<name>_repository_impl.dart`
+   - `lib/features/<name>/data/datasources/<name>_api.dart`
+   - `lib/features/<name>/data/repository_impl.dart`
 3. **Presentation**:
-   - `lib/features/<name>/presentation/bloc/<name>/<name>_{event,state,bloc,selectors}.dart`
+   - `lib/features/<name>/presentation/bloc/<name>/<name>_{event,state,bloc,selectors}.dart` (BLoCs receive use cases via constructor injection)
    - `lib/features/<name>/presentation/components/`
    - `lib/features/<name>/presentation/pages/`
 
 ## Step 3: Registration
-- Register dependencies in `lib/core/di/`
-- Add route to `MainNavigation` and `mainRouter` in `lib/main_navigation.dart` with `BlocProvider` at route level
+- Create feature DI module in `lib/di/<name>_di.dart`
+- Register `<Name>DI.register(_getIt)` in `DependenciesManager.init()` (`lib/di/dependecies_manager.dart`)
+- Add route to `MainNavigation` and `mainRouter` in `lib/main_navigation.dart` with `BlocProvider` resolving via `DependenciesManager.instance.get<<Name>Bloc>()`
 
 ## Step 4: Verification
 - Run `flutter analyze`

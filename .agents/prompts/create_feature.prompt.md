@@ -72,22 +72,32 @@ Execute the implementation in strict Clean Architecture order:
 ### 4. Wire Up & Register
 
 1. **Dependency Injection**:
-   - Register data source, repository implementation, use cases, and BLoC in `lib/di/dependecies_manager.dart`:
+   - Create feature DI module in `lib/di/<feature_name>_di.dart`:
      ```dart
-     // Data Source
-     _getIt.registerLazySingleton<<FeatureName>Api>(
-       () => <FeatureName>Api(client: _getIt<HttpClient>()),
-     );
-     // Repository
-     _getIt.registerLazySingleton<<FeatureName>Repository>(
-       () => <FeatureName>RepositoryImpl(<featureName>Api: _getIt<<FeatureName>Api>()),
-     );
-     // Use Cases
-     _getIt.registerLazySingleton<Get<FeatureName>sUseCase>(
-       () => Get<FeatureName>sUseCase(repository: _getIt<<FeatureName>Repository>()),
-     );
-     // BLoCs
-     _getIt.registerFactory<<FeatureName>Bloc>(() => <FeatureName>Bloc());
+     class <FeatureName>DI {
+       static void register(GetIt getIt) {
+         // Data Source
+         getIt.registerLazySingleton<<FeatureName>Api>(
+           () => <FeatureName>Api(client: getIt<HttpClient>()),
+         );
+         // Repository
+         getIt.registerLazySingleton<<FeatureName>Repository>(
+           () => <FeatureName>RepositoryImpl(<featureName>Api: getIt<<FeatureName>Api>()),
+         );
+         // Use Cases
+         getIt.registerLazySingleton<Get<FeatureName>sUseCase>(
+           () => Get<FeatureName>sUseCase(repository: getIt<<FeatureName>Repository>()),
+         );
+         // BLoCs (with injected use cases)
+         getIt.registerFactory<<FeatureName>Bloc>(
+           () => <FeatureName>Bloc(useCase: getIt<Get<FeatureName>sUseCase>()),
+         );
+       }
+     }
+     ```
+   - Register in `DependenciesManager.init()` (`lib/di/dependecies_manager.dart`):
+     ```dart
+     <FeatureName>DI.register(_getIt);
      ```
 2. **Navigation**:
    - Add route constant in `MainNavigation` (`lib/main_navigation.dart`).
@@ -96,7 +106,7 @@ Execute the implementation in strict Clean Architecture order:
      GoRoute(
        path: MainNavigation.<featureRoute>,
        builder: (context, state) => BlocProvider(
-         create: (context) => DependenciesManager.get<<FeatureName>Bloc>(),
+         create: (context) => DependenciesManager.instance.get<<FeatureName>Bloc>(),
          child: const <FeatureName>Page(),
        ),
      ),

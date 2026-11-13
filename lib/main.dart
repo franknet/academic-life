@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  DependenciesManager.init();
+  DependenciesManager.instance.init();
   runApp(const MyApp());
 }
 

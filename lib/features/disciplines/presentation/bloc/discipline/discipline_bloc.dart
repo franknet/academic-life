@@ -1,11 +1,14 @@
 import 'package:academic_life/features/disciplines/domain/entities/grade_entity.dart';
+import 'package:academic_life/features/disciplines/domain/usecases/get_disciplines_use_case.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_event.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
-  DisciplineBloc()
+  final GetDisciplinesUseCase getDisciplinesUseCase;
+
+  DisciplineBloc({required this.getDisciplinesUseCase})
     : super(
         DisciplinePageState(
           status: DisciplinePageStatus.initial,

@@ -1,0 +1,35 @@
+// Template: Feature DI Registration
+// Path: lib/di/{{feature}}_di.dart
+
+import 'package:get_it/get_it.dart';
+import 'package:academic_life/core/networking/http_client.dart';
+import 'package:academic_life/features/{{feature}}/data/datasources/{{feature}}_api.dart';
+import 'package:academic_life/features/{{feature}}/data/repository_impl.dart';
+import 'package:academic_life/features/{{feature}}/domain/repository.dart';
+import 'package:academic_life/features/{{feature}}/domain/usecases/get_{{feature}}s_use_case.dart';
+import 'package:academic_life/features/{{feature}}/presentation/bloc/{{feature}}/{{feature}}_bloc.dart';
+
+class {{Feature}}DI {
+  static void register(GetIt getIt) {
+    // Data Sources
+    getIt.registerLazySingleton<{{Feature}}Api>(
+      () => {{Feature}}Api(client: getIt<HttpClient>()),
+    );
+
+    // Repositories
+    getIt.registerLazySingleton<{{Feature}}Repository>(
+      () => {{Feature}}RepositoryImpl({{feature}}Api: getIt<{{Feature}}Api>()),
+    );
+
+    // Use Cases
+    getIt.registerLazySingleton<Get{{Feature}}sUseCase>(
+      () => Get{{Feature}}sUseCase(repository: getIt<{{Feature}}Repository>()),
+    );
+
+    // BLoCs
+    getIt.registerFactory<{{Feature}}Bloc>(
+      () => {{Feature}}Bloc(useCase: getIt<Get{{Feature}}sUseCase>()),
+    );
+  }
+}
+

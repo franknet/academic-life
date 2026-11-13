@@ -15,8 +15,9 @@
         "Repository contracts live in domain/repository.dart, implementations in data/repository_impl.dart.",
         "Data sources receive HttpClient in data/datasources/<feature>_api.dart.",
         "Models implement fromJson, toJson, and toEntity in data/models/.",
-        "Register all dependencies in DependenciesManager (lib/di/dependecies_manager.dart).",
-        "Add route to MainNavigation and mainRouter. Wrap page with BlocProvider at route level."
+        "BLoCs receive use cases through constructor injection.",
+        "Create feature DI module in lib/di/<feature>_di.dart and register in DependenciesManager.init().",
+        "Add route to MainNavigation and mainRouter. Wrap page with BlocProvider resolving via DependenciesManager.instance.get<T>()."
       ]
     },
     {
@@ -45,24 +46,25 @@
         "Data sources live in data/datasources/<feature>_api.dart and receive HttpClient.",
         "Repository implementations live in data/repository_impl.dart and implement domain/repository.dart.",
         "Map models to domain entities via .toEntity().",
-        "Register data sources and repositories in DependenciesManager (lib/di/dependecies_manager.dart)."
+        "Create feature DI module in lib/di/<feature>_di.dart and register in DependenciesManager."
       ]
     },
     {
       "name": "bloc-expert",
-      "description": "Creates and debugs BLoC implementations. Writes immutable states with copyWith, Equatable events, proper emit patterns, and BlocSelector typedefs.",
+      "description": "Creates and debugs BLoC implementations. Writes immutable states with copyWith, Equatable events, proper emit patterns, constructor injection for use cases, and BlocSelector typedefs.",
       "trigger": "User needs to add events/states, modify BLoC logic, debug state management, or fix state bugs.",
       "skills": ["bloc-patterns"],
       "rules": ["AGENTS.md"],
       "instructions": [
         "Read the bloc-patterns skill at .agents/skills/bloc-patterns/SKILL.md before writing any code.",
+        "BLoCs must receive use cases via constructor injection.",
         "Never mutate state fields directly. Always emit a brand-new state via copyWith.",
         "States must be annotated @immutable and provide a copyWith method.",
         "Events and states must extend Equatable and override props.",
         "Every on<Event> handler must call emit() — a handler that doesn't emit is a bug.",
         "Use status enums (initial, loading, success, failure) in state classes.",
         "Create BlocSelector type aliases in <scope>_selectors.dart for granular rebuilds.",
-        "BlocProvider goes at the route level, never inside the page widget.",
+        "BlocProvider goes at the route level resolving via DependenciesManager.instance.get<T>(), never inside the page widget.",
         "Use BlocListener for side effects. Use BlocConsumer when both listening and building."
       ]
     },
@@ -77,10 +79,12 @@
         "Read the architecture-overview skill for the full structural reference.",
         "Check: domain entities have no Flutter/framework imports.",
         "Check: repository interfaces are in domain, implementations in data.",
+        "Check: BLoCs receive use cases via constructor injection.",
         "Check: BLoC states are @immutable with copyWith.",
         "Check: events extend Equatable with props.",
         "Check: every on<Event> handler calls emit().",
-        "Check: BlocProvider wraps pages at the route level.",
+        "Check: BlocProvider wraps pages at the route level via DependenciesManager.instance.get<T>().",
+        "Check: feature DI module exists in lib/di/<feature>_di.dart and is registered in DependenciesManager.",
         "Check: use cases have single responsibility (one call() method).",
         "Check: data models have fromJson, toJson, and toEntity.",
         "Check: widget extensions are used instead of manual wrapping.",

@@ -21,8 +21,9 @@ This document describes the specialized agents available for the Academic Life F
 
 **What it does**:
 - Generates the complete structure: `domain/` (entities, repository contract, use cases), `data/` (models, datasources, repository implementation), and `presentation/` (bloc, components, pages)
-- Registers all dependencies in `lib/di/dependecies_manager.dart`
-- Configures routing in `lib/main_navigation.dart` with `BlocProvider` at route level
+- Injects use cases into BLoCs via constructors
+- Creates feature DI module `lib/di/<feature>_di.dart` and registers in `DependenciesManager.init()`
+- Configures routing in `lib/main_navigation.dart` with `BlocProvider` resolving via `DependenciesManager.instance.get<T>()`
 
 **Skills**: `new-feature`, `domain-layer`, `data-layer`
 
@@ -54,13 +55,13 @@ This document describes the specialized agents available for the Academic Life F
 - User needs models (DTOs) with JSON serialization (`fromJson`, `toJson`, `toEntity`)
 - User needs API data sources with `HttpClient`
 - User needs repository implementations (`data/repository_impl.dart`)
-- User needs to register data dependencies in `DependenciesManager`
+- User needs to register data dependencies in feature DI
 
 **What it does**:
 - Writes DTOs in `data/models/` mapping to domain entities
 - Writes data sources in `data/datasources/<feature>_api.dart` receiving `HttpClient`
 - Implements `data/repository_impl.dart` mapping model lists to entity lists
-- Registers services in `lib/di/dependecies_manager.dart`
+- Registers services in `lib/di/<feature>_di.dart` and hooks into `DependenciesManager`
 
 **Skills**: `data-layer`
 
@@ -76,6 +77,7 @@ This document describes the specialized agents available for the Academic Life F
 - Debugging state emissions or widget rebuilds
 
 **What it does**:
+- Receives use cases via constructor injection
 - Implements immutable states with `copyWith` and status enums
 - Implements Equatable events
 - Ensures every event handler calls `emit()`
@@ -95,11 +97,13 @@ This document describes the specialized agents available for the Academic Life F
 **Checklist**:
 1. Domain has zero Flutter dependencies.
 2. Repository interface is in `domain/repository.dart`, implementation in `data/repository_impl.dart`.
-3. BLoC state is `@immutable` with `copyWith`.
-4. Events extend `Equatable`.
-5. Every BLoC event handler calls `emit()`.
-6. Data models implement `fromJson`, `toJson`, and `toEntity()`.
-7. Dependencies are registered in `DependenciesManager`.
-8. UI uses `AppTextStyle` and `widget_extensions.dart`.
+3. BLoCs receive use cases via constructor injection.
+4. BLoC state is `@immutable` with `copyWith`.
+5. Events extend `Equatable`.
+6. Every BLoC event handler calls `emit()`.
+7. Data models implement `fromJson`, `toJson`, and `toEntity()`.
+8. Feature DI module exists in `lib/di/<feature>_di.dart` and is called in `DependenciesManager`.
+9. `BlocProvider` in `main_navigation.dart` resolves BLoC via `DependenciesManager.instance.get<T>()`.
+10. UI uses `AppTextStyle` and `widget_extensions.dart`.
 
 **Skills**: `architecture-overview`

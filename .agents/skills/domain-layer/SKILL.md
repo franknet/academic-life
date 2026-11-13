@@ -145,13 +145,15 @@ class GetDisciplinesUseCase {
 
 ## 4. Dependency Injection Registration
 
-Use cases are registered in `lib/di/dependecies_manager.dart`:
+Use cases are registered in the feature DI module `lib/di/<feature>_di.dart`:
 
 ```dart
-_getIt.registerLazySingleton<GetDisciplinesUseCase>(
-  () => GetDisciplinesUseCase(repository: _getIt<DisciplinesRepository>()),
+getIt.registerLazySingleton<GetDisciplinesUseCase>(
+  () => GetDisciplinesUseCase(repository: getIt<DisciplinesRepository>()),
 );
 ```
+
+And initialized via `DependenciesManager.instance.init()` in `lib/di/dependecies_manager.dart`.
 
 ---
 

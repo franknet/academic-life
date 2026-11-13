@@ -148,7 +148,13 @@ class DisciplineRepositoryImpl implements DisciplinesRepository {
 ### 3a. BLoC Triplet (`bloc/<scope>/`)
 - `<scope>_event.dart`: Events extend `Equatable`.
 - `<scope>_state.dart`: Immutable state with `copyWith` and status enum.
-- `<scope>_bloc.dart`: Handles events with `emit()`.
+- `<scope>_bloc.dart`: Handles events with `emit()`, receives use cases via constructor injection:
+  ```dart
+  class DisciplinesBloc extends Bloc<DisciplinesEvent, DisciplinesState> {
+    final GetDisciplinesUseCase useCase;
+    DisciplinesBloc({required this.useCase}) : super(DisciplinesInitialState());
+  }
+  ```
 - `<scope>_selectors.dart`: Typedefs for `BlocSelector`.
 
 ### 3b. Pages & Components
@@ -160,26 +166,49 @@ class DisciplineRepositoryImpl implements DisciplinesRepository {
 
 ## Step 4: Dependency Injection & Routing
 
-### 4a. Register in `lib/di/dependecies_manager.dart`:
+### 4a. Create Feature DI module (`lib/di/<feature>_di.dart`):
 ```dart
-// Data Sources
-_getIt.registerLazySingleton<DisciplinesApi>(
-  () => DisciplinesApi(client: _getIt<HttpClient>()),
-);
+class DisciplinesDI {
+  static void register(GetIt getIt) {
+    // Data Sources
+    getIt.registerLazySingleton<DisciplinesApi>(
+      () => DisciplinesApi(client: getIt<HttpClient>()),
+    );
 
-// Repositories
-_getIt.registerLazySingleton<DisciplinesRepository>(
-  () => DisciplineRepositoryImpl(disciplinesApi: _getIt<DisciplinesApi>()),
-);
+    // Repositories
+    getIt.registerLazySingleton<DisciplinesRepository>(
+      () => DisciplineRepositoryImpl(disciplinesApi: getIt<DisciplinesApi>()),
+    );
 
-// Use Cases
-_getIt.registerLazySingleton<GetDisciplinesUseCase>(
-  () => GetDisciplinesUseCase(repository: _getIt<DisciplinesRepository>()),
-);
+    // Use Cases
+    getIt.registerLazySingleton<GetDisciplinesUseCase>(
+      () => GetDisciplinesUseCase(repository: getIt<DisciplinesRepository>()),
+    );
 
-// BLoCs
-_getIt.registerFactory<DisciplinesBloc>(() => DisciplinesBloc());
+    // BLoCs
+    getIt.registerFactory<DisciplinesBloc>(
+      () => DisciplinesBloc(useCase: getIt<GetDisciplinesUseCase>()),
+    );
+  }
+}
+```
+
+Register it in `DependenciesManager` (`lib/di/dependecies_manager.dart`):
+```dart
+void init() {
+  _getIt.registerLazySingleton<HttpClient>(() => HttpClientDio());
+  DisciplinesDI.register(_getIt);
+}
 ```
 
 ### 4b. Wire into GoRouter (`lib/main_navigation.dart`):
-Wrap page with `BlocProvider` at route level.
+Wrap page with `BlocProvider` at route level using `DependenciesManager.instance.get<T>()`:
+```dart
+GoRoute(
+  path: MainNavigation.disciplines,
+  builder: (context, state) => BlocProvider(
+    create: (context) => DependenciesManager.instance.get<DisciplinesBloc>(),
+    child: const DisciplinesPage(),
+  ),
+),
+```
