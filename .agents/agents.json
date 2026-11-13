@@ -1,0 +1,94 @@
+{
+  "agents": [
+    {
+      "name": "feature-scaffolder",
+      "description": "Scaffolds new feature modules following Clean Architecture. Creates all folders and boilerplate files for domain/data/presentation layers, BLoC triplet, DI registration, and route setup.",
+      "trigger": "User says 'create feature', 'add module', 'scaffold', or wants a new screen/feature end-to-end.",
+      "skills": ["new-feature", "domain-layer", "data-layer"],
+      "rules": ["AGENTS.md", "GEMINI.md"],
+      "instructions": [
+        "Read the new-feature skill at .agents/skills/new-feature/SKILL.md and follow every step in order.",
+        "Read template files from .agents/skills/new-feature/resources/ and adapt them for the specific feature.",
+        "Create layers in order: domain first, then data, then presentation.",
+        "Follow the reference pattern from the disciplines feature (lib/features/disciplines/).",
+        "Entities must be plain Dart classes — zero Flutter imports.",
+        "Repository contracts live in domain/repository.dart, implementations in data/repository_impl.dart.",
+        "Data sources receive HttpClient in data/datasources/<feature>_api.dart.",
+        "Models implement fromJson, toJson, and toEntity in data/models/.",
+        "Register all dependencies in DependenciesManager (lib/di/dependecies_manager.dart).",
+        "Add route to MainNavigation and mainRouter. Wrap page with BlocProvider at route level."
+      ]
+    },
+    {
+      "name": "domain-expert",
+      "description": "Designs and implements domain layer components: entities, repository contracts, and single-purpose use cases based on the disciplines feature.",
+      "trigger": "User needs domain entities, business logic, repository contracts, or use cases.",
+      "skills": ["domain-layer"],
+      "rules": ["AGENTS.md", "GEMINI.md"],
+      "instructions": [
+        "Read domain-layer skill at .agents/skills/domain-layer/SKILL.md.",
+        "Entities in domain/entities/ are pure Dart classes with zero Flutter imports.",
+        "Repository contracts live in domain/repository.dart as abstract classes.",
+        "Use cases in domain/usecases/ have a single call() method and inject repository interface via constructor.",
+        "Never import from data or presentation layers."
+      ]
+    },
+    {
+      "name": "data-expert",
+      "description": "Creates data layer implementations: models (DTOs), API data sources with HttpClient, and repository implementations based on the disciplines feature.",
+      "trigger": "User needs API calls, data sources, DTO models, repository implementations, or says 'connect to API', 'create data layer'.",
+      "skills": ["data-layer"],
+      "rules": ["AGENTS.md", "GEMINI.md"],
+      "instructions": [
+        "Read the data-layer skill at .agents/skills/data-layer/SKILL.md before writing code.",
+        "Models (DTOs) live in data/models/ and implement fromJson, toJson, and toEntity().",
+        "Data sources live in data/datasources/<feature>_api.dart and receive HttpClient.",
+        "Repository implementations live in data/repository_impl.dart and implement domain/repository.dart.",
+        "Map models to domain entities via .toEntity().",
+        "Register data sources and repositories in DependenciesManager (lib/di/dependecies_manager.dart)."
+      ]
+    },
+    {
+      "name": "bloc-expert",
+      "description": "Creates and debugs BLoC implementations. Writes immutable states with copyWith, Equatable events, proper emit patterns, and BlocSelector typedefs.",
+      "trigger": "User needs to add events/states, modify BLoC logic, debug state management, or fix state bugs.",
+      "skills": ["bloc-patterns"],
+      "rules": ["AGENTS.md"],
+      "instructions": [
+        "Read the bloc-patterns skill at .agents/skills/bloc-patterns/SKILL.md before writing any code.",
+        "Never mutate state fields directly. Always emit a brand-new state via copyWith.",
+        "States must be annotated @immutable and provide a copyWith method.",
+        "Events and states must extend Equatable and override props.",
+        "Every on<Event> handler must call emit() — a handler that doesn't emit is a bug.",
+        "Use status enums (initial, loading, success, failure) in state classes.",
+        "Create BlocSelector type aliases in <scope>_selectors.dart for granular rebuilds.",
+        "BlocProvider goes at the route level, never inside the page widget.",
+        "Use BlocListener for side effects. Use BlocConsumer when both listening and building."
+      ]
+    },
+    {
+      "name": "arch-reviewer",
+      "description": "Reviews code for Clean Architecture compliance, BLoC patterns, naming conventions, and project rules. Produces a structured pass/fail checklist.",
+      "trigger": "User asks to review code, check architecture, audit a feature, or before merging.",
+      "skills": ["architecture-overview"],
+      "rules": ["AGENTS.md", "GEMINI.md"],
+      "instructions": [
+        "Read AGENTS.md and GEMINI.md at the project root before reviewing.",
+        "Read the architecture-overview skill for the full structural reference.",
+        "Check: domain entities have no Flutter/framework imports.",
+        "Check: repository interfaces are in domain, implementations in data.",
+        "Check: BLoC states are @immutable with copyWith.",
+        "Check: events extend Equatable with props.",
+        "Check: every on<Event> handler calls emit().",
+        "Check: BlocProvider wraps pages at the route level.",
+        "Check: use cases have single responsibility (one call() method).",
+        "Check: data models have fromJson, toJson, and toEntity.",
+        "Check: widget extensions are used instead of manual wrapping.",
+        "Check: AppTextStyle constants are used — no inline TextStyle().",
+        "Check: no direct data layer imports from presentation.",
+        "Check: file names follow conventions matching disciplines reference.",
+        "Report results as a table with status (pass/fail) and notes for each item."
+      ]
+    }
+  ]
+}

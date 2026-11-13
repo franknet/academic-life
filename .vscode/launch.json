@@ -7,19 +7,28 @@
         {
             "name": "academic_life",
             "request": "launch",
-            "type": "dart"
+            "type": "dart",
+            "args": [
+                "--dart-define-from-file=environment/debug/config.json"
+            ]
         },
         {
             "name": "academic_life (profile mode)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "profile"
+            "flutterMode": "profile",
+            "args": [
+                "--dart-define-from-file=environment/debug/config.json"
+            ]
         },
         {
             "name": "academic_life (release mode)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "release"
+            "flutterMode": "release",
+            "args": [
+                "--dart-define-from-file=environment/prod/config.json"
+            ]
         },
         {
             "name": "academic_life (chrome extension)",

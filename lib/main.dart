@@ -1,9 +1,11 @@
+import 'package:academic_life/di/dependecies_manager.dart';
 import 'package:academic_life/main_navigation.dart';
 import 'package:academic_life/ui/main_theme.dart';
 import 'package:flutter/material.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  DependenciesManager.init();
   runApp(const MyApp());
 }
 

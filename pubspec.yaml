@@ -36,7 +36,8 @@ dependencies:
   get_it:  # Dependency injection
   equatable: # Value equality
   dartz: # Functional programming
-  
+  drift: # Reactive relational database
+
 
 
   # The following adds the Cupertino Icons font to your application.

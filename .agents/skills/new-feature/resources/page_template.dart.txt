@@ -1,0 +1,66 @@
+// Template: Page with BLoC Integration
+// Path: lib/features/{{feature}}/presentation/pages/{{feature}}s_page.dart
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/ui/styles/text_styles.dart';
+import 'package:academic_life/features/{{feature}}/presentation/bloc/{{feature}}/{{feature}}_bloc.dart';
+import 'package:academic_life/features/{{feature}}/presentation/bloc/{{feature}}/{{feature}}_event.dart';
+import 'package:academic_life/features/{{feature}}/presentation/bloc/{{feature}}/{{feature}}_state.dart';
+
+class {{Feature}}sPage extends StatefulWidget {
+  const {{Feature}}sPage({super.key});
+
+  @override
+  State<{{Feature}}sPage> createState() => _{{Feature}}sPageState();
+}
+
+class _{{Feature}}sPageState extends State<{{Feature}}sPage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<{{Feature}}Bloc>().add({{Feature}}FetchEvent());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('{{Feature}}s'),
+      ),
+      body: BlocConsumer<{{Feature}}Bloc, {{Feature}}State>(
+        listener: (context, state) {
+          if (state.status == {{Feature}}Status.error && state.errorMessage != null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.errorMessage!)),
+            );
+          }
+        },
+        builder: (context, state) {
+          if (state.status == {{Feature}}Status.loading) {
+            return const CircularProgressIndicator().centered();
+          }
+
+          if (state.items.isEmpty) {
+            return const Text(
+              'Nenhum item encontrado',
+              style: AppTextStyle.normal16,
+            ).centered();
+          }
+
+          return ListView.builder(
+            itemCount: state.items.length,
+            itemBuilder: (context, index) {
+              final item = state.items[index];
+              return ListTile(
+                title: Text(item.id, style: AppTextStyle.bold16),
+              );
+            },
+          );
+        },
+      ).safeArea(),
+    );
+  }
+}
+

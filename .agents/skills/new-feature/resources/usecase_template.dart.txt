@@ -1,0 +1,18 @@
+// Template: UseCase
+// Path: lib/features/{{feature}}/domain/usecases/get_{{feature}}s_usecase.dart
+
+import 'package:dartz/dartz.dart';
+import 'package:academic_life/core/error/failure.dart';
+import 'package:academic_life/features/{{feature}}/domain/entities/{{entity}}_entity.dart';
+import 'package:academic_life/features/{{feature}}/domain/repositories/{{feature}}_repository.dart';
+
+class Get{{Feature}}sUseCase {
+  final {{Feature}}Repository repository;
+
+  Get{{Feature}}sUseCase(this.repository);
+
+  Future<Either<Failure, List<{{Entity}}Entity>>> call() {
+    return repository.getAll();
+  }
+}
+

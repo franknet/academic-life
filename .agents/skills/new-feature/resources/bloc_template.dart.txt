@@ -1,0 +1,91 @@
+// Template: BLoC Triplet Reference (Event, State, Bloc, Selectors)
+// Path: lib/features/{{feature}}/presentation/bloc/{{feature}}/
+
+// ==========================================
+// 1. {{feature}}_event.dart
+// ==========================================
+import 'package:equatable/equatable.dart';
+
+abstract class {{Feature}}Event extends Equatable {
+  const {{Feature}}Event();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class {{Feature}}FetchEvent extends {{Feature}}Event {}
+
+// ==========================================
+// 2. {{feature}}_state.dart
+// ==========================================
+import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
+import 'package:academic_life/features/{{feature}}/domain/entities/{{entity}}_entity.dart';
+
+enum {{Feature}}Status { initial, loading, loaded, error }
+
+@immutable
+class {{Feature}}State extends Equatable {
+  final {{Feature}}Status status;
+  final List<{{Entity}}Entity> items;
+  final String? errorMessage;
+
+  const {{Feature}}State({
+    this.status = {{Feature}}Status.initial,
+    this.items = const [],
+    this.errorMessage,
+  });
+
+  {{Feature}}State copyWith({
+    {{Feature}}Status? status,
+    List<{{Entity}}Entity>? items,
+    String? errorMessage,
+  }) {
+    return {{Feature}}State(
+      status: status ?? this.status,
+      items: items ?? this.items,
+      errorMessage: errorMessage ?? this.errorMessage,
+    );
+  }
+
+  @override
+  List<Object?> get props => [status, items, errorMessage];
+}
+
+// ==========================================
+// 3. {{feature}}_bloc.dart
+// ==========================================
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:academic_life/features/{{feature}}/domain/usecases/get_{{feature}}s_usecase.dart';
+import '{{feature}}_event.dart';
+import '{{feature}}_state.dart';
+
+class {{Feature}}Bloc extends Bloc<{{Feature}}Event, {{Feature}}State> {
+  final Get{{Feature}}sUseCase _get{{Feature}}sUseCase;
+
+  {{Feature}}Bloc({
+    required Get{{Feature}}sUseCase get{{Feature}}sUseCase,
+  })  : _get{{Feature}}sUseCase = get{{Feature}}sUseCase,
+        super(const {{Feature}}State()) {
+    on<{{Feature}}FetchEvent>(_onFetch);
+  }
+
+  Future<void> _onFetch(
+    {{Feature}}FetchEvent event,
+    Emitter<{{Feature}}State> emit,
+  ) async {
+    emit(state.copyWith(status: {{Feature}}Status.loading));
+    final result = await _get{{Feature}}sUseCase();
+    result.fold(
+      (failure) => emit(state.copyWith(
+        status: {{Feature}}Status.error,
+        errorMessage: failure.message,
+      )),
+      (items) => emit(state.copyWith(
+        status: {{Feature}}Status.loaded,
+        items: items,
+      )),
+    );
+  }
+}
+

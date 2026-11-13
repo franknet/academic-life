@@ -1,0 +1,38 @@
+// Template: Model (DTO)
+// Path: lib/features/{{feature}}/data/models/{{feature}}_model.dart
+
+import 'package:academic_life/features/{{feature}}/domain/entities/{{entity}}_entity.dart';
+
+class {{Feature}}Model {
+  final String id;
+  // TODO: Add serializable fields here
+
+  const {{Feature}}Model({
+    required this.id,
+  });
+
+  factory {{Feature}}Model.fromJson(Map<String, dynamic> json) {
+    return {{Feature}}Model(
+      id: json['id'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+    };
+  }
+
+  {{Entity}}Entity toEntity() {
+    return {{Entity}}Entity(
+      id: id,
+    );
+  }
+
+  factory {{Feature}}Model.fromEntity({{Entity}}Entity entity) {
+    return {{Feature}}Model(
+      id: entity.id,
+    );
+  }
+}
+

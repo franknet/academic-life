@@ -1,0 +1,114 @@
+---
+name: create-feature
+description: Custom action prompt to scaffold and implement a complete new feature module in Academic Life following Clean Architecture and BLoC.
+action: prompt
+version: 1.0.0
+---
+
+# Action Prompt: Create New Feature Module
+
+Use this prompt to scaffold and implement a brand new feature in the **Academic Life** project.
+
+## Feature Input Parameters
+
+Before generating code, collect or define the following details:
+- **Feature Name**: `<feature_name>` (e.g., `schedule`, `exam`, `attendance`, `student`) in singular snake_case.
+- **PascalCase Name**: `<FeatureName>` (e.g., `Schedule`, `Exam`, `Attendance`, `Student`).
+- **Entity Attributes**: List of attributes (names, types, required/optional).
+- **Data Source Strategy**: Local DB only (`drift`), Remote API only (`dio`), or Both.
+- **UI Screens Required**: List page, Form/Edit page, Detail page, or all of them.
+
+---
+
+## Execution Steps
+
+Execute the implementation in strict Clean Architecture order:
+
+### 1. Domain Layer (`lib/features/<feature_name>/domain/`)
+
+1. **Entities** (`entities/<feature_name>_entity.dart`):
+   - Pure Dart class with **zero Flutter imports** (`package:flutter` or `dart:ui`).
+   - Match `DisciplineEntity` and `GradeEntity` patterns.
+2. **Repository Contract** (`repository.dart`):
+   - Abstract contract: `abstract class <FeatureName>Repository`.
+   - Methods return domain entities (e.g., `Future<List<<FeatureName>Entity>> get<FeatureName>s();`).
+3. **Use Cases** (`usecases/`):
+   - Single-responsibility class with a `call(...)` method:
+     ```dart
+     class Get<FeatureName>sUseCase {
+       final <FeatureName>Repository repository;
+       Get<FeatureName>sUseCase({required this.repository});
+       Future<List<<FeatureName>Entity>> call() async => repository.get<FeatureName>s();
+     }
+     ```
+
+### 2. Data Layer (`lib/features/<feature_name>/data/`)
+
+1. **Models / DTOs** (`models/<feature_name>_model.dart`):
+   - Match `DisciplineModel` and `GradeModel` patterns.
+   - Implement `fromJson(Map<String, dynamic> json)`, `toJson()`, and `toEntity()`.
+2. **Data Sources** (`datasources/<feature_name>_api.dart`):
+   - Match `DisciplinesApi` pattern: receives `HttpClient client` via constructor injection.
+3. **Repository Implementation** (`repository_impl.dart`):
+   - Class named `<FeatureName>RepositoryImpl implements <FeatureName>Repository`.
+   - Injected with `<FeatureName>Api` and maps models to entities via `.map((m) => m.toEntity()).toList()`.
+
+### 3. Presentation Layer (`lib/features/<feature_name>/presentation/`)
+
+1. **BLoC Triplet** (`bloc/<feature_name>/`):
+   - `<feature_name>_event.dart`: Base event extends `Equatable`. Concrete events override `props`.
+   - `<feature_name>_state.dart`: Marked `@immutable`, extends `Equatable`, implements `copyWith`, and uses a `Status` enum (`initial`, `loading`, `loaded`, `error`).
+   - `<feature_name>_bloc.dart`: Injects use cases, registers `on<Event>` handlers. Every event handler **MUST** call `emit()`.
+   - `<feature_name>_selectors.dart`: Create `typedef` aliases for `BlocSelector` to optimize widget rebuilds.
+2. **Components** (`components/`):
+   - Small, reusable UI widgets.
+   - Use `AppTextStyle` tokens (`ui/styles/text_styles.dart`).
+   - Use `widget_extensions.dart` (`.withPadding()`, `.safeArea()`, `.expanded()`, `.centered()`).
+3. **Pages** (`pages/`):
+   - Full screen routes.
+   - User-facing text must be in **Portuguese (Brazilian)**.
+   - UI side effects (snackbars/navigation) inside `BlocListener`.
+
+### 4. Wire Up & Register
+
+1. **Dependency Injection**:
+   - Register data source, repository implementation, use cases, and BLoC in `lib/di/dependecies_manager.dart`:
+     ```dart
+     // Data Source
+     _getIt.registerLazySingleton<<FeatureName>Api>(
+       () => <FeatureName>Api(client: _getIt<HttpClient>()),
+     );
+     // Repository
+     _getIt.registerLazySingleton<<FeatureName>Repository>(
+       () => <FeatureName>RepositoryImpl(<featureName>Api: _getIt<<FeatureName>Api>()),
+     );
+     // Use Cases
+     _getIt.registerLazySingleton<Get<FeatureName>sUseCase>(
+       () => Get<FeatureName>sUseCase(repository: _getIt<<FeatureName>Repository>()),
+     );
+     // BLoCs
+     _getIt.registerFactory<<FeatureName>Bloc>(() => <FeatureName>Bloc());
+     ```
+2. **Navigation**:
+   - Add route constant in `MainNavigation` (`lib/main_navigation.dart`).
+   - Add `GoRoute` in `mainRouter` wrapping the page widget with `BlocProvider`:
+     ```dart
+     GoRoute(
+       path: MainNavigation.<featureRoute>,
+       builder: (context, state) => BlocProvider(
+         create: (context) => DependenciesManager.get<<FeatureName>Bloc>(),
+         child: const <FeatureName>Page(),
+       ),
+     ),
+     ```
+
+### 5. Validation Checklist
+
+- [ ] Domain has zero Flutter dependencies.
+- [ ] BLoC state is immutable with copyWith and extends Equatable.
+- [ ] No direct state mutations occurred.
+- [ ] All repository calls return `Either<Failure, T>`.
+- [ ] BlocProvider is configured at route level.
+- [ ] User-facing strings are in pt-BR; code & comments in English.
+- [ ] Analyzed and verified with `flutter analyze`.
+

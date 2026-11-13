@@ -1,0 +1,20 @@
+// Template: Domain Entity
+// Path: lib/features/{{feature}}/domain/entities/{{entity}}_entity.dart
+
+class {{Entity}}Entity {
+  final String id;
+  // TODO: Add entity fields here (all final)
+
+  const {{Entity}}Entity({
+    required this.id,
+  });
+
+  {{Entity}}Entity copyWith({
+    String? id,
+  }) {
+    return {{Entity}}Entity(
+      id: id ?? this.id,
+    );
+  }
+}
+

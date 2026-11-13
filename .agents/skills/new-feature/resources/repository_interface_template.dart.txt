@@ -1,0 +1,14 @@
+// Template: Repository Interface
+// Path: lib/features/{{feature}}/domain/repositories/{{feature}}_repository.dart
+
+import 'package:dartz/dartz.dart';
+import 'package:academic_life/core/error/failure.dart';
+import 'package:academic_life/features/{{feature}}/domain/entities/{{entity}}_entity.dart';
+
+abstract class {{Feature}}Repository {
+  Future<Either<Failure, List<{{Entity}}Entity>>> getAll();
+  Future<Either<Failure, {{Entity}}Entity>> getById(String id);
+  Future<Either<Failure, void>> save({{Entity}}Entity item);
+  Future<Either<Failure, void>> delete(String id);
+}
+

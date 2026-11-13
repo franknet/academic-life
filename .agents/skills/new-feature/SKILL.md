@@ -1,0 +1,185 @@
+---
+name: new-feature
+description: >-
+  Use this skill when the user asks to create a new feature, module, or screen
+  for the Academic Life app. Guides the agent through scaffolding all Clean
+  Architecture layers (domain, data, presentation) with the correct folder
+  structure, BLoC triplet, DI registration, and route wiring based on the disciplines feature.
+---
+
+# New Feature Scaffolding — Academic Life
+
+This skill guides you through scaffolding and implementing a feature module matching the reference implementation established in `lib/features/disciplines/`.
+
+---
+
+## Clean Architecture Layers (Strict Order)
+
+Follow this creation order:
+1. **Domain Layer**: Entities → Repository Contract → Use Cases
+2. **Data Layer**: Models (DTOs) → Data Sources (API/Local) → Repository Implementation
+3. **Presentation Layer**: BLoC Triplet → Components → Pages
+4. **Wiring**: Registration in `DependenciesManager` → Route in `MainNavigation` / `mainRouter`
+
+---
+
+## Step 1: Domain Layer (`lib/features/<feature>/domain/`)
+
+### 1a. Entity (`entities/<feature>_entity.dart`)
+Pure Dart class with no Flutter imports.
+```dart
+class DisciplineEntity {
+  final String code;
+  final String name;
+  final String professor;
+  final String semester;
+  final String? color;
+  final List<GradeEntity> grades;
+
+  DisciplineEntity({
+    required this.name,
+    required this.code,
+    required this.professor,
+    required this.semester,
+    this.color,
+    this.grades = const [],
+  });
+}
+```
+
+### 1b. Repository Contract (`repository.dart`)
+Abstract contract placed in `domain/repository.dart`.
+```dart
+abstract class DisciplinesRepository {
+  Future<List<DisciplineEntity>> getDisciplines();
+}
+```
+
+### 1c. Use Cases (`usecases/get_<feature>s_use_case.dart`)
+Single responsibility class with `call()` method.
+```dart
+class GetDisciplinesUseCase {
+  final DisciplinesRepository repository;
+
+  GetDisciplinesUseCase({required this.repository});
+
+  Future<List<DisciplineEntity>> call() async {
+    return repository.getDisciplines();
+  }
+}
+```
+
+---
+
+## Step 2: Data Layer (`lib/features/<feature>/data/`)
+
+### 2a. Models (`models/<feature>_model.dart`)
+Handles `fromJson`, `toJson`, and `.toEntity()`.
+```dart
+class DisciplineModel {
+  final String id;
+  final String name;
+  final List<GradeModel> grades;
+
+  DisciplineModel({
+    required this.id,
+    required this.name,
+    required this.grades,
+  });
+
+  factory DisciplineModel.fromJson(Map<String, dynamic> json) {
+    return DisciplineModel(
+      id: json['id'],
+      name: json['name'],
+      grades: json['grades']
+          .map<GradeModel>((grade) => GradeModel.fromJson(grade))
+          .toList(),
+    );
+  }
+
+  DisciplineEntity toEntity() {
+    return DisciplineEntity(
+      code: id,
+      name: name,
+      professor: "",
+      semester: "",
+      grades: grades.map((grade) => grade.toEntity()).toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {'id': id, 'name': name};
+}
+```
+
+### 2b. Data Sources (`datasources/<feature>_api.dart`)
+Injected with `HttpClient`.
+```dart
+class DisciplinesApi {
+  final HttpClient client;
+
+  DisciplinesApi({required this.client});
+
+  Future<List<DisciplineModel>> getDisciplines() async {
+    return [];
+  }
+}
+```
+
+### 2c. Repository Implementation (`repository_impl.dart`)
+Implements the domain contract, calls datasource, and maps models to entities.
+```dart
+class DisciplineRepositoryImpl implements DisciplinesRepository {
+  final DisciplinesApi disciplinesApi;
+
+  DisciplineRepositoryImpl({required this.disciplinesApi});
+
+  @override
+  Future<List<DisciplineEntity>> getDisciplines() async {
+    final response = await disciplinesApi.getDisciplines();
+    return response.map((discipline) => discipline.toEntity()).toList();
+  }
+}
+```
+
+---
+
+## Step 3: Presentation Layer (`lib/features/<feature>/presentation/`)
+
+### 3a. BLoC Triplet (`bloc/<scope>/`)
+- `<scope>_event.dart`: Events extend `Equatable`.
+- `<scope>_state.dart`: Immutable state with `copyWith` and status enum.
+- `<scope>_bloc.dart`: Handles events with `emit()`.
+- `<scope>_selectors.dart`: Typedefs for `BlocSelector`.
+
+### 3b. Pages & Components
+- Pages in `presentation/pages/`.
+- Modular widgets in `presentation/components/`.
+- Styling via `AppTextStyle` and `widget_extensions.dart`.
+
+---
+
+## Step 4: Dependency Injection & Routing
+
+### 4a. Register in `lib/di/dependecies_manager.dart`:
+```dart
+// Data Sources
+_getIt.registerLazySingleton<DisciplinesApi>(
+  () => DisciplinesApi(client: _getIt<HttpClient>()),
+);
+
+// Repositories
+_getIt.registerLazySingleton<DisciplinesRepository>(
+  () => DisciplineRepositoryImpl(disciplinesApi: _getIt<DisciplinesApi>()),
+);
+
+// Use Cases
+_getIt.registerLazySingleton<GetDisciplinesUseCase>(
+  () => GetDisciplinesUseCase(repository: _getIt<DisciplinesRepository>()),
+);
+
+// BLoCs
+_getIt.registerFactory<DisciplinesBloc>(() => DisciplinesBloc());
+```
+
+### 4b. Wire into GoRouter (`lib/main_navigation.dart`):
+Wrap page with `BlocProvider` at route level.
