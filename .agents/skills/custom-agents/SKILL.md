@@ -53,13 +53,15 @@ This document describes the specialized agents available for the Academic Life F
 
 **When to invoke**:
 - User needs models (DTOs) with JSON serialization (`fromJson`, `toJson`, `toEntity`)
+- User needs HTTP requests extending `HttpRequest` (`<feature>_request.dart`)
 - User needs API data sources with `HttpClient`
 - User needs repository implementations (`data/repository_impl.dart`)
 - User needs to register data dependencies in feature DI
 
 **What it does**:
 - Writes DTOs in `data/models/` mapping to domain entities
-- Writes data sources in `data/datasources/<feature>_api.dart` receiving `HttpClient`
+- Writes HTTP request classes in `data/datasources/<feature>_request.dart` extending `HttpRequest`
+- Writes data sources in `data/datasources/<feature>_api.dart` receiving `HttpClient`, calling `client.request(...)`, and checking `response.isSuccessful`
 - Implements `data/repository_impl.dart` mapping model lists to entity lists
 - Registers services in `lib/di/<feature>_di.dart` and hooks into `DependenciesManager`
 

@@ -13,7 +13,8 @@
         "Follow the reference pattern from the disciplines feature (lib/features/disciplines/).",
         "Entities must be plain Dart classes — zero Flutter imports.",
         "Repository contracts live in domain/repository.dart, implementations in data/repository_impl.dart.",
-        "Data sources receive HttpClient in data/datasources/<feature>_api.dart.",
+        "HTTP requests live in data/datasources/<feature>_request.dart and extend HttpRequest.",
+        "Data sources receive HttpClient in data/datasources/<feature>_api.dart and call client.request(...).",
         "Models implement fromJson, toJson, and toEntity in data/models/.",
         "BLoCs receive use cases through constructor injection.",
         "Create feature DI module in lib/di/<feature>_di.dart and register in DependenciesManager.init().",
@@ -43,7 +44,8 @@
       "instructions": [
         "Read the data-layer skill at .agents/skills/data-layer/SKILL.md before writing code.",
         "Models (DTOs) live in data/models/ and implement fromJson, toJson, and toEntity().",
-        "Data sources live in data/datasources/<feature>_api.dart and receive HttpClient.",
+        "HTTP requests live in data/datasources/<feature>_request.dart and extend HttpRequest.",
+        "Data sources live in data/datasources/<feature>_api.dart, receive HttpClient, execute client.request(...), and verify response.isSuccessful.",
         "Repository implementations live in data/repository_impl.dart and implement domain/repository.dart.",
         "Map models to domain entities via .toEntity().",
         "Create feature DI module in lib/di/<feature>_di.dart and register in DependenciesManager."

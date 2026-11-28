@@ -47,9 +47,12 @@ Execute the implementation in strict Clean Architecture order:
 1. **Models / DTOs** (`models/<feature_name>_model.dart`):
    - Match `DisciplineModel` and `GradeModel` patterns.
    - Implement `fromJson(Map<String, dynamic> json)`, `toJson()`, and `toEntity()`.
-2. **Data Sources** (`datasources/<feature_name>_api.dart`):
+2. **HTTP Requests** (`datasources/<feature_name>_request.dart`):
+   - Match `DisciplinesRequest` pattern: extends `HttpRequest` (or `HttpGetRequest`, `HttpPostRequest`, etc.).
+3. **Data Sources** (`datasources/<feature_name>_api.dart`):
    - Match `DisciplinesApi` pattern: receives `HttpClient client` via constructor injection.
-3. **Repository Implementation** (`repository_impl.dart`):
+   - Calls `client.request(<FeatureName>Request())` and checks `response.isSuccessful`.
+4. **Repository Implementation** (`repository_impl.dart`):
    - Class named `<FeatureName>RepositoryImpl implements <FeatureName>Repository`.
    - Injected with `<FeatureName>Api` and maps models to entities via `.map((m) => m.toEntity()).toList()`.
 

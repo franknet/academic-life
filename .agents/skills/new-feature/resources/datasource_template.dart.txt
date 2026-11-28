@@ -1,0 +1,23 @@
+// Template: Remote Data Source (API)
+// Path: lib/features/{{feature}}/data/datasources/{{feature}}_api.dart
+
+import 'package:academic_life/core/networking/http_client.dart';
+import 'package:academic_life/features/{{feature}}/data/datasources/{{feature}}_request.dart';
+import 'package:academic_life/features/{{feature}}/data/models/{{feature}}_model.dart';
+
+class {{Feature}}Api {
+  final HttpClient client;
+
+  {{Feature}}Api({required this.client});
+
+  Future<List<{{Feature}}Model>> get{{Feature}}s() async {
+    final response = await client.request({{Feature}}Request());
+    if (response.isSuccessful) {
+      return List<{{Feature}}Model>.from(
+        (response.data as List).map((x) => {{Feature}}Model.fromJson(x)),
+      );
+    } else {
+      throw Exception('Failed to load {{feature}}s');
+    }
+  }
+}

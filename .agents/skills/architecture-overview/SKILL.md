@@ -33,7 +33,7 @@ lib/
 │   ├── dependecies_manager.dart     # DependenciesManager singleton (initializes core & feature DIs)
 │   └── disciplines_di.dart          # DisciplinesDI feature registration (DataSources, Repos, UseCases, BLoCs)
 ├── core/
-│   ├── networking/http_client.dart  # HttpClient abstraction + HttpClientDio
+│   ├── networking/                  # HttpClient abstraction, HttpRequest, HttpResponse, HttpException + HttpClientDio
 │   └── extensions/widget_extensions.dart # Flutter widget extensions
 ├── ui/
 │   ├── main_theme.dart              # Global ThemeData
@@ -49,11 +49,12 @@ lib/
         │       └── get_disciplines_use_case.dart
         ├── data/                    # Data Access & Mapping
         │   ├── datasources/
-        │   │   └── disciplines_api.dart   # Receives HttpClient
+        │   │   ├── disciplines_api.dart       # Receives HttpClient, calls client.request(...)
+        │   │   └── disciplines_request.dart   # Extends HttpRequest
         │   ├── models/
-        │   │   ├── discipline_model.dart  # fromJson, toJson, toEntity
+        │   │   ├── discipline_model.dart      # fromJson, toJson, toEntity
         │   │   └── grade_model.dart
-        │   └── repository_impl.dart       # Implements DisciplinesRepository
+        │   └── repository_impl.dart           # Implements DisciplinesRepository
         └── presentation/            # User Interface & State Management
             ├── bloc/
             │   ├── discipline/      # Single discipline form & state (receives usecase)

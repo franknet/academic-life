@@ -11,7 +11,7 @@ A Flutter application for managing academic disciplines, grades, and student per
 - **Value Equality**: equatable
 - **Functional Programming**: dartz (`Either<Failure, T>` for error handling)
 - **Local Database**: drift (reactive relational DB)
-- **HTTP Client**: dio (wrapped behind `HttpClient` abstraction)
+- **HTTP Client**: dio via `HttpClient` abstraction (`HttpClientDio`), using `HttpRequest`, `HttpResponse<T>`, and `HttpException` hierarchy
 
 ## Architecture — Clean Architecture (Feature-First)
 
@@ -23,8 +23,7 @@ lib/
 │   ├── dependecies_manager.dart     # DependenciesManager singleton (initializes core & feature DIs)
 │   └── <feature>_di.dart            # Feature DI module (e.g. disciplines_di.dart)
 ├── core/                            # Shared utilities across all features
-│   ├── error/                       # Failure classes for dartz Either
-│   ├── networking/                  # HttpClient abstraction + Dio implementation
+│   ├── networking/                  # HttpClient abstraction, HttpRequest, HttpResponse, HttpException + HttpClientDio
 │   └── extensions/                  # Dart/Flutter extension methods (widget_extensions.dart)
 ├── ui/                              # App-wide design system
 │   ├── main_theme.dart              # ThemeData configuration
@@ -37,7 +36,7 @@ lib/
         │   └── usecases/            # Single-purpose business operations with call()
         ├── data/                    # Data access (depends on domain)
         │   ├── models/              # DTOs — fromJson, toJson, toEntity()
-        │   ├── datasources/         # Remote (<feature>_api.dart with HttpClient) and Local sources
+        │   ├── datasources/         # Remote (<feature>_api.dart with HttpClient, <feature>_request.dart) and Local sources
         │   └── repository_impl.dart # Concrete repository implementation mapping models to entities
         └── presentation/            # UI (depends on domain & BLoC)
             ├── bloc/
@@ -94,6 +93,7 @@ Domain ← Data ← Presentation. Inner layers never import from outer layers.
 | File names        | `snake_case.dart`                                             |
 | Classes           | `PascalCase`                                                  |
 | Feature scoping   | `<Feature><Type>` — e.g., `DisciplineBloc`, `GradeEntity`    |
+| HTTP Requests     | `<Feature>Request` in `data/datasources/<feature>_request.dart`|
 | Feature DI        | `<Feature>DI` in `lib/di/<feature>_di.dart`                  |
 | Events            | End with `Event` — e.g., `DisciplineFetchEvent`              |
 | States            | End with `State` — e.g., `DisciplinePageState`               |

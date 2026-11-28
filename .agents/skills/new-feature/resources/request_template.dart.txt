@@ -1,0 +1,8 @@
+// Template: HTTP Request
+// Path: lib/features/{{feature}}/data/datasources/{{feature}}_request.dart
+
+import 'package:academic_life/core/networking/http_client.dart';
+
+class {{Feature}}Request extends HttpRequest {
+  {{Feature}}Request() : super(url: "/{{feature}}", method: HttpMethod.get);
+}

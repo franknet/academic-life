@@ -2,7 +2,7 @@
 name: data-layer
 description: >-
   Use this skill when creating or modifying the data layer for a feature in Academic Life,
-  including models/DTOs, datasources (such as DisciplinesApi with HttpClient),
+  including models/DTOs, HTTP requests (such as DisciplinesRequest), datasources (such as DisciplinesApi with HttpClient),
   and repository implementations (such as DisciplineRepositoryImpl).
 ---
 
@@ -15,7 +15,8 @@ This skill outlines the concrete standards and code implementations for the Data
 ```
 lib/features/<feature>/data/
 ├── datasources/
-│   └── <feature>_api.dart             # e.g., disciplines_api.dart (Remote datasource via HttpClient)
+│   ├── <feature>_api.dart             # e.g., disciplines_api.dart (Remote datasource via HttpClient)
+│   └── <feature>_request.dart         # e.g., disciplines_request.dart (HttpRequest definition)
 ├── models/
 │   ├── <feature>_model.dart           # e.g., discipline_model.dart (DTO with fromJson/toJson/toEntity)
 │   └── <sub_entity>_model.dart        # e.g., grade_model.dart
@@ -105,15 +106,44 @@ class GradeModel {
 
 ---
 
-## 2. Data Sources (API / Local)
+## 2. HTTP Requests (`HttpRequest`)
 
-Data sources handle raw communication with external APIs or local persistence.
+All remote API calls must encapsulate request details within an `HttpRequest` subclass, placed in `data/datasources/<feature>_request.dart`.
+
+### Reference Implementation: `DisciplinesRequest`
+Path: `lib/features/disciplines/data/datasources/disciplines_request.dart`
+
+```dart
+import 'package:academic_life/core/networking/http_client.dart';
+
+class DisciplinesRequest extends HttpRequest {
+  DisciplinesRequest() : super(url: "/disciplines", method: HttpMethod.get);
+}
+```
+
+### Request Base & Convenience Classes
+From `package:academic_life/core/networking/http_client.dart`:
+- `HttpRequest`: abstract base class defining `url`, `method`, `body`, `headers`, and `queryParameters`.
+- `HttpMethod`: string constants `HttpMethod.get`, `HttpMethod.post`, `HttpMethod.put`, `HttpMethod.delete`, `HttpMethod.patch`, `HttpMethod.head`.
+- Convenience subclasses:
+  - `HttpGetRequest(url: ..., headers: ..., queryParameters: ...)`
+  - `HttpPostRequest(url: ..., body: ..., headers: ..., queryParameters: ...)`
+  - `HttpPutRequest(url: ..., body: ..., headers: ..., queryParameters: ...)`
+  - `HttpDeleteRequest(url: ..., body: ..., headers: ..., queryParameters: ...)`
+  - `HttpPatchRequest(url: ..., body: ..., headers: ..., queryParameters: ...)`
+
+---
+
+## 3. Data Sources (API / Local)
+
+Data sources handle raw communication with external APIs or local persistence. Remote data sources receive `HttpClient` via constructor injection and execute requests with `client.request(request)`.
 
 ### Reference Implementation: `DisciplinesApi`
 Path: `lib/features/disciplines/data/datasources/disciplines_api.dart`
 
 ```dart
 import 'package:academic_life/core/networking/http_client.dart';
+import 'package:academic_life/features/disciplines/data/datasources/disciplines_request.dart';
 import 'package:academic_life/features/disciplines/data/models/discipline_model.dart';
 
 class DisciplinesApi {
@@ -122,15 +152,40 @@ class DisciplinesApi {
   DisciplinesApi({required this.client});
 
   Future<List<DisciplineModel>> getDisciplines() async {
-    // Call to data source via client
-    return [];
+    final response = await client.request(DisciplinesRequest());
+    if (response.isSuccessful) {
+      return List<DisciplineModel>.from(
+        response.data.map((x) => DisciplineModel.fromJson(x)),
+      );
+    } else {
+      throw Exception('Failed to load disciplines');
+    }
   }
 }
 ```
 
+### HTTP Client & Response Overview
+- `HttpClient`: abstract contract exposing `Future<HttpResponse<T>> request<T>(HttpRequest request)`.
+- `HttpResponse<T>`:
+  - `data`: decoded response payload.
+  - `statusCode`: HTTP status code (e.g., 200, 404).
+  - `statusMessage`: HTTP status message.
+  - `headers`: Map of HTTP response headers.
+  - `isSuccessful`: returns `true` if `statusCode != null && statusCode >= 200 && statusCode < 300`.
+
+### Error Handling & `HttpException` Hierarchy
+`HttpClientDio` catches network/Dio exceptions and maps them to typed `HttpException` subclasses:
+- `HttpNetworkException`: No network connection / connection error.
+- `HttpTimeoutException`: Connection, send, or receive timeout (`statusCode = 408`).
+- `HttpUnauthorizedException`: 401 Unauthorized.
+- `HttpForbiddenException`: 403 Forbidden.
+- `HttpNotFoundException`: 404 Not Found.
+- `HttpServerException`: 5xx server errors (`statusCode = 500`).
+- `HttpException`: General HTTP exception fallback with `message`, `statusCode`, `data`, and `uri`.
+
 ---
 
-## 3. Repository Implementation
+## 4. Repository Implementation
 
 Repository implementations fulfill the abstract contract defined in the domain layer (`domain/repository.dart`). They map models to domain entities.
 
@@ -157,7 +212,7 @@ class DisciplineRepositoryImpl implements DisciplinesRepository {
 
 ---
 
-## 4. Dependency Injection Registration
+## 5. Dependency Injection Registration
 
 Feature dependencies are registered in a dedicated module file `lib/di/<feature>_di.dart`:
 
@@ -217,7 +272,9 @@ void init() {
 
 - [ ] Models live in `data/models/` and implement `fromJson`, `toJson`, and `toEntity()`.
 - [ ] Nested models parse collections using `.map(...).toList()`.
+- [ ] HTTP Requests live in `data/datasources/<feature>_request.dart` and extend `HttpRequest` (or convenience classes).
 - [ ] Data sources live in `data/datasources/` and receive `HttpClient` via constructor injection.
+- [ ] Data source methods call `client.request(...)` and verify `response.isSuccessful`.
 - [ ] Repository implementations live in `data/repository_impl.dart` and implement the domain contract.
 - [ ] Domain entities are returned from repositories by calling `.toEntity()`.
 - [ ] Data sources and repositories are registered in `DependenciesManager`.

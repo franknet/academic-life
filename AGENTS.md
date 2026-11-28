@@ -5,7 +5,7 @@
 When asked to create a new feature, follow this exact order:
 
 1. **Domain layer first** — Create entities (`domain/entities/`), repository contract (`domain/repository.dart`), and use cases (`domain/usecases/`).
-2. **Data layer second** — Create models (`data/models/` with `fromJson`/`toJson`/`toEntity`), data source (`data/datasources/<feature>_api.dart`), and repository implementation (`data/repository_impl.dart`).
+2. **Data layer second** — Create models (`data/models/` with `fromJson`/`toJson`/`toEntity`), HTTP requests (`data/datasources/<feature>_request.dart`), data source (`data/datasources/<feature>_api.dart`), and repository implementation (`data/repository_impl.dart`).
 3. **Presentation layer third** — Create BLoC triplet (`presentation/bloc/<scope>/`), components, and pages.
 4. **Wire it up** — Create `lib/di/<feature>_di.dart`, register in `DependenciesManager.init()`, and add routes to `MainNavigation` and `mainRouter` with `BlocProvider` resolving via `DependenciesManager.instance.get<T>()`.
 
@@ -41,7 +41,8 @@ When asked to create a new feature, follow this exact order:
 ## Data Rules
 
 - Models (DTOs) live in `data/models/`. They handle JSON serialization (`fromJson`/`toJson`) and conversion to/from domain entities (`toEntity`).
-- Remote data sources live in `data/datasources/<feature>_api.dart` and receive `HttpClient` via constructor injection.
+- HTTP Requests live in `data/datasources/<feature>_request.dart` and extend `HttpRequest` (or convenience classes `HttpGetRequest`, `HttpPostRequest`, etc.) from `core/networking/http_client.dart`.
+- Remote data sources live in `data/datasources/<feature>_api.dart` and receive `HttpClient` via constructor injection. They execute requests via `client.request(...)`, inspect `response.isSuccessful`, parse `response.data`, and handle or propagate `HttpException` types (`HttpNetworkException`, `HttpTimeoutException`, `HttpUnauthorizedException`, etc.).
 - Repository implementations live in `data/repository_impl.dart` and implement the domain contract, mapping models to entities using `.map((item) => item.toEntity()).toList()`.
 
 ## Dependency Injection (Strict Convention)
@@ -103,5 +104,5 @@ When asked to create a new feature, follow this exact order:
 
 ## File Naming
 
-- Pattern: `<feature>_<type>.dart` (or `repository.dart`, `repository_impl.dart`, `<feature>_di.dart`)
-- Examples: `discipline_entity.dart`, `discipline_bloc.dart`, `discipline_page.dart`, `disciplines_api.dart`, `disciplines_di.dart`
+- Pattern: `<feature>_<type>.dart` (or `repository.dart`, `repository_impl.dart`, `<feature>_di.dart`, `<feature>_request.dart`)
+- Examples: `discipline_entity.dart`, `discipline_bloc.dart`, `discipline_page.dart`, `disciplines_api.dart`, `disciplines_request.dart`, `disciplines_di.dart`

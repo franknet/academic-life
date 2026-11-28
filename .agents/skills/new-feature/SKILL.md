@@ -17,7 +17,7 @@ This skill guides you through scaffolding and implementing a feature module matc
 
 Follow this creation order:
 1. **Domain Layer**: Entities → Repository Contract → Use Cases
-2. **Data Layer**: Models (DTOs) → Data Sources (API/Local) → Repository Implementation
+2. **Data Layer**: Models (DTOs) → HTTP Requests → Data Sources (API/Local) → Repository Implementation
 3. **Presentation Layer**: BLoC Triplet → Components → Pages
 4. **Wiring**: Registration in `DependenciesManager` → Route in `MainNavigation` / `mainRouter`
 
@@ -111,21 +111,42 @@ class DisciplineModel {
 }
 ```
 
-### 2b. Data Sources (`datasources/<feature>_api.dart`)
-Injected with `HttpClient`.
+### 2b. HTTP Requests (`datasources/<feature>_request.dart`)
+Encapsulates HTTP request configuration extending `HttpRequest` (or convenience classes like `HttpGetRequest`, `HttpPostRequest`).
 ```dart
+import 'package:academic_life/core/networking/http_client.dart';
+
+class DisciplinesRequest extends HttpRequest {
+  DisciplinesRequest() : super(url: "/disciplines", method: HttpMethod.get);
+}
+```
+
+### 2c. Data Sources (`datasources/<feature>_api.dart`)
+Injected with `HttpClient`. Calls `client.request(...)` and validates `response.isSuccessful`.
+```dart
+import 'package:academic_life/core/networking/http_client.dart';
+import 'package:academic_life/features/disciplines/data/datasources/disciplines_request.dart';
+import 'package:academic_life/features/disciplines/data/models/discipline_model.dart';
+
 class DisciplinesApi {
   final HttpClient client;
 
   DisciplinesApi({required this.client});
 
   Future<List<DisciplineModel>> getDisciplines() async {
-    return [];
+    final response = await client.request(DisciplinesRequest());
+    if (response.isSuccessful) {
+      return List<DisciplineModel>.from(
+        response.data.map((x) => DisciplineModel.fromJson(x)),
+      );
+    } else {
+      throw Exception('Failed to load disciplines');
+    }
   }
 }
 ```
 
-### 2c. Repository Implementation (`repository_impl.dart`)
+### 2d. Repository Implementation (`repository_impl.dart`)
 Implements the domain contract, calls datasource, and maps models to entities.
 ```dart
 class DisciplineRepositoryImpl implements DisciplinesRepository {
