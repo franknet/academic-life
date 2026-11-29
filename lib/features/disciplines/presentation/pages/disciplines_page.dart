@@ -51,6 +51,7 @@ class _DisciplinesPageState extends State<DisciplinesPage> {
 
     return Scaffold(
       appBar: AppBar(
+        centerTitle: false,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -94,10 +95,6 @@ class _DisciplinesPageState extends State<DisciplinesPage> {
                 ],
               ),
             ),
-          IconButton(
-            icon: const Icon(Icons.notifications_outlined),
-            onPressed: () {},
-          ),
           FilledButton.icon(
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(
@@ -263,10 +260,6 @@ class _DisciplinesPageState extends State<DisciplinesPage> {
             color: theme.colorScheme.outline,
           ),
           prefixIcon: Icon(Icons.search, color: theme.colorScheme.outline),
-          suffixIcon: IconButton(
-            icon: Icon(Icons.mic_none, color: theme.colorScheme.outline),
-            onPressed: () {},
-          ),
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(vertical: 12.0),
         ),

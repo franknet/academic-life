@@ -152,3 +152,7 @@ class DisciplineGradeDeleteEvent extends DisciplineEvent {
 class DisciplineSaveEvent extends DisciplineEvent {
   const DisciplineSaveEvent();
 }
+
+class DisciplineDeleteEvent extends DisciplineEvent {
+  const DisciplineDeleteEvent();
+}

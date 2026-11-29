@@ -53,6 +53,7 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     on<DisciplineGradeDeleteEvent>(_onDeleteGradeEvent);
     on<DisciplineGradeEditEvent>(_onEditGradeEvent);
     on<DisciplineSaveEvent>(_onSaveEvent);
+    on<DisciplineDeleteEvent>(_onDeleteEvent);
   }
 
   void _onFetchEvent(
@@ -261,5 +262,12 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     Emitter<DisciplinePageState> emit,
   ) {
     emit(state.copyWith(status: DisciplinePageStatus.success));
+  }
+
+  void _onDeleteEvent(
+    DisciplineDeleteEvent event,
+    Emitter<DisciplinePageState> emit,
+  ) {
+    emit(state.copyWith(status: DisciplinePageStatus.deleted));
   }
 }

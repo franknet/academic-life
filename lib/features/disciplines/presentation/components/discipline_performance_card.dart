@@ -274,6 +274,7 @@ class DisciplinePerformanceCard extends StatelessWidget {
             value,
             style: AppTextStyle.bold16.copyWith(
               color: theme.colorScheme.onSurface,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           const SizedBox(height: 2.0),

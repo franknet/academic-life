@@ -2,7 +2,7 @@ import 'package:academic_life/features/disciplines/domain/entities/grade_entity.
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
-enum DisciplinePageStatus { initial, loading, loaded, update, success, error }
+enum DisciplinePageStatus { initial, loading, loaded, update, success, deleted, error }
 
 @immutable
 class DisciplinePageState extends Equatable {

@@ -298,7 +298,7 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                     onPressed: _submit,
                     icon: const Icon(Icons.check, size: 18.0),
                     label: const Text('Salvar Nota', style: AppTextStyle.bold14),
-                  ).expanded(flex: 2),
+                  ).expanded(),
                 ],
               ),
               const SizedBox(height: 8.0),
