@@ -1,68 +1,305 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_bloc.dart';
+import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_event.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_state.dart';
+import 'package:academic_life/features/disciplines/presentation/components/discipline_empty_state.dart';
+import 'package:academic_life/features/disciplines/presentation/components/discipline_filter_chips.dart';
 import 'package:academic_life/features/disciplines/presentation/components/discipline_item.dart';
-import 'package:academic_life/features/disciplines/presentation/components/disiciplines_insight_item.dart';
+import 'package:academic_life/features/disciplines/presentation/components/discipline_performance_card.dart';
 import 'package:academic_life/main_navigation.dart';
+import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class DisciplinesPage extends StatelessWidget {
+class DisciplinesPage extends StatefulWidget {
   const DisciplinesPage({super.key});
 
   @override
+  State<DisciplinesPage> createState() => _DisciplinesPageState();
+}
+
+class _DisciplinesPageState extends State<DisciplinesPage> {
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<DisciplinesBloc>().add(const DisciplinesFetchEvent());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String query) {
+    context.read<DisciplinesBloc>().add(DisciplinesSearchChangedEvent(query));
+  }
+
+  void _onFilterSelected(String filter) {
+    context.read<DisciplinesBloc>().add(DisciplinesFilterChangedEvent(filter));
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final isTablet = screenWidth >= 600;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Disciplinas'),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Disciplinas', style: AppTextStyle.bold20),
+            Text(
+              'Acompanhe suas disciplinas e notas',
+              style: AppTextStyle.normal12.copyWith(
+                color: theme.colorScheme.outline,
+              ),
+            ),
+          ],
+        ),
         actions: [
-          IconButton(icon: const Icon(Icons.upload), onPressed: () {}),
-
+          if (isTablet)
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 10.0),
+              padding: const EdgeInsets.symmetric(horizontal: 10.0),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(8.0),
+                border: Border.all(
+                  color: theme.colorScheme.outlineVariant.withValues(
+                    alpha: 0.5,
+                  ),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.calendar_today_outlined,
+                    size: 16.0,
+                    color: theme.colorScheme.outline,
+                  ),
+                  const SizedBox(width: 6.0),
+                  Text(
+                    '2024.2 - Semestre Vigente',
+                    style: AppTextStyle.bold12.copyWith(
+                      color: theme.colorScheme.onSurface,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           IconButton(
-            icon: const Icon(Icons.add),
-            onPressed: () => context.push(MainNavigation.disciplinesDiscipline),
+            icon: const Icon(Icons.notifications_outlined),
+            onPressed: () {},
           ),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14.0,
+                vertical: 8.0,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10.0),
+              ),
+            ),
+            icon: const Icon(Icons.add, size: 18.0),
+            label: const Text('Nova', style: AppTextStyle.bold12),
+            onPressed: () => context.push(MainNavigation.disciplinesDiscipline),
+          ).withPadding(const EdgeInsets.only(right: 16.0)),
         ],
       ),
-
       body: BlocBuilder<DisciplinesBloc, DisciplinesState>(
-        builder: (disciplineContext, state) {
-          return CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                floating: true,
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                toolbarHeight: 80.0,
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  spacing: 8.0,
-                  children: [
-                    DisiciplinesInsightItem(
-                      title: "Média Geral",
-                      value: "8,7",
-                    ).expanded(),
-                    DisiciplinesInsightItem(
-                      title: "Aprovados",
-                      value: "1",
-                    ).expanded(),
-                    DisiciplinesInsightItem(
-                      title: "Reprovados",
-                      value: "0",
-                    ).expanded(),
-                  ],
-                ),
-                centerTitle: false,
-              ),
+        builder: (context, state) {
+          if (state is DisciplinesLoadingState) {
+            return const CircularProgressIndicator().centered();
+          }
 
-              SliverList(
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  return DisciplineItem(index: index, onPressed: () {});
-                }, childCount: 5),
+          if (state is DisciplinesErrorState) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(state.message, style: AppTextStyle.normal14),
+                  const SizedBox(height: 12.0),
+                  FilledButton(
+                    onPressed: () => context.read<DisciplinesBloc>().add(
+                      const DisciplinesFetchEvent(forceRefresh: true),
+                    ),
+                    child: const Text('Tentar novamente'),
+                  ),
+                ],
               ),
-            ],
-          ).safeArea();
+            );
+          }
+
+          if (state is! DisciplinesLoadedState) {
+            return const SizedBox.shrink();
+          }
+
+          final hasNoDisciplines = state.disciplines.isEmpty;
+
+          return RefreshIndicator(
+            onRefresh: () async {
+              context.read<DisciplinesBloc>().add(
+                const DisciplinesFetchEvent(forceRefresh: true),
+              );
+            },
+            child: CustomScrollView(
+              slivers: [
+                // Academic Performance Hero
+                SliverToBoxAdapter(
+                  child:
+                      DisciplinePerformanceCard(
+                        average: state.weightedAverage,
+                        activeCount: state.activeDisciplinesCount,
+                        approvedCount: state.approvedCount,
+                        attentionCount: state.attentionCount,
+                        progressPercentage: state.overallProgressPercentage,
+                        isEmpty: hasNoDisciplines,
+                      ).withPadding(
+                        const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 12.0),
+                      ),
+                ),
+
+                // Search Bar and Filter Pills
+                SliverToBoxAdapter(
+                  child: Column(
+                    children: [
+                      _buildSearchBar(context),
+                      const SizedBox(height: 12.0),
+                      DisciplineFilterChips(
+                        activeFilter: state.activeFilter,
+                        totalCount: state.disciplines.length,
+                        attentionCount: state.attentionCount,
+                        approvedCount: state.approvedCount,
+                        inProgressCount: state.inProgressCount,
+                        onFilterSelected: _onFilterSelected,
+                      ),
+                    ],
+                  ).withPadding(const EdgeInsets.symmetric(horizontal: 16.0)),
+                ),
+
+                const SliverToBoxAdapter(child: SizedBox(height: 16.0)),
+
+                // Responsive Grid of Course Cards OR Empty State
+                if (hasNoDisciplines)
+                  SliverToBoxAdapter(
+                    child: DisciplineEmptyState(
+                      onAddDiscipline: () =>
+                          context.push(MainNavigation.disciplinesDiscipline),
+                      onImportPortal: () {},
+                    ).withPadding(const EdgeInsets.all(16.0)),
+                  )
+                else if (state.filteredDisciplines.isEmpty)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 40.0),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.search_off,
+                            size: 48.0,
+                            color: theme.colorScheme.outline,
+                          ),
+                          const SizedBox(height: 12.0),
+                          Text(
+                            'Nenhuma disciplina encontrada',
+                            style: AppTextStyle.bold16.copyWith(
+                              color: theme.colorScheme.onSurface,
+                            ),
+                          ),
+                          const SizedBox(height: 4.0),
+                          Text(
+                            'Tente mudar o filtro ou termo de busca',
+                            style: AppTextStyle.normal14.copyWith(
+                              color: theme.colorScheme.outline,
+                            ),
+                          ),
+                        ],
+                      ).centered(),
+                    ),
+                  )
+                else
+                  _buildResponsiveCourseGrid(
+                    context,
+                    state.filteredDisciplines,
+                    isTablet: isTablet,
+                  ),
+
+                const SliverToBoxAdapter(child: SizedBox(height: 32.0)),
+              ],
+            ).safeArea(),
+          );
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(14.0),
+        border: Border.all(
+          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
+        ),
+      ),
+      child: TextField(
+        controller: _searchController,
+        onChanged: _onSearchChanged,
+        style: AppTextStyle.normal14,
+        decoration: InputDecoration(
+          hintText: 'Buscar por disciplina ou professor...',
+          hintStyle: AppTextStyle.normal14.copyWith(
+            color: theme.colorScheme.outline,
+          ),
+          prefixIcon: Icon(Icons.search, color: theme.colorScheme.outline),
+          suffixIcon: IconButton(
+            icon: Icon(Icons.mic_none, color: theme.colorScheme.outline),
+            onPressed: () {},
+          ),
+          border: InputBorder.none,
+          contentPadding: const EdgeInsets.symmetric(vertical: 12.0),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildResponsiveCourseGrid(
+    BuildContext context,
+    List<DisciplineEntity> disciplines, {
+    required bool isTablet,
+  }) {
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      sliver: SliverGrid(
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: isTablet ? 2 : 1,
+          crossAxisSpacing: 16.0,
+          mainAxisSpacing: 14.0,
+          mainAxisExtent: 220.0,
+        ),
+        delegate: SliverChildBuilderDelegate((context, index) {
+          final discipline = disciplines[index];
+          return DisciplineItem(
+            discipline: discipline,
+            onTap: () {
+              context.push(
+                MainNavigation.disciplinesDiscipline,
+                extra: discipline,
+              );
+            },
+          );
+        }, childCount: disciplines.length),
       ),
     );
   }

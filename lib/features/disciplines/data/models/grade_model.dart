@@ -3,18 +3,50 @@ import 'package:academic_life/features/disciplines/domain/entities/grade_entity.
 class GradeModel {
   final String id;
   final String name;
+  final String? grade;
+  final int? weight;
+  final String? type;
+  final String? date;
 
-  GradeModel({required this.id, required this.name});
+  GradeModel({
+    required this.id,
+    required this.name,
+    this.grade,
+    this.weight,
+    this.type,
+    this.date,
+  });
 
   factory GradeModel.fromJson(Map<String, dynamic> json) {
-    return GradeModel(id: json['id'], name: json['name']);
+    return GradeModel(
+      id: json['id'] as String? ?? '',
+      name: (json['name'] ?? json['label'] ?? '') as String,
+      grade: json['grade']?.toString(),
+      weight: json['weight'] != null ? int.tryParse(json['weight'].toString()) : null,
+      type: json['type'] as String?,
+      date: json['date'] as String?,
+    );
   }
 
   GradeEntity toEntity() {
-    return GradeEntity(code: id, label: name);
+    return GradeEntity(
+      code: id,
+      label: name,
+      grade: grade ?? '',
+      weight: weight,
+      type: type,
+      date: date,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    return {'id': id, 'name': name};
+    return {
+      'id': id,
+      'name': name,
+      if (grade != null) 'grade': grade,
+      if (weight != null) 'weight': weight,
+      if (type != null) 'type': type,
+      if (date != null) 'date': date,
+    };
   }
 }

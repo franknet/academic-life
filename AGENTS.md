@@ -101,6 +101,7 @@ When asked to create a new feature, follow this exact order:
 - Components (reusable widgets) go in `presentation/components/`.
 - Pages (full-screen routes) go in `presentation/pages/`.
 - User-facing text must be in Brazilian Portuguese (`pt-BR`). Code, identifiers, and comments in English.
+- Screen prototypes are maintained in Stitch (`Academic Life` project ID: `14985593879178283406`) and converted using the `stitch-flutter-ui` skill.
 
 ## File Naming
 

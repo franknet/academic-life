@@ -1,0 +1,50 @@
+import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/ui/styles/text_styles.dart';
+import 'package:flutter/material.dart';
+
+class {{FEATURE_PASCAL}}EmptyState extends StatelessWidget {
+  const {{FEATURE_PASCAL}}EmptyState({
+    super.key,
+    required this.onActionPressed,
+    this.title = '{{EMPTY_TITLE_PT_BR}}',
+    this.subtitle = '{{EMPTY_SUBTITLE_PT_BR}}',
+    this.buttonLabel = '{{BUTTON_LABEL_PT_BR}}',
+  });
+
+  final VoidCallback onActionPressed;
+  final String title;
+  final String subtitle;
+  final String buttonLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.inbox_outlined,
+          size: 64,
+          color: theme.colorScheme.outline.withOpacity(0.6),
+        ),
+        const SizedBox(height: 16),
+        Text(title, style: AppTextStyle.bold18),
+        const SizedBox(height: 8),
+        Text(
+          subtitle,
+          style: AppTextStyle.normal14.copyWith(
+            color: theme.colorScheme.outline,
+          ),
+          textAlign: TextAlign.center,
+        ).withPadding(const EdgeInsets.symmetric(horizontal: 32.0)),
+        const SizedBox(height: 24),
+        ElevatedButton.icon(
+          onPressed: onActionPressed,
+          icon: const Icon(Icons.add),
+          label: Text(buttonLabel),
+        ),
+      ],
+    ).centered();
+  }
+}

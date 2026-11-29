@@ -1,4 +1,5 @@
 import 'package:academic_life/core/networking/http_client.dart';
+import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
 import 'package:get_it/get_it.dart';
 import 'package:academic_life/features/disciplines/data/datasources/disciplines_api.dart';
 import 'package:academic_life/features/disciplines/data/repository_impl.dart';
@@ -28,9 +29,11 @@ class DisciplinesDI {
     getIt.registerFactory<DisciplinesBloc>(
       () => DisciplinesBloc(useCase: getIt<GetDisciplinesUseCase>()),
     );
-    getIt.registerFactory<DisciplineBloc>(
-      () =>
-          DisciplineBloc(getDisciplinesUseCase: getIt<GetDisciplinesUseCase>()),
+    getIt.registerFactoryParam<DisciplineBloc, DisciplineEntity?, void>(
+      (initialDiscipline, _) => DisciplineBloc(
+        getDisciplinesUseCase: getIt<GetDisciplinesUseCase>(),
+        initialDiscipline: initialDiscipline,
+      ),
     );
   }
 }

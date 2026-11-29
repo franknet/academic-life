@@ -10,6 +10,8 @@ class DependenciesManager {
 
   T get<T extends Object>() => _getIt<T>();
 
+  T getWithParam<T extends Object, P>(P param) => _getIt<T>(param1: param);
+
   void init() {
     // Core
     _getIt.registerLazySingleton<HttpClient>(() => HttpClientDio());

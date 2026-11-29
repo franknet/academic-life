@@ -101,3 +101,4 @@ Domain ← Data ← Presentation. Inner layers never import from outer layers.
 | Code language     | English — variables, classes, comments, docs                  |
 | Styling           | Use `AppTextStyle` and `mainTheme` — no ad-hoc TextStyles     |
 | Widget helpers    | Use extension methods from `widget_extensions.dart`           |
+| UI Prototypes     | Stitch project 'Academic Life' (ID: 14985593879178283406) via `stitch-flutter-ui` |

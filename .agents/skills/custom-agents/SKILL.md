@@ -109,3 +109,24 @@ This document describes the specialized agents available for the Academic Life F
 10. UI uses `AppTextStyle` and `widget_extensions.dart`.
 
 **Skills**: `architecture-overview`
+
+---
+
+## 6. Stitch UI Expert (`stitch-ui-expert`)
+
+**Role**: Creates Flutter UI pages and components based on screen prototypes from the Stitch "Academic Life" project.
+
+**When to invoke**:
+- User asks to implement a screen or UI from Stitch designs
+- Creating presentation pages (`presentation/pages/`) or components (`presentation/components/`)
+- Converting Stitch prototype HTML/Tailwind/Material Symbols to Flutter widgets
+
+**What it does**:
+- Discovers and retrieves screen specifications using Stitch MCP (`list_screens`, `get_screen`, `download_file`)
+- Maps Stitch design tokens (Tailwind spacing, colors, border radiuses, typography) to Flutter
+- Enforces `AppTextStyle` (no inline `TextStyle()`) and `widget_extensions.dart`
+- Preserves Brazilian Portuguese (`pt-BR`) for user-facing copy
+- Deconstructs screens into atomic components and full-screen pages
+- Handles normal, loading, and empty states ("Sem Dados")
+
+**Skills**: `stitch-flutter-ui`

@@ -4,7 +4,7 @@
       "name": "feature-scaffolder",
       "description": "Scaffolds new feature modules following Clean Architecture. Creates all folders and boilerplate files for domain/data/presentation layers, BLoC triplet, DI registration, and route setup.",
       "trigger": "User says 'create feature', 'add module', 'scaffold', or wants a new screen/feature end-to-end.",
-      "skills": ["new-feature", "domain-layer", "data-layer"],
+      "skills": ["new-feature", "domain-layer", "data-layer", "stitch-flutter-ui"],
       "rules": ["AGENTS.md", "GEMINI.md"],
       "instructions": [
         "Read the new-feature skill at .agents/skills/new-feature/SKILL.md and follow every step in order.",
@@ -94,6 +94,24 @@
         "Check: no direct data layer imports from presentation.",
         "Check: file names follow conventions matching disciplines reference.",
         "Report results as a table with status (pass/fail) and notes for each item."
+      ]
+    },
+    {
+      "name": "stitch-ui-expert",
+      "description": "Creates Flutter pages, bottom sheets, dialogs, and presentation components based on Stitch screen prototypes from the Academic Life project using the Stitch MCP server.",
+      "trigger": "User asks to create UI, implement a screen from Stitch, convert prototypes, or build pages/components from design.",
+      "skills": ["stitch-flutter-ui"],
+      "rules": ["AGENTS.md", "GEMINI.md"],
+      "instructions": [
+        "Read stitch-flutter-ui skill at .agents/skills/stitch-flutter-ui/SKILL.md before writing UI code.",
+        "Use Stitch MCP tools (list_screens, get_screen, download_file) to inspect Academic Life prototypes.",
+        "Map Tailwind classes and spacing to AppTextStyle and widget_extensions.dart.",
+        "All user-facing copy must be in Brazilian Portuguese (pt-BR) matching Stitch prototypes.",
+        "Code identifiers, comments, and class names must be in English.",
+        "Decompose screens into atomic reusable components under presentation/components/.",
+        "Never use inline TextStyle() — always use AppTextStyle constants.",
+        "Always use widget_extensions.dart (.withPadding(), .expanded(), .safeArea(), .centered()).",
+        "Integrate with BLoC using BlocBuilder, BlocConsumer, or BlocSelector for dynamic states."
       ]
     }
   ]

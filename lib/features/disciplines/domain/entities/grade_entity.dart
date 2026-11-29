@@ -1,23 +1,29 @@
 class GradeEntity {
-  String code;
-  String label;
-  String grade;
-  int? weight;
-  bool editing;
+  final String code;
+  final String label;
+  final String grade;
+  final int? weight;
+  final String? type;
+  final String? date;
+  final bool editing;
 
-  GradeEntity({
+  const GradeEntity({
     required this.code,
-    this.label = "",
-    this.grade = "",
+    this.label = '',
+    this.grade = '',
     this.weight,
+    this.type,
+    this.date,
     this.editing = false,
   });
 
-  GradeEntity copy({
+  GradeEntity copyWith({
     String? code,
     String? label,
     String? grade,
     int? weight,
+    String? type,
+    String? date,
     bool? editing,
   }) {
     return GradeEntity(
@@ -25,14 +31,23 @@ class GradeEntity {
       label: label ?? this.label,
       grade: grade ?? this.grade,
       weight: weight ?? this.weight,
+      type: type ?? this.type,
+      date: date ?? this.date,
       editing: editing ?? this.editing,
     );
   }
 
-  void update({String? label, String? grade, int? weight, bool? editing}) {
-    this.label = label ?? this.label;
-    this.grade = grade ?? this.grade;
-    this.weight = weight ?? this.weight;
-    this.editing = editing ?? this.editing;
-  }
+  GradeEntity copy({
+    String? code,
+    String? label,
+    String? grade,
+    int? weight,
+    bool? editing,
+  }) => copyWith(
+    code: code,
+    label: label,
+    grade: grade,
+    weight: weight,
+    editing: editing,
+  );
 }
