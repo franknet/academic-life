@@ -1,4 +1,5 @@
 import 'package:academic_life/core/networking/http_client.dart';
+import 'package:academic_life/di/auth_di.dart';
 import 'package:academic_life/di/disciplines_di.dart';
 import 'package:get_it/get_it.dart';
 
@@ -15,6 +16,9 @@ class DependenciesManager {
   void init() {
     // Core
     _getIt.registerLazySingleton<HttpClient>(() => HttpClientDio());
+
+    // Auth Feature
+    AuthDI.register(_getIt);
 
     // Disciplines Feature
     DisciplinesDI.register(_getIt);

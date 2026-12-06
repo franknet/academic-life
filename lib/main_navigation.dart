@@ -1,4 +1,10 @@
 import 'package:academic_life/di/dependecies_manager.dart';
+import 'package:academic_life/features/auth/presentation/bloc/login/login_bloc.dart';
+import 'package:academic_life/features/auth/presentation/bloc/recover_password/recover_password_bloc.dart';
+import 'package:academic_life/features/auth/presentation/bloc/register/register_bloc.dart';
+import 'package:academic_life/features/auth/presentation/pages/login_page.dart';
+import 'package:academic_life/features/auth/presentation/pages/recover_password_page.dart';
+import 'package:academic_life/features/auth/presentation/pages/register_page.dart';
 import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_bloc.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_bloc.dart';
@@ -8,6 +14,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class MainNavigation {
+  static const String login = '/login';
+  static const String register = '/register';
+  static const String forgotPassword = '/forgot-password';
   static const String disciplines = '/disciplines';
   static const String disciplinesDiscipline = '/disciplines/discipline';
   static const String home = '/';
@@ -16,8 +25,29 @@ class MainNavigation {
 GoRouter get mainRouter {
   final di = DependenciesManager.instance;
   return GoRouter(
-    initialLocation: MainNavigation.disciplines,
+    initialLocation: MainNavigation.login,
     routes: [
+      GoRoute(
+        path: MainNavigation.login,
+        builder: (context, state) => BlocProvider(
+          create: (context) => di.get<LoginBloc>(),
+          child: const LoginPage(),
+        ),
+      ),
+      GoRoute(
+        path: MainNavigation.register,
+        builder: (context, state) => BlocProvider(
+          create: (context) => di.get<RegisterBloc>(),
+          child: const RegisterPage(),
+        ),
+      ),
+      GoRoute(
+        path: MainNavigation.forgotPassword,
+        builder: (context, state) => BlocProvider(
+          create: (context) => di.get<RecoverPasswordBloc>(),
+          child: const RecoverPasswordPage(),
+        ),
+      ),
       GoRoute(
         path: MainNavigation.home,
         builder: (context, state) => BlocProvider(
