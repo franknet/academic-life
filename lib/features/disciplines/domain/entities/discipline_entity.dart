@@ -3,6 +3,7 @@ import 'package:academic_life/features/disciplines/domain/entities/grade_entity.
 enum DisciplineStatus { attention, approved, inProgress }
 
 class DisciplineEntity {
+  final String? id;
   final String code;
   final String name;
   final String professor;
@@ -21,6 +22,7 @@ class DisciplineEntity {
   final List<GradeEntity> grades;
 
   const DisciplineEntity({
+    this.id,
     required this.name,
     required this.code,
     required this.professor,
@@ -40,6 +42,7 @@ class DisciplineEntity {
   });
 
   DisciplineEntity copyWith({
+    String? id,
     String? name,
     String? code,
     String? professor,
@@ -58,6 +61,7 @@ class DisciplineEntity {
     List<GradeEntity>? grades,
   }) {
     return DisciplineEntity(
+      id: id ?? this.id,
       name: name ?? this.name,
       code: code ?? this.code,
       professor: professor ?? this.professor,

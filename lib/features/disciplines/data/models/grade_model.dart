@@ -22,9 +22,22 @@ class GradeModel {
       id: json['id'] as String? ?? '',
       name: (json['name'] ?? json['label'] ?? '') as String,
       grade: json['grade']?.toString(),
-      weight: json['weight'] != null ? int.tryParse(json['weight'].toString()) : null,
+      weight: json['weight'] != null
+          ? int.tryParse(json['weight'].toString())
+          : null,
       type: json['type'] as String?,
       date: json['date'] as String?,
+    );
+  }
+
+  factory GradeModel.fromEntity(GradeEntity entity) {
+    return GradeModel(
+      id: entity.code,
+      name: entity.label,
+      grade: entity.grade,
+      weight: entity.weight,
+      type: entity.type,
+      date: entity.date,
     );
   }
 

@@ -11,4 +11,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appTitle => 'Academic Life';
+
+  @override
+  String get disciplinesTitle => 'Disciplines';
+
+  @override
+  String get disciplinesSubtitle => 'Track your disciplines and grades';
+
+  @override
+  String get disciplinesCurrentSemester => '2024.2 - Current Semester';
+
+  @override
+  String get importAction => 'Import';
+
+  @override
+  String get newAction => 'New';
 }

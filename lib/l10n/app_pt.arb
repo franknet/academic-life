@@ -3,5 +3,25 @@
   "appTitle": "Vida Acadêmica",
   "@appTitle": {
     "description": "Título principal do aplicativo"
+  },
+  "disciplinesTitle": "Disciplinas",
+  "@disciplinesTitle": {
+    "description": "Título da página de disciplinas"
+  },
+  "disciplinesSubtitle": "Acompanhe suas disciplinas e notas",
+  "@disciplinesSubtitle": {
+    "description": "Subtítulo da página de disciplinas"
+  },
+  "disciplinesCurrentSemester": "2024.2 - Semestre Vigente",
+  "@disciplinesCurrentSemester": {
+    "description": "Rótulo do semestre vigente"
+  },
+  "importAction": "Importar",
+  "@importAction": {
+    "description": "Ação para importar disciplinas"
+  },
+  "newAction": "Nova",
+  "@newAction": {
+    "description": "Ação para adicionar uma nova disciplina"
   }
 }

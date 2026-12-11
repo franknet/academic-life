@@ -103,6 +103,36 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Vida Acadêmica'**
   String get appTitle;
+
+  /// Título da página de disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplinas'**
+  String get disciplinesTitle;
+
+  /// Subtítulo da página de disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Acompanhe suas disciplinas e notas'**
+  String get disciplinesSubtitle;
+
+  /// Rótulo do semestre vigente
+  ///
+  /// In pt, this message translates to:
+  /// **'2024.2 - Semestre Vigente'**
+  String get disciplinesCurrentSemester;
+
+  /// Ação para importar disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar'**
+  String get importAction;
+
+  /// Ação para adicionar uma nova disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova'**
+  String get newAction;
 }
 
 class _AppLocalizationsDelegate

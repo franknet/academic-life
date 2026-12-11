@@ -1,17 +1,34 @@
+import 'dart:developer';
+
 import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
 import 'package:academic_life/features/disciplines/domain/entities/grade_entity.dart';
+import 'package:academic_life/features/disciplines/domain/usecases/add_discipline_use_case.dart';
+import 'package:academic_life/features/disciplines/domain/usecases/delete_discipline_use_case.dart';
 import 'package:academic_life/features/disciplines/domain/usecases/get_disciplines_use_case.dart';
+import 'package:academic_life/features/disciplines/domain/usecases/update_discipline_use_case.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_event.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
   final GetDisciplinesUseCase getDisciplinesUseCase;
+  final AddDisciplineUseCase addDisciplineUseCase;
+  final UpdateDisciplineUseCase updateDisciplineUseCase;
+  final DeleteDisciplineUseCase deleteDisciplineUseCase;
+  final String? _editingId;
 
   DisciplineBloc({
     required this.getDisciplinesUseCase,
+    required this.addDisciplineUseCase,
+    required this.updateDisciplineUseCase,
+    required this.deleteDisciplineUseCase,
     DisciplineEntity? initialDiscipline,
-  }) : super(
+  }) : _editingId = (initialDiscipline?.id?.isNotEmpty == true)
+           ? initialDiscipline!.id
+           : (initialDiscipline?.code.isNotEmpty == true
+                 ? initialDiscipline!.code
+                 : null),
+       super(
          initialDiscipline != null
              ? DisciplinePageState(
                  status: DisciplinePageStatus.loaded,
@@ -257,17 +274,73 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     );
   }
 
-  void _onSaveEvent(
+  Future<void> _onSaveEvent(
     DisciplineSaveEvent event,
     Emitter<DisciplinePageState> emit,
-  ) {
-    emit(state.copyWith(status: DisciplinePageStatus.success));
+  ) async {
+    final name = state.disciplineName.trim();
+    if (name.isEmpty) {
+      emit(state.copyWith(status: DisciplinePageStatus.error));
+      return;
+    }
+
+    emit(state.copyWith(status: DisciplinePageStatus.loading));
+
+    try {
+      final discipline = DisciplineEntity(
+        name: name,
+        code: state.disciplineCode.trim(),
+        professor: state.teacherName.trim(),
+        semester: state.semester.trim(),
+        room: state.room.trim().isEmpty ? null : state.room.trim(),
+        color: state.color,
+        workloadHours: state.workloadHours.trim().isEmpty
+            ? null
+            : state.workloadHours.trim(),
+        minimumGrade: state.minimumGrade,
+        gradingSystem: state.gradingSystem,
+        scheduleTimes: state.scheduleTimes,
+        grades: state.grades,
+      );
+
+      if (_editingId != null && _editingId.isNotEmpty) {
+        await updateDisciplineUseCase(discipline.copyWith(id: _editingId));
+      } else {
+        await addDisciplineUseCase(discipline);
+      }
+      emit(state.copyWith(status: DisciplinePageStatus.success));
+    } catch (error, stackTrace) {
+      log(
+        error.toString(),
+        name: 'DisciplineBloc: _onSaveEvent',
+        stackTrace: stackTrace,
+      );
+      emit(state.copyWith(status: DisciplinePageStatus.error));
+    }
   }
 
-  void _onDeleteEvent(
+  Future<void> _onDeleteEvent(
     DisciplineDeleteEvent event,
     Emitter<DisciplinePageState> emit,
-  ) {
-    emit(state.copyWith(status: DisciplinePageStatus.deleted));
+  ) async {
+    final id = _editingId;
+    if (id == null || id.isEmpty) {
+      emit(state.copyWith(status: DisciplinePageStatus.error));
+      return;
+    }
+
+    emit(state.copyWith(status: DisciplinePageStatus.loading));
+
+    try {
+      await deleteDisciplineUseCase(id);
+      emit(state.copyWith(status: DisciplinePageStatus.deleted));
+    } catch (error, stackTrace) {
+      log(
+        error.toString(),
+        name: 'DisciplineBloc: _onDeleteEvent',
+        stackTrace: stackTrace,
+      );
+      emit(state.copyWith(status: DisciplinePageStatus.error));
+    }
   }
 }

@@ -175,7 +175,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
             if (isEditing)
               _buildDeleteButton(context)
                   .withPadding(const EdgeInsets.only(right: 8.0)),
-            _buildSaveButton(context)
+            _buildSaveButton(context, isEditing: isEditing)
                 .withPadding(const EdgeInsets.only(right: 16.0)),
           ],
         ],
@@ -186,21 +186,19 @@ class _DisciplinePageState extends State<DisciplinePage> {
       body: BlocListener<DisciplineBloc, DisciplinePageState>(
         listener: (context, state) {
           if (state.status == DisciplinePageStatus.success) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Disciplina salva com sucesso!'),
-                backgroundColor: Color(0xFF059669),
-              ),
+            _showResultDialog(
+              context,
+              title: isEditing ? 'Disciplina Atualizada' : 'Disciplina Salva',
+              message: isEditing
+                  ? 'Disciplina atualizada com sucesso!'
+                  : 'Disciplina salva com sucesso!',
             );
-            context.pop();
           } else if (state.status == DisciplinePageStatus.deleted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Disciplina excluída com sucesso!'),
-                backgroundColor: Color(0xFFDC2626),
-              ),
+            _showResultDialog(
+              context,
+              title: 'Disciplina Excluída',
+              message: 'Disciplina excluída com sucesso!',
             );
-            context.pop();
           } else if (state.status == DisciplinePageStatus.error) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Erro ao salvar disciplina')),
@@ -928,65 +926,103 @@ class _DisciplinePageState extends State<DisciplinePage> {
 
   Widget _buildDeleteButton(BuildContext context, {bool isCompact = false}) {
     final theme = Theme.of(context);
-    if (isCompact) {
-      return FilledButton.icon(
-        style: FilledButton.styleFrom(
-          backgroundColor: theme.colorScheme.error,
-          foregroundColor: theme.colorScheme.onError,
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12.0),
-          ),
-        ),
-        onPressed: () => _confirmDelete(context),
-        icon: const Icon(Icons.delete_outline, size: 20.0),
-        label: const Text('Excluir', style: AppTextStyle.bold14),
-      );
-    }
+    return BlocSelector<DisciplineBloc, DisciplinePageState, bool>(
+      selector: (state) => state.status == DisciplinePageStatus.loading,
+      builder: (context, isLoading) {
+        final onPressed = isLoading ? null : () => _confirmDelete(context);
 
-    return IconButton(
-      style: IconButton.styleFrom(
-        backgroundColor: theme.colorScheme.error,
-        foregroundColor: theme.colorScheme.onError,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10.0),
-        ),
-      ),
-      icon: const Icon(Icons.delete_outline, size: 20.0),
-      tooltip: 'Excluir disciplina',
-      onPressed: () => _confirmDelete(context),
+        if (isCompact) {
+          return FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: theme.colorScheme.error,
+              foregroundColor: theme.colorScheme.onError,
+              disabledBackgroundColor: theme.colorScheme.error,
+              disabledForegroundColor: theme.colorScheme.onError,
+              minimumSize: const Size(0, 48),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12.0),
+              ),
+            ),
+            onPressed: onPressed,
+            icon: const Icon(Icons.delete_outline, size: 20.0),
+            label: const Text('Excluir', style: AppTextStyle.bold14),
+          );
+        }
+
+        return IconButton(
+          style: IconButton.styleFrom(
+            backgroundColor: theme.colorScheme.error,
+            foregroundColor: theme.colorScheme.onError,
+            disabledBackgroundColor: theme.colorScheme.error,
+            disabledForegroundColor: theme.colorScheme.onError,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10.0),
+            ),
+          ),
+          icon: const Icon(Icons.delete_outline, size: 20.0),
+          tooltip: 'Excluir disciplina',
+          onPressed: onPressed,
+        );
+      },
     );
   }
 
-  Widget _buildSaveButton(BuildContext context, {bool isCompact = false}) {
+  Widget _buildSaveButton(
+    BuildContext context, {
+    bool isCompact = false,
+    bool isEditing = false,
+  }) {
     final theme = Theme.of(context);
-    if (isCompact) {
-      return FilledButton.icon(
-        style: FilledButton.styleFrom(
-          backgroundColor: theme.colorScheme.primary,
-          foregroundColor: theme.colorScheme.onPrimary,
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12.0),
-          ),
-        ),
-        onPressed: () => _bloc.add(const DisciplineSaveEvent()),
-        icon: const Icon(Icons.save, size: 20.0),
-        label: const Text('Salvar', style: AppTextStyle.bold14),
-      );
-    }
+    return BlocSelector<DisciplineBloc, DisciplinePageState, bool>(
+      selector: (state) => state.status == DisciplinePageStatus.loading,
+      builder: (context, isSaving) {
+        final onPressed = isSaving
+            ? null
+            : () => _confirmSave(context, isEditing: isEditing);
+        final icon = isSaving
+            ? SizedBox(
+                width: 18.0,
+                height: 18.0,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.0,
+                  color: theme.colorScheme.onPrimary,
+                ),
+              )
+            : const Icon(Icons.save, size: 20.0);
 
-    return IconButton(
-      style: IconButton.styleFrom(
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10.0),
-        ),
-      ),
-      icon: const Icon(Icons.save, size: 20.0),
-      tooltip: 'Salvar disciplina',
-      onPressed: () => _bloc.add(const DisciplineSaveEvent()),
+        if (isCompact) {
+          return FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: theme.colorScheme.primary,
+              foregroundColor: theme.colorScheme.onPrimary,
+              disabledBackgroundColor: theme.colorScheme.primary,
+              disabledForegroundColor: theme.colorScheme.onPrimary,
+              minimumSize: const Size(0, 48),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12.0),
+              ),
+            ),
+            onPressed: onPressed,
+            icon: icon,
+            label: const Text('Salvar', style: AppTextStyle.bold14),
+          );
+        }
+
+        return IconButton(
+          style: IconButton.styleFrom(
+            backgroundColor: theme.colorScheme.primary,
+            foregroundColor: theme.colorScheme.onPrimary,
+            disabledBackgroundColor: theme.colorScheme.primary,
+            disabledForegroundColor: theme.colorScheme.onPrimary,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10.0),
+            ),
+          ),
+          icon: icon,
+          tooltip: 'Salvar disciplina',
+          onPressed: onPressed,
+        );
+      },
     );
   }
 
@@ -1013,9 +1049,68 @@ class _DisciplinePageState extends State<DisciplinePage> {
               _buildDeleteButton(context, isCompact: true).expanded(),
               const SizedBox(width: 12.0),
             ],
-            _buildSaveButton(context, isCompact: true).expanded(),
+            _buildSaveButton(
+              context,
+              isCompact: true,
+              isEditing: isEditing,
+            ).expanded(),
           ],
         ),
+      ),
+    );
+  }
+
+  void _confirmSave(BuildContext context, {required bool isEditing}) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(
+          isEditing ? 'Atualizar Disciplina' : 'Salvar Disciplina',
+          style: AppTextStyle.bold16,
+        ),
+        content: Text(
+          isEditing
+              ? 'Deseja salvar as alterações desta disciplina?'
+              : 'Deseja salvar esta nova disciplina?',
+          style: AppTextStyle.normal14,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              _bloc.add(const DisciplineSaveEvent());
+            },
+            child: Text(isEditing ? 'Atualizar' : 'Salvar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showResultDialog(
+    BuildContext context, {
+    required String title,
+    required String message,
+  }) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: Text(title, style: AppTextStyle.bold16),
+        content: Text(message, style: AppTextStyle.normal14),
+        actions: [
+          FilledButton(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              context.pop();
+            },
+            child: const Text('OK'),
+          ),
+        ],
       ),
     );
   }

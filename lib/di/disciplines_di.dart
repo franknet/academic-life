@@ -1,5 +1,9 @@
 import 'package:academic_life/core/networking/http_client.dart';
+import 'package:academic_life/features/disciplines/data/datasources/disciplines_database.dart';
 import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
+import 'package:academic_life/features/disciplines/domain/usecases/add_discipline_use_case.dart';
+import 'package:academic_life/features/disciplines/domain/usecases/delete_discipline_use_case.dart';
+import 'package:academic_life/features/disciplines/domain/usecases/update_discipline_use_case.dart';
 import 'package:get_it/get_it.dart';
 import 'package:academic_life/features/disciplines/data/datasources/disciplines_api.dart';
 import 'package:academic_life/features/disciplines/data/repository_impl.dart';
@@ -14,24 +18,45 @@ class DisciplinesDI {
     getIt.registerLazySingleton<DisciplinesApi>(
       () => DisciplinesApi(client: getIt<HttpClient>()),
     );
+    getIt.registerLazySingleton<DisciplinesDatabase>(
+      () => DisciplinesDatabase(),
+    );
 
     // Repositories
     getIt.registerLazySingleton<DisciplinesRepository>(
-      () => DisciplineRepositoryImpl(disciplinesApi: getIt<DisciplinesApi>()),
+      () => DisciplineRepositoryImpl(
+        disciplinesApi: getIt<DisciplinesApi>(),
+        disciplinesDatabase: getIt<DisciplinesDatabase>(),
+      ),
     );
 
     // Use Cases
     getIt.registerLazySingleton<GetDisciplinesUseCase>(
       () => GetDisciplinesUseCase(repository: getIt<DisciplinesRepository>()),
     );
+    getIt.registerLazySingleton<AddDisciplineUseCase>(
+      () => AddDisciplineUseCase(repository: getIt<DisciplinesRepository>()),
+    );
+    getIt.registerLazySingleton<UpdateDisciplineUseCase>(
+      () => UpdateDisciplineUseCase(repository: getIt<DisciplinesRepository>()),
+    );
+    getIt.registerLazySingleton<DeleteDisciplineUseCase>(
+      () => DeleteDisciplineUseCase(repository: getIt<DisciplinesRepository>()),
+    );
 
     // BLoCs
     getIt.registerFactory<DisciplinesBloc>(
-      () => DisciplinesBloc(useCase: getIt<GetDisciplinesUseCase>()),
+      () => DisciplinesBloc(
+        getDisciplinesUseCase: getIt<GetDisciplinesUseCase>(),
+        addDisciplineUseCase: getIt<AddDisciplineUseCase>(),
+      ),
     );
     getIt.registerFactoryParam<DisciplineBloc, DisciplineEntity?, void>(
       (initialDiscipline, _) => DisciplineBloc(
         getDisciplinesUseCase: getIt<GetDisciplinesUseCase>(),
+        addDisciplineUseCase: getIt<AddDisciplineUseCase>(),
+        updateDisciplineUseCase: getIt<UpdateDisciplineUseCase>(),
+        deleteDisciplineUseCase: getIt<DeleteDisciplineUseCase>(),
         initialDiscipline: initialDiscipline,
       ),
     );

@@ -88,7 +88,7 @@ class DisciplinesLoadedState extends DisciplinesState {
 
 class DisciplinesErrorState extends DisciplinesState {
   final String message;
-  const DisciplinesErrorState(this.message);
+  const DisciplinesErrorState({required this.message});
 
   @override
   List<Object?> get props => [message];

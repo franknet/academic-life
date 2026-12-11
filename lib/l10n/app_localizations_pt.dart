@@ -11,4 +11,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get appTitle => 'Vida Acadêmica';
+
+  @override
+  String get disciplinesTitle => 'Disciplinas';
+
+  @override
+  String get disciplinesSubtitle => 'Acompanhe suas disciplinas e notas';
+
+  @override
+  String get disciplinesCurrentSemester => '2024.2 - Semestre Vigente';
+
+  @override
+  String get importAction => 'Importar';
+
+  @override
+  String get newAction => 'Nova';
 }

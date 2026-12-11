@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:academic_life/features/{{feature}}/presentation/bloc/{{feature}}/{{feature}}_bloc.dart';
 import 'package:academic_life/features/{{feature}}/presentation/bloc/{{feature}}/{{feature}}_event.dart';
@@ -25,9 +26,11 @@ class _{{Feature}}sPageState extends State<{{Feature}}sPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('{{Feature}}s'),
+        title: Text(l10n.{{feature}}sTitle),
       ),
       body: BlocConsumer<{{Feature}}Bloc, {{Feature}}State>(
         listener: (context, state) {
@@ -43,8 +46,8 @@ class _{{Feature}}sPageState extends State<{{Feature}}sPage> {
           }
 
           if (state.items.isEmpty) {
-            return const Text(
-              'Nenhum item encontrado',
+            return Text(
+              l10n.{{feature}}sEmptyMessage,
               style: AppTextStyle.normal16,
             ).centered();
           }

@@ -43,7 +43,7 @@ dependencies:
   # Firebase
   firebase_core:
   firebase_auth:
-  firebase_database:
+  cloud_firestore:
   firebase_remote_config:
   firebase_analytics:
   firebase_messaging:

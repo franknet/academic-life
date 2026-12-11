@@ -1,4 +1,5 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -20,6 +21,7 @@ class {{FEATURE_PASCAL}}BottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Padding(
       padding: EdgeInsets.only(
@@ -46,9 +48,9 @@ class {{FEATURE_PASCAL}}BottomSheet extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('{{TITLE_PT_BR}}', style: AppTextStyle.bold20),
+                  Text(l10n.{{TITLE_KEY}}, style: AppTextStyle.bold20),
                   Text(
-                    '{{SUBTITLE_PT_BR}}',
+                    l10n.{{SUBTITLE_KEY}},
                     style: AppTextStyle.normal12.copyWith(
                       color: theme.colorScheme.outline,
                     ),

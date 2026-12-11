@@ -61,7 +61,33 @@ class DisciplineModel {
           ?.map((e) => e.toString())
           .toList(),
       grades: (json['grades'] as List<dynamic>? ?? [])
-          .map<GradeModel>((grade) => GradeModel.fromJson(grade as Map<String, dynamic>))
+          .map<GradeModel>(
+            (grade) => GradeModel.fromJson(grade as Map<String, dynamic>),
+          )
+          .toList(),
+    );
+  }
+
+  factory DisciplineModel.fromEntity(DisciplineEntity entity) {
+    return DisciplineModel(
+      id: entity.id ?? entity.code,
+      name: entity.name,
+      code: entity.code,
+      professor: entity.professor,
+      semester: entity.semester,
+      color: entity.color,
+      workloadHours: entity.workloadHours,
+      room: entity.room,
+      attendancePercentage: entity.attendancePercentage,
+      status: entity.status.name,
+      statusDescription: entity.statusDescription,
+      nextEvaluation: entity.nextEvaluation,
+      currentGrade: entity.currentGrade,
+      minimumGrade: entity.minimumGrade,
+      gradingSystem: entity.gradingSystem,
+      scheduleTimes: entity.scheduleTimes,
+      grades: entity.grades
+          .map((grade) => GradeModel.fromEntity(grade))
           .toList(),
     );
   }
@@ -75,6 +101,7 @@ class DisciplineModel {
     }
 
     return DisciplineEntity(
+      id: id.isNotEmpty ? id : null,
       code: code ?? id,
       name: name,
       professor: professor ?? '',

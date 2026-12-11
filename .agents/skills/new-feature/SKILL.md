@@ -146,6 +146,8 @@ class DisciplinesApi {
 }
 ```
 
+For features persisted in **Cloud Firestore**, create `datasources/<feature>_database.dart` using `package:cloud_firestore/cloud_firestore.dart` (see `lib/features/disciplines/data/datasources/disciplines_database.dart` for the CRUD reference pattern).
+
 ### 2d. Repository Implementation (`repository_impl.dart`)
 Implements the domain contract, calls datasource, and maps models to entities.
 ```dart
@@ -182,6 +184,7 @@ class DisciplineRepositoryImpl implements DisciplinesRepository {
 - Pages in `presentation/pages/`.
 - Modular widgets in `presentation/components/`.
 - Styling via `AppTextStyle` and `widget_extensions.dart`.
+- Static UI strings via `AppLocalizations.of(context)` (`lib/l10n/app_localizations.dart`). Add keys to both `lib/l10n/app_pt.arb` (`pt-BR`) and `lib/l10n/app_en.arb` (`en`) and run `flutter gen-l10n`.
 
 ---
 

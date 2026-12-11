@@ -125,7 +125,7 @@ This document describes the specialized agents available for the Academic Life F
 - Discovers and retrieves screen specifications using Stitch MCP (`list_screens`, `get_screen`, `download_file`)
 - Maps Stitch design tokens (Tailwind spacing, colors, border radiuses, typography) to Flutter
 - Enforces `AppTextStyle` (no inline `TextStyle()`) and `widget_extensions.dart`
-- Preserves Brazilian Portuguese (`pt-BR`) for user-facing copy
+- Localizes static user-facing copy with `AppLocalizations.of(context)` (keys in `lib/l10n/app_pt.arb` and `lib/l10n/app_en.arb`)
 - Deconstructs screens into atomic components and full-screen pages
 - Handles normal, loading, and empty states ("Sem Dados")
 

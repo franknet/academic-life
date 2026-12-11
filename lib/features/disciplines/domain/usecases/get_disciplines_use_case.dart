@@ -6,7 +6,5 @@ class GetDisciplinesUseCase {
 
   GetDisciplinesUseCase({required this.repository});
 
-  Future<List<DisciplineEntity>> call() async {
-    return repository.getDisciplines();
-  }
+  Stream<List<DisciplineEntity>> call() => repository.getDisciplines();
 }

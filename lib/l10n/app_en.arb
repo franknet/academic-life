@@ -1,4 +1,9 @@
 {
   "@@locale": "en",
-  "appTitle": "Academic Life"
+  "appTitle": "Academic Life",
+  "disciplinesTitle": "Disciplines",
+  "disciplinesSubtitle": "Track your disciplines and grades",
+  "disciplinesCurrentSemester": "2024.2 - Current Semester",
+  "importAction": "Import",
+  "newAction": "New"
 }

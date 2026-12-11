@@ -7,6 +7,7 @@ import 'package:academic_life/features/disciplines/presentation/components/disci
 import 'package:academic_life/features/disciplines/presentation/components/discipline_filter_chips.dart';
 import 'package:academic_life/features/disciplines/presentation/components/discipline_item.dart';
 import 'package:academic_life/features/disciplines/presentation/components/discipline_performance_card.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/main_navigation.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
@@ -46,6 +47,7 @@ class _DisciplinesPageState extends State<DisciplinesPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final screenWidth = MediaQuery.sizeOf(context).width;
     final isTablet = screenWidth >= 600;
 
@@ -55,9 +57,9 @@ class _DisciplinesPageState extends State<DisciplinesPage> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Disciplinas', style: AppTextStyle.bold20),
+            Text(l10n.disciplinesTitle, style: AppTextStyle.bold20),
             Text(
-              'Acompanhe suas disciplinas e notas',
+              l10n.disciplinesSubtitle,
               style: AppTextStyle.normal12.copyWith(
                 color: theme.colorScheme.outline,
               ),
@@ -87,7 +89,7 @@ class _DisciplinesPageState extends State<DisciplinesPage> {
                   ),
                   const SizedBox(width: 6.0),
                   Text(
-                    '2024.2 - Semestre Vigente',
+                    l10n.disciplinesCurrentSemester,
                     style: AppTextStyle.bold12.copyWith(
                       color: theme.colorScheme.onSurface,
                     ),
@@ -95,20 +97,74 @@ class _DisciplinesPageState extends State<DisciplinesPage> {
                 ],
               ),
             ),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 14.0,
-                vertical: 8.0,
+          if (isTablet) ...[
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: theme.colorScheme.onSurface,
+                side: BorderSide(
+                  color: theme.colorScheme.outlineVariant,
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14.0,
+                  vertical: 8.0,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.0),
+                ),
               ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10.0),
+              icon: const Icon(Icons.upload, size: 18.0),
+              label: Text(l10n.importAction, style: AppTextStyle.bold12),
+              onPressed: () {
+                // TODO: Wire ImportDisciplinesUseCase action.
+              },
+            ).withPadding(const EdgeInsets.only(left: 8.0, right: 8.0)),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14.0,
+                  vertical: 8.0,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.0),
+                ),
               ),
-            ),
-            icon: const Icon(Icons.add, size: 18.0),
-            label: const Text('Nova', style: AppTextStyle.bold12),
-            onPressed: () => context.push(MainNavigation.disciplinesDiscipline),
-          ).withPadding(const EdgeInsets.only(right: 16.0)),
+              icon: const Icon(Icons.add, size: 18.0),
+              label: Text(l10n.newAction, style: AppTextStyle.bold12),
+              onPressed: () =>
+                  context.push(MainNavigation.disciplinesDiscipline),
+            ).withPadding(const EdgeInsets.only(right: 16.0)),
+          ] else ...[
+            IconButton(
+              style: IconButton.styleFrom(
+                backgroundColor: theme.colorScheme.surface,
+                foregroundColor: theme.colorScheme.primary,
+                side: BorderSide(
+                  color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.0),
+                ),
+              ),
+              icon: const Icon(Icons.upload, size: 20.0),
+              tooltip: l10n.importAction,
+              onPressed: () {
+                // TODO: Wire ImportDisciplinesUseCase action.
+              },
+            ).withPadding(const EdgeInsets.only(right: 6.0)),
+            IconButton(
+              style: IconButton.styleFrom(
+                backgroundColor: theme.colorScheme.primary,
+                foregroundColor: theme.colorScheme.onPrimary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.0),
+                ),
+              ),
+              icon: const Icon(Icons.add, size: 20.0),
+              tooltip: l10n.newAction,
+              onPressed: () =>
+                  context.push(MainNavigation.disciplinesDiscipline),
+            ).withPadding(const EdgeInsets.only(right: 12.0)),
+          ],
         ],
       ),
       body: BlocBuilder<DisciplinesBloc, DisciplinesState>(

@@ -50,6 +50,7 @@ lib/
         ├── data/                    # Data Access & Mapping
         │   ├── datasources/
         │   │   ├── disciplines_api.dart       # Receives HttpClient, calls client.request(...)
+        │   │   ├── disciplines_database.dart  # Cloud Firestore CRUD datasource (FirebaseFirestore)
         │   │   └── disciplines_request.dart   # Extends HttpRequest
         │   ├── models/
         │   │   ├── discipline_model.dart      # fromJson, toJson, toEntity
@@ -79,7 +80,7 @@ lib/
 
 ## Conventions & Rules
 
-- **Languages**: Brazilian Portuguese (`pt-BR`) for user-visible UI labels. English for code, class names, files, and comments.
+- **Localization & Languages**: All static user-visible UI labels must use `AppLocalizations.of(context)` (`lib/l10n/app_localizations.dart`), with keys in both `lib/l10n/app_pt.arb` (`pt-BR`) and `lib/l10n/app_en.arb` (`en`). English for code, class names, files, and comments.
 - **Styling**: Always use tokens from `AppTextStyle` and extension methods from `widget_extensions.dart` (`.withPadding()`, `.safeArea()`, `.expanded()`, `.centered()`).
 - **BLoCs**: Must receive use cases via constructor injection. Every event handler must call `emit()`.
 - **Dependency Injection**: Each feature defines its own DI module (`lib/di/<feature>_di.dart`) with `static void register(GetIt getIt)`. Registered centrally via `DependenciesManager.instance.init()`.

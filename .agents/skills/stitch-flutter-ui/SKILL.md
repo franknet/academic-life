@@ -138,9 +138,12 @@ Never dump an entire Stitch screen into a single monolithic widget.
   - `widget.centered()`
   - `widget.safeArea()`
   - `widget.sliver()`
-- **All UI copy must be Brazilian Portuguese (`pt-BR`)**:
-  - Copy labels, placeholders, empty state messages verbatim from the Stitch prototype.
-  - Examples: `"Disciplinas"`, `"Sem disciplinas cadastradas"`, `"2º Semestre • 2024"`, `"Média Geral"`, `"Adicionar Avaliação"`.
+- **All static UI copy must use `AppLocalizations` (no hardcoded strings)**:
+  - Never hardcode user-facing text directly in widgets.
+  - Add every static string key to both `lib/l10n/app_pt.arb` (template, Brazilian Portuguese `pt-BR`, copied from the Stitch prototype) and `lib/l10n/app_en.arb` (English `en`).
+  - Run `flutter gen-l10n` (also configured as `preLaunchTask` in `.vscode/launch.json`) and access via `final l10n = AppLocalizations.of(context);`.
+  - Import: `import 'package:academic_life/l10n/app_localizations.dart';`
+  - Example keys: `disciplinesTitle` (`"Disciplinas"` / `"Disciplines"`), `disciplinesEmptyTitle` (`"Sem disciplinas cadastradas"` / `"No disciplines registered"`), `averageLabel` (`"Média Geral"` / `"Overall Average"`), `addEvaluationAction` (`"Adicionar Avaliação"` / `"Add Evaluation"`).
 - **Code identifiers and comments must be in English**:
   - Class names, variable names, and comments in English (`class DisciplineEmptyState`, `final String title`).
 
@@ -156,6 +159,7 @@ import 'package:academic_life/features/disciplines/presentation/bloc/disciplines
 import 'package:academic_life/features/disciplines/presentation/components/discipline_empty_state.dart';
 import 'package:academic_life/features/disciplines/presentation/components/discipline_item.dart';
 import 'package:academic_life/features/disciplines/presentation/components/disciplines_insight_item.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -166,10 +170,11 @@ class DisciplinesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Disciplinas'),
+        title: Text(l10n.disciplinesTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
@@ -193,9 +198,9 @@ class DisciplinesPage extends StatelessWidget {
                 child: Row(
                   spacing: 8.0,
                   children: [
-                    DisciplinesInsightItem(title: 'Média Geral', value: '8,7').expanded(),
-                    DisciplinesInsightItem(title: 'Aprovados', value: '1').expanded(),
-                    DisciplinesInsightItem(title: 'Reprovados', value: '0').expanded(),
+                    DisciplinesInsightItem(title: l10n.overallAverage, value: '8,7').expanded(),
+                    DisciplinesInsightItem(title: l10n.approvedCount, value: '1').expanded(),
+                    DisciplinesInsightItem(title: l10n.failedCount, value: '0').expanded(),
                   ],
                 ).withPadding(const EdgeInsets.all(16.0)),
               ),
@@ -231,6 +236,7 @@ class DisciplinesPage extends StatelessWidget {
 ### 4b. BottomSheet Component (Mapped from Stitch `<aside>`)
 ```dart
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -240,6 +246,7 @@ class NewDisciplineBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Padding(
       padding: EdgeInsets.only(
@@ -266,9 +273,9 @@ class NewDisciplineBottomSheet extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Nova Avaliação', style: AppTextStyle.bold20),
+                  Text(l10n.newEvaluationTitle, style: AppTextStyle.bold20),
                   Text(
-                    'Insira os detalhes da prova, trabalho ou atividade',
+                    l10n.newEvaluationSubtitle,
                     style: AppTextStyle.normal12.copyWith(color: theme.colorScheme.outline),
                   ),
                 ],
@@ -295,7 +302,7 @@ class NewDisciplineBottomSheet extends StatelessWidget {
 
 Before finishing any Flutter UI implementation based on Stitch:
 1. [ ] **Screen Fidelity**: All visual sections (header, stats, cards, actions, empty states) from the Stitch prototype are represented.
-2. [ ] **Language**: All user-facing strings are in Brazilian Portuguese (`pt-BR`).
+2. [ ] **Localization**: All static user-facing strings use `AppLocalizations.of(context)` with keys registered in both `lib/l10n/app_pt.arb` (`pt-BR`) and `lib/l10n/app_en.arb` (`en`), and `flutter gen-l10n` ran cleanly.
 3. [ ] **Design Tokens**: `AppTextStyle` used for all typography; `widget_extensions.dart` used for padding/expanded/safeArea.
 4. [ ] **Icons**: All Material Symbols from Stitch correctly mapped to Flutter `Icons.*`.
 5. [ ] **BLoC Integration**: Dynamic state uses `BlocBuilder`/`BlocSelector`/`BlocConsumer`.

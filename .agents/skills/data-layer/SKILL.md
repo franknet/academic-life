@@ -2,8 +2,8 @@
 name: data-layer
 description: >-
   Use this skill when creating or modifying the data layer for a feature in Academic Life,
-  including models/DTOs, HTTP requests (such as DisciplinesRequest), datasources (such as DisciplinesApi with HttpClient),
-  and repository implementations (such as DisciplineRepositoryImpl).
+  including models/DTOs, HTTP requests (such as DisciplinesRequest), datasources (such as DisciplinesApi with HttpClient
+  or DisciplinesDatabase with Cloud Firestore), and repository implementations (such as DisciplineRepositoryImpl).
 ---
 
 # Data Layer — Academic Life
@@ -16,6 +16,7 @@ This skill outlines the concrete standards and code implementations for the Data
 lib/features/<feature>/data/
 ├── datasources/
 │   ├── <feature>_api.dart             # e.g., disciplines_api.dart (Remote datasource via HttpClient)
+│   ├── <feature>_database.dart        # e.g., disciplines_database.dart (Cloud Firestore CRUD datasource)
 │   └── <feature>_request.dart         # e.g., disciplines_request.dart (HttpRequest definition)
 ├── models/
 │   ├── <feature>_model.dart           # e.g., discipline_model.dart (DTO with fromJson/toJson/toEntity)
@@ -134,9 +135,9 @@ From `package:academic_life/core/networking/http_client.dart`:
 
 ---
 
-## 3. Data Sources (API / Local)
+## 3. Data Sources (API / Cloud Firestore / Local)
 
-Data sources handle raw communication with external APIs or local persistence. Remote data sources receive `HttpClient` via constructor injection and execute requests with `client.request(request)`.
+Data sources handle raw communication with external APIs, Cloud Firestore, or local persistence. Remote HTTP data sources receive `HttpClient` via constructor injection and execute requests with `client.request(request)`. Cloud Firestore data sources live in `data/datasources/<feature>_database.dart` and use `cloud_firestore` (`FirebaseFirestore`).
 
 ### Reference Implementation: `DisciplinesApi`
 Path: `lib/features/disciplines/data/datasources/disciplines_api.dart`
@@ -182,6 +183,47 @@ class DisciplinesApi {
 - `HttpNotFoundException`: 404 Not Found.
 - `HttpServerException`: 5xx server errors (`statusCode = 500`).
 - `HttpException`: General HTTP exception fallback with `message`, `statusCode`, `data`, and `uri`.
+
+### Reference Implementation: `DisciplinesDatabase` (Cloud Firestore)
+Path: `lib/features/disciplines/data/datasources/disciplines_database.dart`
+
+```dart
+import 'package:academic_life/features/disciplines/data/models/discipline_model.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+class DisciplinesDatabase {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  Future<void> addDiscipline(DisciplineModel discipline) async {
+    await _firestore.collection('disciplines').add(discipline.toJson());
+  }
+
+  Future<void> updateDiscipline(DisciplineModel discipline) async {
+    await _firestore
+        .collection('disciplines')
+        .doc(discipline.id)
+        .update(discipline.toJson());
+  }
+
+  Future<void> deleteDiscipline(String id) async {
+    await _firestore.collection('disciplines').doc(id).delete();
+  }
+
+  Future<DisciplineModel> getDiscipline(String id) async {
+    final snapshot = await _firestore.collection('disciplines').doc(id).get();
+    return DisciplineModel.fromJson(snapshot.data()!);
+  }
+
+  Future<List<DisciplineModel>> getDisciplines() async {
+    final snapshot = await _firestore.collection('disciplines').get();
+    return snapshot.docs
+        .map((doc) => DisciplineModel.fromJson(doc.data()))
+        .toList();
+  }
+}
+```
+
+> **Package note:** Always import `package:cloud_firestore/cloud_firestore.dart` (not `firebase_firestore`).
 
 ---
 
@@ -273,8 +315,9 @@ void init() {
 - [ ] Models live in `data/models/` and implement `fromJson`, `toJson`, and `toEntity()`.
 - [ ] Nested models parse collections using `.map(...).toList()`.
 - [ ] HTTP Requests live in `data/datasources/<feature>_request.dart` and extend `HttpRequest` (or convenience classes).
-- [ ] Data sources live in `data/datasources/` and receive `HttpClient` via constructor injection.
-- [ ] Data source methods call `client.request(...)` and verify `response.isSuccessful`.
+- [ ] HTTP data sources live in `data/datasources/<feature>_api.dart` and receive `HttpClient` via constructor injection.
+- [ ] HTTP data source methods call `client.request(...)` and verify `response.isSuccessful`.
+- [ ] Cloud Firestore data sources live in `data/datasources/<feature>_database.dart` and use `package:cloud_firestore/cloud_firestore.dart` (`FirebaseFirestore`) with models (`toJson`/`fromJson`).
 - [ ] Repository implementations live in `data/repository_impl.dart` and implement the domain contract.
 - [ ] Domain entities are returned from repositories by calling `.toEntity()`.
 - [ ] Data sources and repositories are registered in `DependenciesManager`.
