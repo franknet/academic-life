@@ -5,9 +5,17 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "command": "flutter build web --pwa-strategy=none --no-web-resources-cdn",
+            "name": "Academic_life (chrome extension)",
+            "request": "launch",
+            "type": "node-terminal",
+            "preLaunchTask": "flutter gen-l10n"
+        },
+        {
             "name": "academic_life",
             "request": "launch",
             "type": "dart",
+            "preLaunchTask": "flutter gen-l10n",
             "args": [
                 "--dart-define-from-file=environment/debug/config.json"
             ]
@@ -17,6 +25,7 @@
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile",
+            "preLaunchTask": "flutter gen-l10n",
             "args": [
                 "--dart-define-from-file=environment/debug/config.json"
             ]
@@ -26,19 +35,9 @@
             "request": "launch",
             "type": "dart",
             "flutterMode": "release",
+            "preLaunchTask": "flutter gen-l10n",
             "args": [
                 "--dart-define-from-file=environment/prod/config.json"
-            ]
-        },
-        {
-            "name": "academic_life (chrome extension)",
-            "request": "launch",
-            "type": "dart",
-            "args": [
-                "build",
-                "web",
-                "--csp",
-                "--no-web-resources-cdn"
             ]
         }
     ]

@@ -1,0 +1,7 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Vida Acadêmica",
+  "@appTitle": {
+    "description": "Título principal do aplicativo"
+  }
+}
