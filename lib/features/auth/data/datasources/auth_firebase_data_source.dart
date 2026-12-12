@@ -120,6 +120,13 @@ class AuthFirebaseDataSource {
     }
   }
 
+  /// Returns the currently authenticated user without refreshing the ID token.
+  UserModel? get currentUser {
+    final user = firebaseAuth.currentUser;
+    if (user == null) return null;
+    return _toModel(user);
+  }
+
   /// Returns the persisted Firebase session user, refreshing its ID token.
   Future<UserModel?> getCurrentUser() async {
     final user = firebaseAuth.currentUser;

@@ -1,4 +1,5 @@
 import 'package:academic_life/core/networking/http_client.dart';
+import 'package:academic_life/features/auth/data/datasources/auth_firebase_data_source.dart';
 import 'package:academic_life/features/disciplines/data/datasources/disciplines_database.dart';
 import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
 import 'package:academic_life/features/disciplines/domain/usecases/add_discipline_use_case.dart';
@@ -19,7 +20,9 @@ class DisciplinesDI {
       () => DisciplinesApi(client: getIt<HttpClient>()),
     );
     getIt.registerLazySingleton<DisciplinesDatabase>(
-      () => DisciplinesDatabase(),
+      () => DisciplinesDatabase(
+        authDataSource: getIt<AuthFirebaseDataSource>(),
+      ),
     );
 
     // Repositories
