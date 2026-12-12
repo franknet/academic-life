@@ -6,6 +6,7 @@ import 'package:academic_life/features/auth/presentation/components/auth_bottom_
 import 'package:academic_life/features/auth/presentation/components/auth_hero_header.dart';
 import 'package:academic_life/features/auth/presentation/components/auth_text_field.dart';
 import 'package:academic_life/features/auth/presentation/components/password_strength_indicator.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/main_navigation.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
@@ -37,31 +38,32 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
       body: BlocConsumer<RegisterBloc, RegisterState>(
         listenWhen: (previous, current) =>
             previous.status != current.status ||
-            previous.errorMessage != current.errorMessage,
+            previous.error != current.error,
         listener: (context, state) {
           if (state.status == RegisterStatus.success) {
             ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
               ..showSnackBar(
                 SnackBar(
-                  content: const Text('Conta Criada com Sucesso!'),
+                  content: Text(l10n.authRegisterSuccess),
                   backgroundColor: colorScheme.tertiary,
                 ),
               );
             context.go(MainNavigation.disciplines);
           } else if (state.status == RegisterStatus.error &&
-              state.errorMessage != null) {
+              state.error != null) {
             ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
               ..showSnackBar(
                 SnackBar(
-                  content: Text(state.errorMessage!),
+                  content: Text(state.error!.localize(l10n)),
                   backgroundColor: colorScheme.error,
                 ),
               );
@@ -85,7 +87,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Text(
-                                'Criar sua conta',
+                                l10n.authRegisterTitle,
                                 style: AppTextStyle.bold20.copyWith(
                                   color: colorScheme.onSurface,
                                 ),
@@ -93,16 +95,16 @@ class _RegisterPageState extends State<RegisterPage> {
                               const SizedBox(height: 16),
                               AuthTextField(
                                 controller: _fullNameController,
-                                label: 'Nome Completo',
-                                hintText: 'Seu nome e sobrenome',
+                                label: l10n.authFullNameLabel,
+                                hintText: l10n.authFullNameHint,
                                 prefixIcon: Icons.person_outline,
                                 isRequired: true,
                               ),
                               const SizedBox(height: 12),
                               AuthTextField(
                                 controller: _emailController,
-                                label: 'E-mail',
-                                hintText: 'aluno@universidade.br',
+                                label: l10n.authEmailLabel,
+                                hintText: l10n.authEmailHint,
                                 prefixIcon: Icons.badge_outlined,
                                 keyboardType: TextInputType.emailAddress,
                                 isRequired: true,
@@ -110,7 +112,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               const SizedBox(height: 12),
                               AuthTextField(
                                 controller: _passwordController,
-                                label: 'Senha de Acesso',
+                                label: l10n.authPasswordLabel,
                                 hintText: '••••••••••••',
                                 prefixIcon: Icons.lock_outline,
                                 obscureText: state.obscurePassword,
@@ -140,7 +142,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               const SizedBox(height: 12),
                               AuthTextField(
                                 controller: _confirmPasswordController,
-                                label: 'Confirmar Senha',
+                                label: l10n.authConfirmPasswordLabel,
                                 hintText: '••••••••••••',
                                 prefixIcon: Icons.lock_reset_outlined,
                                 obscureText: state.obscureConfirmPassword,
@@ -196,20 +198,20 @@ class _RegisterPageState extends State<RegisterPage> {
                                     const SizedBox(width: 8),
                                     Text.rich(
                                       TextSpan(
-                                        text: 'Concordo com os ',
+                                        text: l10n.authTermsPrefix,
                                         style: AppTextStyle.normal12.copyWith(
                                           color: colorScheme.onSurfaceVariant,
                                         ),
                                         children: [
                                           TextSpan(
-                                            text: 'Termos de Uso',
+                                            text: l10n.authTermsOfUse,
                                             style: AppTextStyle.bold12.copyWith(
                                               color: colorScheme.primary,
                                             ),
                                           ),
-                                          const TextSpan(text: ' e a '),
+                                          TextSpan(text: l10n.authTermsAnd),
                                           TextSpan(
-                                            text: 'Política de Privacidade',
+                                            text: l10n.authPrivacyPolicy,
                                             style: AppTextStyle.bold12.copyWith(
                                               color: colorScheme.primary,
                                             ),
@@ -261,7 +263,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                             ),
                                             const SizedBox(width: 10),
                                             Text(
-                                              'Configurando seu semestre...',
+                                              l10n.authRegisterLoading,
                                               style: AppTextStyle.bold14,
                                             ),
                                           ],
@@ -271,7 +273,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                               MainAxisAlignment.center,
                                           children: [
                                             Text(
-                                              'Criar Conta no Academic Life',
+                                              l10n.authRegisterSubmit,
                                               style: AppTextStyle.bold14,
                                             ),
                                             const SizedBox(width: 8),
@@ -288,7 +290,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    'Já tem uma conta? ',
+                                    l10n.authAlreadyHaveAccount,
                                     style: AppTextStyle.normal12.copyWith(
                                       color: colorScheme.onSurfaceVariant,
                                     ),
@@ -299,7 +301,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Text(
-                                          'Entrar agora',
+                                          l10n.authSignInNow,
                                           style: AppTextStyle.bold12.copyWith(
                                             color: colorScheme.primary,
                                           ),

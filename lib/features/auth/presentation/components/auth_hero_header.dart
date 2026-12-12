@@ -1,4 +1,5 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -9,6 +10,7 @@ class AuthHeroHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -35,13 +37,13 @@ class AuthHeroHeader extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          'Academic Life',
+          l10n.appTitle,
           style: AppTextStyle.bold24.copyWith(color: colorScheme.onSurface),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 4),
         Text(
-          'Organize seu semestre com precisão',
+          l10n.authHeroTitle,
           style: AppTextStyle.bold16.copyWith(color: colorScheme.onSurface),
           textAlign: TextAlign.center,
         ),
@@ -49,7 +51,7 @@ class AuthHeroHeader extends StatelessWidget {
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 280),
           child: Text(
-            'Sua rotina acadêmica, notas e disciplinas em um só lugar.',
+            l10n.authHeroSubtitle,
             style: AppTextStyle.normal12.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),

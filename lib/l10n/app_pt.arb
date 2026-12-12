@@ -51,5 +51,311 @@
   "homePlaceholderSubtitle": "Esta seção estará disponível em breve.",
   "@homePlaceholderSubtitle": {
     "description": "Mensagem de seção ainda não implementada"
+  },
+  "authHeroTitle": "Organize seu semestre com precisão",
+  "@authHeroTitle": {
+    "description": "Título principal do cabeçalho de autenticação"
+  },
+  "authHeroSubtitle": "Sua rotina acadêmica, notas e disciplinas em um só lugar.",
+  "@authHeroSubtitle": {
+    "description": "Subtítulo do cabeçalho de autenticação"
+  },
+  "authOrContinueWith": "OU CONTINUE COM",
+  "@authOrContinueWith": {
+    "description": "Divisor antes dos botões de login social"
+  },
+  "authProviderGoogle": "Google",
+  "@authProviderGoogle": {
+    "description": "Rótulo do botão de login com Google"
+  },
+  "authProviderApple": "Apple",
+  "@authProviderApple": {
+    "description": "Rótulo do botão de login com Apple"
+  },
+  "authSwitchAccount": "Trocar",
+  "@authSwitchAccount": {
+    "description": "Ação para trocar de conta salva"
+  },
+  "authRegistrationPrefix": "RA: {number}",
+  "@authRegistrationPrefix": {
+    "description": "Rótulo de número de matrícula (RA)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "authEmailLabel": "E-mail",
+  "@authEmailLabel": {
+    "description": "Rótulo do campo de e-mail"
+  },
+  "authEmailHint": "aluno@universidade.br",
+  "@authEmailHint": {
+    "description": "Placeholder do campo de e-mail"
+  },
+  "authPasswordLabel": "Senha de Acesso",
+  "@authPasswordLabel": {
+    "description": "Rótulo do campo de senha"
+  },
+  "authRememberCredentials": "Lembrar credenciais neste dispositivo",
+  "@authRememberCredentials": {
+    "description": "Checkbox para salvar credenciais"
+  },
+  "authForgotPassword": "Esqueceu sua senha?",
+  "@authForgotPassword": {
+    "description": "Link para recuperação de senha"
+  },
+  "authLoginAs": "Entrar como {name}",
+  "@authLoginAs": {
+    "description": "Botão de entrada rápida com credencial salva",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "authLoginSubmit": "Entrar no Academic Life",
+  "@authLoginSubmit": {
+    "description": "Botão principal de login"
+  },
+  "authNewHere": "Novo no Academic Life? ",
+  "@authNewHere": {
+    "description": "Texto antes do link de cadastro"
+  },
+  "authCreateAccountLink": "Crie sua conta gratuitamente",
+  "@authCreateAccountLink": {
+    "description": "Link para tela de cadastro"
+  },
+  "authRegisterSuccess": "Conta Criada com Sucesso!",
+  "@authRegisterSuccess": {
+    "description": "Mensagem de sucesso ao criar conta"
+  },
+  "authRegisterTitle": "Criar sua conta",
+  "@authRegisterTitle": {
+    "description": "Título do formulário de cadastro"
+  },
+  "authFullNameLabel": "Nome Completo",
+  "@authFullNameLabel": {
+    "description": "Rótulo do campo de nome completo"
+  },
+  "authFullNameHint": "Seu nome e sobrenome",
+  "@authFullNameHint": {
+    "description": "Placeholder do campo de nome completo"
+  },
+  "authConfirmPasswordLabel": "Confirmar Senha",
+  "@authConfirmPasswordLabel": {
+    "description": "Rótulo do campo de confirmação de senha"
+  },
+  "authTermsPrefix": "Concordo com os ",
+  "@authTermsPrefix": {
+    "description": "Início do texto de aceite dos termos"
+  },
+  "authTermsOfUse": "Termos de Uso",
+  "@authTermsOfUse": {
+    "description": "Link para Termos de Uso"
+  },
+  "authTermsAnd": " e a ",
+  "@authTermsAnd": {
+    "description": "Conector entre termos e política de privacidade"
+  },
+  "authPrivacyPolicy": "Política de Privacidade",
+  "@authPrivacyPolicy": {
+    "description": "Link para Política de Privacidade"
+  },
+  "authRegisterLoading": "Configurando seu semestre...",
+  "@authRegisterLoading": {
+    "description": "Texto de carregamento durante cadastro"
+  },
+  "authRegisterSubmit": "Criar Conta no Academic Life",
+  "@authRegisterSubmit": {
+    "description": "Botão principal de cadastro"
+  },
+  "authAlreadyHaveAccount": "Já tem uma conta? ",
+  "@authAlreadyHaveAccount": {
+    "description": "Texto antes do link de login no cadastro"
+  },
+  "authSignInNow": "Entrar agora",
+  "@authSignInNow": {
+    "description": "Link para voltar ao login"
+  },
+  "authPasswordStrengthLabel": "Força da Credencial",
+  "@authPasswordStrengthLabel": {
+    "description": "Rótulo do indicador de força da senha"
+  },
+  "authPasswordStrengthEmpty": "Digite uma senha",
+  "@authPasswordStrengthEmpty": {
+    "description": "Estado vazio da força da senha"
+  },
+  "authPasswordStrengthWeak": "Fraca",
+  "@authPasswordStrengthWeak": {
+    "description": "Força de senha fraca"
+  },
+  "authPasswordStrengthMedium": "Média",
+  "@authPasswordStrengthMedium": {
+    "description": "Força de senha média"
+  },
+  "authPasswordStrengthStrong": "Recomendada",
+  "@authPasswordStrengthStrong": {
+    "description": "Força de senha recomendada"
+  },
+  "authRecoverTitle": "Recuperar senha de acesso",
+  "@authRecoverTitle": {
+    "description": "Título da tela de recuperação de senha"
+  },
+  "authRecoverSubtitle": "Digite o e-mail institucional ou número de matrícula (RA) associado ao seu cadastro universitário.",
+  "@authRecoverSubtitle": {
+    "description": "Subtítulo da tela de recuperação de senha"
+  },
+  "authInstitutionalEmailLabel": "E-mail Institucional",
+  "@authInstitutionalEmailLabel": {
+    "description": "Rótulo do campo de e-mail institucional"
+  },
+  "authRecoverProcessing": "Processando...",
+  "@authRecoverProcessing": {
+    "description": "Texto de carregamento ao enviar instruções"
+  },
+  "authRecoverSubmit": "Enviar instruções de recuperação",
+  "@authRecoverSubmit": {
+    "description": "Botão de envio de recuperação de senha"
+  },
+  "authRecoverSupportPrefix": "Precisa de suporte? Entre em contato com a ",
+  "@authRecoverSupportPrefix": {
+    "description": "Início do aviso de suporte na recuperação de senha"
+  },
+  "authRecoverSupportOffice": "Secretaria Acadêmica",
+  "@authRecoverSupportOffice": {
+    "description": "Destaque da Secretaria Acadêmica"
+  },
+  "authRecoverSupportSuffix": " da sua unidade.",
+  "@authRecoverSupportSuffix": {
+    "description": "Final do aviso de suporte"
+  },
+  "authBackToLogin": "Voltar para o login",
+  "@authBackToLogin": {
+    "description": "Botão para retornar à tela de login"
+  },
+  "authRecoverSuccessTitle": "Instruções Enviadas!",
+  "@authRecoverSuccessTitle": {
+    "description": "Título da confirmação de envio de recuperação"
+  },
+  "authRecoverSuccessBodyPrefix": "Verifique a caixa de entrada do seu e-mail institucional associado a ",
+  "@authRecoverSuccessBodyPrefix": {
+    "description": "Início da mensagem de confirmação de recuperação"
+  },
+  "authRecoverLinkValidityTitle": "Link válido por 30 minutos",
+  "@authRecoverLinkValidityTitle": {
+    "description": "Título do aviso de validade do link"
+  },
+  "authRecoverLinkValidityDescription": "Não se esqueça de conferir sua pasta de spam ou promoções caso não receba em até 2 minutos.",
+  "@authRecoverLinkValidityDescription": {
+    "description": "Descrição do aviso de spam na recuperação"
+  },
+  "authRecoverResend": "Enviar novamente ou corrigir RA",
+  "@authRecoverResend": {
+    "description": "Botão para reenviar instruções"
+  },
+  "authRecoverHintDefault": "Ex: 2024.12345",
+  "@authRecoverHintDefault": {
+    "description": "Dica padrão do campo de identificação na recuperação de senha"
+  },
+  "authRecoverHintEmail": "E-mail detectado",
+  "@authRecoverHintEmail": {
+    "description": "Dica exibida quando um e-mail é digitado na recuperação de senha"
+  },
+  "authRecoverHintRa": "RA numérico detectado",
+  "@authRecoverHintRa": {
+    "description": "Dica exibida quando um RA numérico é digitado na recuperação de senha"
+  },
+  "authErrorEmptyCredentials": "Preencha seu e-mail e senha de acesso.",
+  "@authErrorEmptyCredentials": {
+    "description": "Erro quando e-mail ou senha estão vazios no login"
+  },
+  "authErrorEmptyRequiredFields": "Preencha todos os campos obrigatórios.",
+  "@authErrorEmptyRequiredFields": {
+    "description": "Erro quando campos obrigatórios estão vazios no cadastro"
+  },
+  "authErrorPasswordsDoNotMatch": "As senhas informadas não coincidem.",
+  "@authErrorPasswordsDoNotMatch": {
+    "description": "Erro quando senha e confirmação não coincidem"
+  },
+  "authErrorTermsNotAccepted": "Você precisa concordar com os Termos de Uso e Política de Privacidade.",
+  "@authErrorTermsNotAccepted": {
+    "description": "Erro quando os termos não foram aceitos no cadastro"
+  },
+  "authErrorEmptyIdentifier": "Digite seu e-mail institucional ou RA.",
+  "@authErrorEmptyIdentifier": {
+    "description": "Erro quando o identificador está vazio na recuperação de senha"
+  },
+  "authErrorInvalidEmail": "Informe um e-mail válido.",
+  "@authErrorInvalidEmail": {
+    "description": "Erro de e-mail inválido"
+  },
+  "authErrorInvalidEmailForRecovery": "Informe um e-mail válido para receber as instruções.",
+  "@authErrorInvalidEmailForRecovery": {
+    "description": "Erro de e-mail inválido na recuperação de senha"
+  },
+  "authErrorInvalidCredentials": "E-mail ou senha incorretos.",
+  "@authErrorInvalidCredentials": {
+    "description": "Erro de credenciais inválidas"
+  },
+  "authErrorUserNotFound": "Nenhuma conta encontrada com este e-mail.",
+  "@authErrorUserNotFound": {
+    "description": "Erro quando nenhum usuário foi encontrado"
+  },
+  "authErrorUserDisabled": "Esta conta foi desativada.",
+  "@authErrorUserDisabled": {
+    "description": "Erro quando a conta está desativada"
+  },
+  "authErrorTooManyRequests": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+  "@authErrorTooManyRequests": {
+    "description": "Erro de muitas tentativas de autenticação"
+  },
+  "authErrorNetwork": "Sem conexão. Verifique sua internet.",
+  "@authErrorNetwork": {
+    "description": "Erro de falha de rede"
+  },
+  "authErrorSessionExpired": "Sua sessão expirou. Entre novamente com e-mail e senha.",
+  "@authErrorSessionExpired": {
+    "description": "Erro quando a sessão salva expirou"
+  },
+  "authErrorEmailAlreadyInUse": "Já existe uma conta cadastrada com este e-mail.",
+  "@authErrorEmailAlreadyInUse": {
+    "description": "Erro quando o e-mail já está em uso no cadastro"
+  },
+  "authErrorWeakPassword": "A senha é muito fraca. Escolha uma senha mais forte.",
+  "@authErrorWeakPassword": {
+    "description": "Erro de senha fraca no cadastro"
+  },
+  "authErrorAccountExistsWithDifferentCredential": "Já existe uma conta cadastrada com este e-mail usando outro método de acesso.",
+  "@authErrorAccountExistsWithDifferentCredential": {
+    "description": "Erro quando já existe conta com outro provedor social"
+  },
+  "authErrorOperationNotAllowed": "Este método de login não está habilitado no momento.",
+  "@authErrorOperationNotAllowed": {
+    "description": "Erro quando o método de login não está habilitado"
+  },
+  "authErrorRegisterNotAllowed": "Cadastro por e-mail não está habilitado no momento.",
+  "@authErrorRegisterNotAllowed": {
+    "description": "Erro quando o cadastro por e-mail não está habilitado"
+  },
+  "authErrorSavedCredentialFailed": "Falha na autenticação com credencial salva.",
+  "@authErrorSavedCredentialFailed": {
+    "description": "Erro genérico no login com credencial salva"
+  },
+  "authErrorSocialLoginFailed": "Não foi possível autenticar com a conta social.",
+  "@authErrorSocialLoginFailed": {
+    "description": "Erro genérico no login social"
+  },
+  "authErrorLoginFailed": "Não foi possível entrar. Verifique suas credenciais.",
+  "@authErrorLoginFailed": {
+    "description": "Erro genérico no login"
+  },
+  "authErrorRegisterFailed": "Não foi possível criar sua conta. Tente novamente.",
+  "@authErrorRegisterFailed": {
+    "description": "Erro genérico no cadastro"
+  },
+  "authErrorRecoverFailed": "Não foi possível enviar as instruções.",
+  "@authErrorRecoverFailed": {
+    "description": "Erro genérico na recuperação de senha"
   }
 }

@@ -1,5 +1,6 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
 import 'package:academic_life/features/auth/domain/entities/saved_credential_entity.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -16,6 +17,7 @@ class SavedCredentialCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     final subtitleParts = [
       if (credential.course != null && credential.course!.isNotEmpty)
@@ -104,7 +106,7 @@ class SavedCredentialCard extends StatelessWidget {
               if (credential.registrationNumber != null &&
                   credential.registrationNumber!.isNotEmpty)
                 Text(
-                  'RA: ${credential.registrationNumber}',
+                  l10n.authRegistrationPrefix(credential.registrationNumber!),
                   style: AppTextStyle.normal12.copyWith(
                     color: colorScheme.outline,
                     fontSize: 11,
@@ -121,7 +123,7 @@ class SavedCredentialCard extends StatelessWidget {
                 Icon(Icons.swap_horiz, size: 20, color: colorScheme.primary),
                 const SizedBox(height: 2),
                 Text(
-                  'Trocar',
+                  l10n.authSwitchAccount,
                   style: AppTextStyle.bold12.copyWith(
                     color: colorScheme.primary,
                     fontSize: 10,

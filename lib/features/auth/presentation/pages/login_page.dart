@@ -9,6 +9,7 @@ import 'package:academic_life/features/auth/presentation/components/auth_hero_he
 import 'package:academic_life/features/auth/presentation/components/auth_social_buttons.dart';
 import 'package:academic_life/features/auth/presentation/components/auth_text_field.dart';
 import 'package:academic_life/features/auth/presentation/components/saved_credential_card.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/main_navigation.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
@@ -42,23 +43,24 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
       body: BlocConsumer<LoginBloc, LoginState>(
         listenWhen: (previous, current) =>
             previous.status != current.status ||
-            previous.errorMessage != current.errorMessage,
+            previous.error != current.error,
         listener: (context, state) {
           if (state.status == LoginStatus.success) {
             context.go(MainNavigation.home);
           } else if (state.status == LoginStatus.error &&
-              state.errorMessage != null) {
+              state.error != null) {
             ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
               ..showSnackBar(
                 SnackBar(
-                  content: Text(state.errorMessage!),
+                  content: Text(state.error!.localize(l10n)),
                   backgroundColor: colorScheme.error,
                 ),
               );
@@ -94,8 +96,8 @@ class _LoginPageState extends State<LoginPage> {
                             ] else ...[
                               AuthTextField(
                                 controller: _emailController,
-                                label: 'E-mail',
-                                hintText: 'aluno@universidade.br',
+                                label: l10n.authEmailLabel,
+                                hintText: l10n.authEmailHint,
                                 prefixIcon: Icons.badge_outlined,
                                 keyboardType: TextInputType.emailAddress,
                               ),
@@ -104,7 +106,7 @@ class _LoginPageState extends State<LoginPage> {
                                 builder: (context, obscure) {
                                   return AuthTextField(
                                     controller: _passwordController,
-                                    label: 'Senha de Acesso',
+                                    label: l10n.authPasswordLabel,
                                     hintText: '••••••••••••',
                                     prefixIcon: Icons.lock_outline,
                                     obscureText: obscure,
@@ -178,8 +180,10 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                 label: Text(
                                   savedCredential != null
-                                      ? 'Entrar como ${savedCredential.firstName}'
-                                      : 'Entrar no Academic Life',
+                                      ? l10n.authLoginAs(
+                                          savedCredential.firstName,
+                                        )
+                                      : l10n.authLoginSubmit,
                                   style: AppTextStyle.bold14,
                                 ),
                               ),
@@ -209,7 +213,7 @@ class _LoginPageState extends State<LoginPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  'Novo no Academic Life? ',
+                                  l10n.authNewHere,
                                   style: AppTextStyle.normal14.copyWith(
                                     color: colorScheme.onSurfaceVariant,
                                   ),
@@ -218,7 +222,7 @@ class _LoginPageState extends State<LoginPage> {
                                   onTap: () =>
                                       context.push(MainNavigation.register),
                                   child: Text(
-                                    'Crie sua conta gratuitamente',
+                                    l10n.authCreateAccountLink,
                                     style: AppTextStyle.bold12.copyWith(
                                       color: colorScheme.primary,
                                     ),
@@ -264,6 +268,7 @@ class _RememberAndForgotRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -284,7 +289,7 @@ class _RememberAndForgotRow extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                'Lembrar credenciais neste dispositivo',
+                l10n.authRememberCredentials,
                 style: AppTextStyle.normal12.copyWith(
                   color: colorScheme.onSurfaceVariant,
                   fontSize: 11,
@@ -301,7 +306,7 @@ class _RememberAndForgotRow extends StatelessWidget {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           child: Text(
-            'Esqueceu sua senha?',
+            l10n.authForgotPassword,
             style: AppTextStyle.bold12.copyWith(
               color: colorScheme.primary,
               fontSize: 11,

@@ -1,5 +1,6 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
 import 'package:academic_life/features/auth/presentation/bloc/register/register_state.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -11,16 +12,25 @@ class PasswordStrengthIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     final (label, activeBars, barColor) = switch (strength) {
       PasswordStrength.empty => (
-        'Digite uma senha',
+        l10n.authPasswordStrengthEmpty,
         0,
         colorScheme.outlineVariant,
       ),
-      PasswordStrength.weak => ('Fraca', 1, colorScheme.error),
-      PasswordStrength.medium => ('Média', 2, Colors.amber.shade700),
-      PasswordStrength.strong => ('Recomendada', 3, const Color(0xFF059669)),
+      PasswordStrength.weak => (l10n.authPasswordStrengthWeak, 1, colorScheme.error),
+      PasswordStrength.medium => (
+        l10n.authPasswordStrengthMedium,
+        2,
+        Colors.amber.shade700,
+      ),
+      PasswordStrength.strong => (
+        l10n.authPasswordStrengthStrong,
+        3,
+        const Color(0xFF059669),
+      ),
     };
 
     return Container(
@@ -38,7 +48,7 @@ class PasswordStrengthIndicator extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Força da Credencial',
+                l10n.authPasswordStrengthLabel,
                 style: AppTextStyle.normal12.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),

@@ -6,6 +6,7 @@ import 'package:academic_life/features/auth/domain/usecases/login_with_saved_cre
 import 'package:academic_life/features/auth/domain/usecases/social_login_use_case.dart';
 import 'package:academic_life/features/auth/presentation/bloc/login/login_event.dart';
 import 'package:academic_life/features/auth/presentation/bloc/login/login_state.dart';
+import 'package:academic_life/features/auth/presentation/l10n/auth_error_localizer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
@@ -56,7 +57,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       emit(
         state.copyWith(
           status: LoginStatus.error,
-          errorMessage: 'Preencha seu e-mail e senha de acesso.',
+          error: AuthUiError.emptyCredentials,
         ),
       );
       return;
@@ -74,14 +75,14 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       emit(
         state.copyWith(
           status: LoginStatus.error,
-          errorMessage: _messageFor(e.type),
+          error: AuthUiError.fromLoginError(e.type),
         ),
       );
-    } catch (e) {
+    } catch (_) {
       emit(
         state.copyWith(
           status: LoginStatus.error,
-          errorMessage: 'Não foi possível entrar. Verifique suas credenciais.',
+          error: AuthUiError.loginFailed,
         ),
       );
     }
@@ -99,14 +100,14 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       emit(
         state.copyWith(
           status: LoginStatus.error,
-          errorMessage: _messageFor(e.type),
+          error: AuthUiError.fromLoginError(e.type),
         ),
       );
     } catch (_) {
       emit(
         state.copyWith(
           status: LoginStatus.error,
-          errorMessage: 'Falha na autenticação com credencial salva.',
+          error: AuthUiError.savedCredentialFailed,
         ),
       );
     }
@@ -128,14 +129,14 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       emit(
         state.copyWith(
           status: LoginStatus.error,
-          errorMessage: _messageFor(e.type),
+          error: AuthUiError.fromLoginError(e.type),
         ),
       );
     } catch (_) {
       emit(
         state.copyWith(
           status: LoginStatus.error,
-          errorMessage: 'Não foi possível autenticar com a conta social.',
+          error: AuthUiError.socialLoginFailed,
         ),
       );
     }
@@ -169,25 +170,4 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       ),
     );
   }
-
-  String _messageFor(AuthErrorType type) => switch (type) {
-    AuthErrorType.invalidEmail => 'Informe um e-mail válido.',
-    AuthErrorType.invalidCredentials ||
-    AuthErrorType.userNotFound => 'E-mail ou senha incorretos.',
-    AuthErrorType.userDisabled => 'Esta conta foi desativada.',
-    AuthErrorType.tooManyRequests =>
-      'Muitas tentativas. Aguarde alguns minutos e tente novamente.',
-    AuthErrorType.network => 'Sem conexão. Verifique sua internet.',
-    AuthErrorType.sessionExpired =>
-      'Sua sessão expirou. Entre novamente com e-mail e senha.',
-    AuthErrorType.accountExistsWithDifferentCredential =>
-      'Já existe uma conta cadastrada com este e-mail usando outro método de acesso.',
-    AuthErrorType.operationNotAllowed =>
-      'Este método de login não está habilitado no momento.',
-    AuthErrorType.cancelled => 'Autenticação cancelada.',
-    AuthErrorType.emailAlreadyInUse ||
-    AuthErrorType.weakPassword ||
-    AuthErrorType.unknown =>
-      'Não foi possível entrar. Tente novamente mais tarde.',
-  };
 }

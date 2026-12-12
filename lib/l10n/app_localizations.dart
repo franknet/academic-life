@@ -175,6 +175,450 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Esta seção estará disponível em breve.'**
   String get homePlaceholderSubtitle;
+
+  /// Título principal do cabeçalho de autenticação
+  ///
+  /// In pt, this message translates to:
+  /// **'Organize seu semestre com precisão'**
+  String get authHeroTitle;
+
+  /// Subtítulo do cabeçalho de autenticação
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua rotina acadêmica, notas e disciplinas em um só lugar.'**
+  String get authHeroSubtitle;
+
+  /// Divisor antes dos botões de login social
+  ///
+  /// In pt, this message translates to:
+  /// **'OU CONTINUE COM'**
+  String get authOrContinueWith;
+
+  /// Rótulo do botão de login com Google
+  ///
+  /// In pt, this message translates to:
+  /// **'Google'**
+  String get authProviderGoogle;
+
+  /// Rótulo do botão de login com Apple
+  ///
+  /// In pt, this message translates to:
+  /// **'Apple'**
+  String get authProviderApple;
+
+  /// Ação para trocar de conta salva
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar'**
+  String get authSwitchAccount;
+
+  /// Rótulo de número de matrícula (RA)
+  ///
+  /// In pt, this message translates to:
+  /// **'RA: {number}'**
+  String authRegistrationPrefix(String number);
+
+  /// Rótulo do campo de e-mail
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail'**
+  String get authEmailLabel;
+
+  /// Placeholder do campo de e-mail
+  ///
+  /// In pt, this message translates to:
+  /// **'aluno@universidade.br'**
+  String get authEmailHint;
+
+  /// Rótulo do campo de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha de Acesso'**
+  String get authPasswordLabel;
+
+  /// Checkbox para salvar credenciais
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrar credenciais neste dispositivo'**
+  String get authRememberCredentials;
+
+  /// Link para recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Esqueceu sua senha?'**
+  String get authForgotPassword;
+
+  /// Botão de entrada rápida com credencial salva
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar como {name}'**
+  String authLoginAs(String name);
+
+  /// Botão principal de login
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar no Academic Life'**
+  String get authLoginSubmit;
+
+  /// Texto antes do link de cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo no Academic Life? '**
+  String get authNewHere;
+
+  /// Link para tela de cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie sua conta gratuitamente'**
+  String get authCreateAccountLink;
+
+  /// Mensagem de sucesso ao criar conta
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta Criada com Sucesso!'**
+  String get authRegisterSuccess;
+
+  /// Título do formulário de cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar sua conta'**
+  String get authRegisterTitle;
+
+  /// Rótulo do campo de nome completo
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome Completo'**
+  String get authFullNameLabel;
+
+  /// Placeholder do campo de nome completo
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu nome e sobrenome'**
+  String get authFullNameHint;
+
+  /// Rótulo do campo de confirmação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar Senha'**
+  String get authConfirmPasswordLabel;
+
+  /// Início do texto de aceite dos termos
+  ///
+  /// In pt, this message translates to:
+  /// **'Concordo com os '**
+  String get authTermsPrefix;
+
+  /// Link para Termos de Uso
+  ///
+  /// In pt, this message translates to:
+  /// **'Termos de Uso'**
+  String get authTermsOfUse;
+
+  /// Conector entre termos e política de privacidade
+  ///
+  /// In pt, this message translates to:
+  /// **' e a '**
+  String get authTermsAnd;
+
+  /// Link para Política de Privacidade
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de Privacidade'**
+  String get authPrivacyPolicy;
+
+  /// Texto de carregamento durante cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurando seu semestre...'**
+  String get authRegisterLoading;
+
+  /// Botão principal de cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar Conta no Academic Life'**
+  String get authRegisterSubmit;
+
+  /// Texto antes do link de login no cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'Já tem uma conta? '**
+  String get authAlreadyHaveAccount;
+
+  /// Link para voltar ao login
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar agora'**
+  String get authSignInNow;
+
+  /// Rótulo do indicador de força da senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Força da Credencial'**
+  String get authPasswordStrengthLabel;
+
+  /// Estado vazio da força da senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite uma senha'**
+  String get authPasswordStrengthEmpty;
+
+  /// Força de senha fraca
+  ///
+  /// In pt, this message translates to:
+  /// **'Fraca'**
+  String get authPasswordStrengthWeak;
+
+  /// Força de senha média
+  ///
+  /// In pt, this message translates to:
+  /// **'Média'**
+  String get authPasswordStrengthMedium;
+
+  /// Força de senha recomendada
+  ///
+  /// In pt, this message translates to:
+  /// **'Recomendada'**
+  String get authPasswordStrengthStrong;
+
+  /// Título da tela de recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Recuperar senha de acesso'**
+  String get authRecoverTitle;
+
+  /// Subtítulo da tela de recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite o e-mail institucional ou número de matrícula (RA) associado ao seu cadastro universitário.'**
+  String get authRecoverSubtitle;
+
+  /// Rótulo do campo de e-mail institucional
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail Institucional'**
+  String get authInstitutionalEmailLabel;
+
+  /// Texto de carregamento ao enviar instruções
+  ///
+  /// In pt, this message translates to:
+  /// **'Processando...'**
+  String get authRecoverProcessing;
+
+  /// Botão de envio de recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar instruções de recuperação'**
+  String get authRecoverSubmit;
+
+  /// Início do aviso de suporte na recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Precisa de suporte? Entre em contato com a '**
+  String get authRecoverSupportPrefix;
+
+  /// Destaque da Secretaria Acadêmica
+  ///
+  /// In pt, this message translates to:
+  /// **'Secretaria Acadêmica'**
+  String get authRecoverSupportOffice;
+
+  /// Final do aviso de suporte
+  ///
+  /// In pt, this message translates to:
+  /// **' da sua unidade.'**
+  String get authRecoverSupportSuffix;
+
+  /// Botão para retornar à tela de login
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar para o login'**
+  String get authBackToLogin;
+
+  /// Título da confirmação de envio de recuperação
+  ///
+  /// In pt, this message translates to:
+  /// **'Instruções Enviadas!'**
+  String get authRecoverSuccessTitle;
+
+  /// Início da mensagem de confirmação de recuperação
+  ///
+  /// In pt, this message translates to:
+  /// **'Verifique a caixa de entrada do seu e-mail institucional associado a '**
+  String get authRecoverSuccessBodyPrefix;
+
+  /// Título do aviso de validade do link
+  ///
+  /// In pt, this message translates to:
+  /// **'Link válido por 30 minutos'**
+  String get authRecoverLinkValidityTitle;
+
+  /// Descrição do aviso de spam na recuperação
+  ///
+  /// In pt, this message translates to:
+  /// **'Não se esqueça de conferir sua pasta de spam ou promoções caso não receba em até 2 minutos.'**
+  String get authRecoverLinkValidityDescription;
+
+  /// Botão para reenviar instruções
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar novamente ou corrigir RA'**
+  String get authRecoverResend;
+
+  /// Dica padrão do campo de identificação na recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 2024.12345'**
+  String get authRecoverHintDefault;
+
+  /// Dica exibida quando um e-mail é digitado na recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail detectado'**
+  String get authRecoverHintEmail;
+
+  /// Dica exibida quando um RA numérico é digitado na recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'RA numérico detectado'**
+  String get authRecoverHintRa;
+
+  /// Erro quando e-mail ou senha estão vazios no login
+  ///
+  /// In pt, this message translates to:
+  /// **'Preencha seu e-mail e senha de acesso.'**
+  String get authErrorEmptyCredentials;
+
+  /// Erro quando campos obrigatórios estão vazios no cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'Preencha todos os campos obrigatórios.'**
+  String get authErrorEmptyRequiredFields;
+
+  /// Erro quando senha e confirmação não coincidem
+  ///
+  /// In pt, this message translates to:
+  /// **'As senhas informadas não coincidem.'**
+  String get authErrorPasswordsDoNotMatch;
+
+  /// Erro quando os termos não foram aceitos no cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'Você precisa concordar com os Termos de Uso e Política de Privacidade.'**
+  String get authErrorTermsNotAccepted;
+
+  /// Erro quando o identificador está vazio na recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite seu e-mail institucional ou RA.'**
+  String get authErrorEmptyIdentifier;
+
+  /// Erro de e-mail inválido
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe um e-mail válido.'**
+  String get authErrorInvalidEmail;
+
+  /// Erro de e-mail inválido na recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe um e-mail válido para receber as instruções.'**
+  String get authErrorInvalidEmailForRecovery;
+
+  /// Erro de credenciais inválidas
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail ou senha incorretos.'**
+  String get authErrorInvalidCredentials;
+
+  /// Erro quando nenhum usuário foi encontrado
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma conta encontrada com este e-mail.'**
+  String get authErrorUserNotFound;
+
+  /// Erro quando a conta está desativada
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta conta foi desativada.'**
+  String get authErrorUserDisabled;
+
+  /// Erro de muitas tentativas de autenticação
+  ///
+  /// In pt, this message translates to:
+  /// **'Muitas tentativas. Aguarde alguns minutos e tente novamente.'**
+  String get authErrorTooManyRequests;
+
+  /// Erro de falha de rede
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem conexão. Verifique sua internet.'**
+  String get authErrorNetwork;
+
+  /// Erro quando a sessão salva expirou
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua sessão expirou. Entre novamente com e-mail e senha.'**
+  String get authErrorSessionExpired;
+
+  /// Erro quando o e-mail já está em uso no cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe uma conta cadastrada com este e-mail.'**
+  String get authErrorEmailAlreadyInUse;
+
+  /// Erro de senha fraca no cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'A senha é muito fraca. Escolha uma senha mais forte.'**
+  String get authErrorWeakPassword;
+
+  /// Erro quando já existe conta com outro provedor social
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe uma conta cadastrada com este e-mail usando outro método de acesso.'**
+  String get authErrorAccountExistsWithDifferentCredential;
+
+  /// Erro quando o método de login não está habilitado
+  ///
+  /// In pt, this message translates to:
+  /// **'Este método de login não está habilitado no momento.'**
+  String get authErrorOperationNotAllowed;
+
+  /// Erro quando o cadastro por e-mail não está habilitado
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastro por e-mail não está habilitado no momento.'**
+  String get authErrorRegisterNotAllowed;
+
+  /// Erro genérico no login com credencial salva
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha na autenticação com credencial salva.'**
+  String get authErrorSavedCredentialFailed;
+
+  /// Erro genérico no login social
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível autenticar com a conta social.'**
+  String get authErrorSocialLoginFailed;
+
+  /// Erro genérico no login
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível entrar. Verifique suas credenciais.'**
+  String get authErrorLoginFailed;
+
+  /// Erro genérico no cadastro
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível criar sua conta. Tente novamente.'**
+  String get authErrorRegisterFailed;
+
+  /// Erro genérico na recuperação de senha
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível enviar as instruções.'**
+  String get authErrorRecoverFailed;
 }
 
 class _AppLocalizationsDelegate

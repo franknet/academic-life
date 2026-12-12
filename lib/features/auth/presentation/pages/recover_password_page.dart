@@ -6,6 +6,7 @@ import 'package:academic_life/features/auth/presentation/components/auth_bottom_
 import 'package:academic_life/features/auth/presentation/components/auth_hero_header.dart';
 import 'package:academic_life/features/auth/presentation/components/auth_text_field.dart';
 import 'package:academic_life/features/auth/presentation/components/recover_password_success_view.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,20 +31,22 @@ class _RecoverPasswordPageState extends State<RecoverPasswordPage> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
       body: BlocConsumer<RecoverPasswordBloc, RecoverPasswordState>(
         listenWhen: (previous, current) =>
-            previous.errorMessage != current.errorMessage,
+            previous.status != current.status ||
+            previous.error != current.error,
         listener: (context, state) {
           if (state.status == RecoverPasswordStatus.error &&
-              state.errorMessage != null) {
+              state.error != null) {
             ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
               ..showSnackBar(
                 SnackBar(
-                  content: Text(state.errorMessage!),
+                  content: Text(state.error!.localize(l10n)),
                   backgroundColor: colorScheme.error,
                 ),
               );
@@ -81,14 +84,14 @@ class _RecoverPasswordPageState extends State<RecoverPasswordPage> {
                                       CrossAxisAlignment.stretch,
                                   children: [
                                     Text(
-                                      'Recuperar senha de acesso',
+                                      l10n.authRecoverTitle,
                                       style: AppTextStyle.bold20.copyWith(
                                         color: colorScheme.onSurface,
                                       ),
                                     ),
                                     const SizedBox(height: 6),
                                     Text(
-                                      'Digite o e-mail institucional ou número de matrícula (RA) associado ao seu cadastro universitário.',
+                                      l10n.authRecoverSubtitle,
                                       style: AppTextStyle.normal14.copyWith(
                                         color: colorScheme.onSurfaceVariant,
                                       ),
@@ -96,8 +99,8 @@ class _RecoverPasswordPageState extends State<RecoverPasswordPage> {
                                     const SizedBox(height: 16),
                                     AuthTextField(
                                       controller: _identifierController,
-                                      label: 'E-mail Institucional',
-                                      hintText: 'aluno@universidade.br',
+                                      label: l10n.authInstitutionalEmailLabel,
+                                      hintText: l10n.authEmailHint,
                                       prefixIcon: Icons.badge_outlined,
                                       keyboardType: TextInputType.emailAddress,
                                       textInputAction: TextInputAction.done,
@@ -129,7 +132,7 @@ class _RecoverPasswordPageState extends State<RecoverPasswordPage> {
                                     ),
                                     const SizedBox(height: 6),
                                     Text(
-                                      state.hintText,
+                                      state.identifierHint.localize(l10n),
                                       style: AppTextStyle.normal12.copyWith(
                                         color: colorScheme.onSurfaceVariant,
                                         fontSize: 11,
@@ -166,7 +169,7 @@ class _RecoverPasswordPageState extends State<RecoverPasswordPage> {
                                                   ),
                                                   const SizedBox(width: 10),
                                                   Text(
-                                                    'Processando...',
+                                                    l10n.authRecoverProcessing,
                                                     style: AppTextStyle.bold14,
                                                   ),
                                                 ],
@@ -176,7 +179,7 @@ class _RecoverPasswordPageState extends State<RecoverPasswordPage> {
                                                     MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    'Enviar instruções de recuperação',
+                                                    l10n.authRecoverSubmit,
                                                     style: AppTextStyle.bold14,
                                                   ),
                                                   const SizedBox(width: 8),
@@ -216,7 +219,7 @@ class _RecoverPasswordPageState extends State<RecoverPasswordPage> {
                                           Text.rich(
                                             TextSpan(
                                               text:
-                                                  'Precisa de suporte? Entre em contato com a ',
+                                                  l10n.authRecoverSupportPrefix,
                                               style: AppTextStyle.normal12
                                                   .copyWith(
                                                     color:
@@ -224,15 +227,17 @@ class _RecoverPasswordPageState extends State<RecoverPasswordPage> {
                                                   ),
                                               children: [
                                                 TextSpan(
-                                                  text: 'Secretaria Acadêmica',
+                                                  text: l10n
+                                                      .authRecoverSupportOffice,
                                                   style: AppTextStyle.bold12
                                                       .copyWith(
                                                         color:
                                                             colorScheme.primary,
                                                       ),
                                                 ),
-                                                const TextSpan(
-                                                  text: ' da sua unidade.',
+                                                TextSpan(
+                                                  text: l10n
+                                                      .authRecoverSupportSuffix,
                                                 ),
                                               ],
                                             ),
@@ -248,7 +253,7 @@ class _RecoverPasswordPageState extends State<RecoverPasswordPage> {
                                         size: 18,
                                       ),
                                       label: Text(
-                                        'Voltar para o login',
+                                        l10n.authBackToLogin,
                                         style: AppTextStyle.bold12.copyWith(
                                           color: colorScheme.primary,
                                         ),

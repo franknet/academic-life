@@ -1,3 +1,4 @@
+import 'package:academic_life/features/auth/presentation/l10n/auth_error_localizer.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 
@@ -7,16 +8,16 @@ enum RecoverPasswordStatus { initial, loading, success, error }
 class RecoverPasswordState extends Equatable {
   final RecoverPasswordStatus status;
   final String identifier;
-  final String hintText;
+  final RecoverIdentifierHint identifierHint;
   final String? sentTarget;
-  final String? errorMessage;
+  final AuthUiError? error;
 
   const RecoverPasswordState({
     this.status = RecoverPasswordStatus.initial,
     this.identifier = '',
-    this.hintText = 'Ex: 2024.12345',
+    this.identifierHint = RecoverIdentifierHint.defaultHint,
     this.sentTarget,
-    this.errorMessage,
+    this.error,
   });
 
   bool get hasInput => identifier.trim().isNotEmpty;
@@ -24,18 +25,18 @@ class RecoverPasswordState extends Equatable {
   RecoverPasswordState copyWith({
     RecoverPasswordStatus? status,
     String? identifier,
-    String? hintText,
+    RecoverIdentifierHint? identifierHint,
     String? sentTarget,
     bool clearSentTarget = false,
-    String? errorMessage,
+    AuthUiError? error,
     bool clearError = false,
   }) {
     return RecoverPasswordState(
       status: status ?? this.status,
       identifier: identifier ?? this.identifier,
-      hintText: hintText ?? this.hintText,
+      identifierHint: identifierHint ?? this.identifierHint,
       sentTarget: clearSentTarget ? null : (sentTarget ?? this.sentTarget),
-      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+      error: clearError ? null : (error ?? this.error),
     );
   }
 
@@ -43,8 +44,8 @@ class RecoverPasswordState extends Equatable {
   List<Object?> get props => [
     status,
     identifier,
-    hintText,
+    identifierHint,
     sentTarget,
-    errorMessage,
+    error,
   ];
 }

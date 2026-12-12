@@ -1,4 +1,5 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -17,6 +18,7 @@ class RecoverPasswordSuccessView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -36,15 +38,14 @@ class RecoverPasswordSuccessView extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          'Instruções Enviadas!',
+          l10n.authRecoverSuccessTitle,
           style: AppTextStyle.bold20.copyWith(color: colorScheme.onSurface),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 6),
         Text.rich(
           TextSpan(
-            text:
-                'Verifique a caixa de entrada do seu e-mail institucional associado a ',
+            text: l10n.authRecoverSuccessBodyPrefix,
             style: AppTextStyle.normal14.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -80,7 +81,7 @@ class RecoverPasswordSuccessView extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Link válido por 30 minutos',
+                    l10n.authRecoverLinkValidityTitle,
                     style: AppTextStyle.bold12.copyWith(
                       color: colorScheme.onSurface,
                     ),
@@ -89,7 +90,7 @@ class RecoverPasswordSuccessView extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                'Não se esqueça de conferir sua pasta de spam ou promoções caso não receba em até 2 minutos.',
+                l10n.authRecoverLinkValidityDescription,
                 style: AppTextStyle.normal12.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -109,7 +110,7 @@ class RecoverPasswordSuccessView extends StatelessWidget {
               ),
             ),
             child: Text(
-              'Enviar novamente ou corrigir RA',
+              l10n.authRecoverResend,
               style: AppTextStyle.bold12,
             ),
           ),
@@ -119,7 +120,7 @@ class RecoverPasswordSuccessView extends StatelessWidget {
           onPressed: onBackToLogin,
           icon: const Icon(Icons.arrow_back, size: 18),
           label: Text(
-            'Voltar para o login',
+            l10n.authBackToLogin,
             style: AppTextStyle.bold12.copyWith(color: colorScheme.primary),
           ),
         ).centered(),

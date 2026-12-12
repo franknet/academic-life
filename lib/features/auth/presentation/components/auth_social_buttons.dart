@@ -1,4 +1,5 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -17,6 +18,7 @@ class AuthSocialButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     return Column(
       children: [
@@ -24,7 +26,7 @@ class AuthSocialButtons extends StatelessWidget {
           children: [
             Divider(color: colorScheme.surfaceContainerHigh, height: 1).expanded(),
             Text(
-              'OU CONTINUE COM',
+              l10n.authOrContinueWith,
               style: AppTextStyle.bold12.copyWith(
                 color: colorScheme.outline,
                 fontSize: 11,
@@ -38,7 +40,7 @@ class AuthSocialButtons extends StatelessWidget {
         Row(
           children: [
             _SocialButton(
-              label: 'Google',
+              label: l10n.authProviderGoogle,
               icon: Icon(
                 Icons.g_mobiledata_rounded,
                 size: 24,
@@ -48,7 +50,7 @@ class AuthSocialButtons extends StatelessWidget {
             ).expanded(),
             const SizedBox(width: 8),
             _SocialButton(
-              label: 'Apple',
+              label: l10n.authProviderApple,
               icon: Icon(Icons.apple, size: 20, color: colorScheme.onSurface),
               onTap: isLoading ? null : onAppleTap,
             ).expanded(),

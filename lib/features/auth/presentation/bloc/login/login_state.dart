@@ -1,5 +1,6 @@
 import 'package:academic_life/features/auth/domain/entities/saved_credential_entity.dart';
 import 'package:academic_life/features/auth/domain/entities/user_entity.dart';
+import 'package:academic_life/features/auth/presentation/l10n/auth_error_localizer.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 
@@ -12,7 +13,7 @@ class LoginState extends Equatable {
   final UserEntity? user;
   final bool rememberMe;
   final bool obscurePassword;
-  final String? errorMessage;
+  final AuthUiError? error;
 
   const LoginState({
     this.status = LoginStatus.initial,
@@ -20,7 +21,7 @@ class LoginState extends Equatable {
     this.user,
     this.rememberMe = false,
     this.obscurePassword = true,
-    this.errorMessage,
+    this.error,
   });
 
   bool get hasSavedCredential => savedCredential != null;
@@ -32,7 +33,7 @@ class LoginState extends Equatable {
     UserEntity? user,
     bool? rememberMe,
     bool? obscurePassword,
-    String? errorMessage,
+    AuthUiError? error,
     bool clearError = false,
   }) {
     return LoginState(
@@ -43,7 +44,7 @@ class LoginState extends Equatable {
       user: user ?? this.user,
       rememberMe: rememberMe ?? this.rememberMe,
       obscurePassword: obscurePassword ?? this.obscurePassword,
-      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+      error: clearError ? null : (error ?? this.error),
     );
   }
 
@@ -54,6 +55,6 @@ class LoginState extends Equatable {
     user,
     rememberMe,
     obscurePassword,
-    errorMessage,
+    error,
   ];
 }

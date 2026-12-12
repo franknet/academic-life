@@ -2,6 +2,7 @@ import 'package:academic_life/features/auth/domain/entities/auth_exception.dart'
 import 'package:academic_life/features/auth/domain/usecases/recover_password_use_case.dart';
 import 'package:academic_life/features/auth/presentation/bloc/recover_password/recover_password_event.dart';
 import 'package:academic_life/features/auth/presentation/bloc/recover_password/recover_password_state.dart';
+import 'package:academic_life/features/auth/presentation/l10n/auth_error_localizer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class RecoverPasswordBloc
@@ -21,19 +22,19 @@ class RecoverPasswordBloc
     Emitter<RecoverPasswordState> emit,
   ) {
     final trimmed = event.identifier.trim();
-    final String hint;
+    final RecoverIdentifierHint hint;
     if (trimmed.contains('@')) {
-      hint = 'E-mail detectado';
+      hint = RecoverIdentifierHint.emailDetected;
     } else if (RegExp(r'^[\d.]+$').hasMatch(trimmed) && trimmed.isNotEmpty) {
-      hint = 'RA numérico detectado';
+      hint = RecoverIdentifierHint.raDetected;
     } else {
-      hint = 'Ex: 2024.12345';
+      hint = RecoverIdentifierHint.defaultHint;
     }
 
     emit(
       state.copyWith(
         identifier: event.identifier,
-        hintText: hint,
+        identifierHint: hint,
         clearError: true,
       ),
     );
@@ -46,7 +47,7 @@ class RecoverPasswordBloc
     emit(
       state.copyWith(
         identifier: '',
-        hintText: 'Ex: 2024.12345',
+        identifierHint: RecoverIdentifierHint.defaultHint,
         clearError: true,
       ),
     );
@@ -61,7 +62,7 @@ class RecoverPasswordBloc
       emit(
         state.copyWith(
           status: RecoverPasswordStatus.error,
-          errorMessage: 'Digite seu e-mail institucional ou RA.',
+          error: AuthUiError.emptyIdentifier,
         ),
       );
       return;
@@ -80,14 +81,14 @@ class RecoverPasswordBloc
       emit(
         state.copyWith(
           status: RecoverPasswordStatus.error,
-          errorMessage: _messageFor(e.type),
+          error: AuthUiError.fromRecoverError(e.type),
         ),
       );
     } catch (_) {
       emit(
         state.copyWith(
           status: RecoverPasswordStatus.error,
-          errorMessage: 'Não foi possível enviar as instruções.',
+          error: AuthUiError.recoverFailed,
         ),
       );
     }
@@ -105,15 +106,4 @@ class RecoverPasswordBloc
       ),
     );
   }
-
-  String _messageFor(AuthErrorType type) => switch (type) {
-    AuthErrorType.invalidEmail =>
-      'Informe um e-mail válido para receber as instruções.',
-    AuthErrorType.userNotFound =>
-      'Nenhuma conta encontrada com este e-mail.',
-    AuthErrorType.tooManyRequests =>
-      'Muitas tentativas. Aguarde alguns minutos e tente novamente.',
-    AuthErrorType.network => 'Sem conexão. Verifique sua internet.',
-    _ => 'Não foi possível enviar as instruções.',
-  };
 }

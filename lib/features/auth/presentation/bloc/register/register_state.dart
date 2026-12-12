@@ -1,4 +1,5 @@
 import 'package:academic_life/features/auth/domain/entities/user_entity.dart';
+import 'package:academic_life/features/auth/presentation/l10n/auth_error_localizer.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 
@@ -14,7 +15,7 @@ class RegisterState extends Equatable {
   final bool obscureConfirmPassword;
   final bool acceptedTerms;
   final UserEntity? user;
-  final String? errorMessage;
+  final AuthUiError? error;
 
   const RegisterState({
     this.status = RegisterStatus.initial,
@@ -23,7 +24,7 @@ class RegisterState extends Equatable {
     this.obscureConfirmPassword = true,
     this.acceptedTerms = false,
     this.user,
-    this.errorMessage,
+    this.error,
   });
 
   RegisterState copyWith({
@@ -33,7 +34,7 @@ class RegisterState extends Equatable {
     bool? obscureConfirmPassword,
     bool? acceptedTerms,
     UserEntity? user,
-    String? errorMessage,
+    AuthUiError? error,
     bool clearError = false,
   }) {
     return RegisterState(
@@ -44,7 +45,7 @@ class RegisterState extends Equatable {
           obscureConfirmPassword ?? this.obscureConfirmPassword,
       acceptedTerms: acceptedTerms ?? this.acceptedTerms,
       user: user ?? this.user,
-      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+      error: clearError ? null : (error ?? this.error),
     );
   }
 
@@ -56,6 +57,6 @@ class RegisterState extends Equatable {
     obscureConfirmPassword,
     acceptedTerms,
     user,
-    errorMessage,
+    error,
   ];
 }
