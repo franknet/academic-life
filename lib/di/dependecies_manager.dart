@@ -1,6 +1,7 @@
 import 'package:academic_life/core/networking/http_client.dart';
 import 'package:academic_life/di/auth_di.dart';
 import 'package:academic_life/di/disciplines_di.dart';
+import 'package:academic_life/di/home_di.dart';
 import 'package:get_it/get_it.dart';
 
 /// Manager for registering and resolving dependencies with GetIt.
@@ -19,6 +20,9 @@ class DependenciesManager {
 
     // Auth Feature
     AuthDI.register(_getIt);
+
+    // Home Feature
+    HomeDI.register(_getIt);
 
     // Disciplines Feature
     DisciplinesDI.register(_getIt);

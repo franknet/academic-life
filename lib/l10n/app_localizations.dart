@@ -133,6 +133,48 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nova'**
   String get newAction;
+
+  /// Item de navegação da aba Início
+  ///
+  /// In pt, this message translates to:
+  /// **'Início'**
+  String get homeNavDashboard;
+
+  /// Item de navegação da aba Disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplinas'**
+  String get homeNavDisciplines;
+
+  /// Item de navegação da aba Agenda
+  ///
+  /// In pt, this message translates to:
+  /// **'Agenda'**
+  String get homeNavSchedule;
+
+  /// Item de navegação da aba Financeiro
+  ///
+  /// In pt, this message translates to:
+  /// **'Financeiro'**
+  String get homeNavFinance;
+
+  /// Item de navegação da aba Perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil'**
+  String get homeNavProfile;
+
+  /// Subtítulo da marca na barra lateral
+  ///
+  /// In pt, this message translates to:
+  /// **'Portal Universitário'**
+  String get homeBrandSubtitle;
+
+  /// Mensagem de seção ainda não implementada
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta seção estará disponível em breve.'**
+  String get homePlaceholderSubtitle;
 }
 
 class _AppLocalizationsDelegate

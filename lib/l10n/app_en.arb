@@ -5,5 +5,12 @@
   "disciplinesSubtitle": "Track your disciplines and grades",
   "disciplinesCurrentSemester": "2024.2 - Current Semester",
   "importAction": "Import",
-  "newAction": "New"
+  "newAction": "New",
+  "homeNavDashboard": "Home",
+  "homeNavDisciplines": "Disciplines",
+  "homeNavSchedule": "Schedule",
+  "homeNavFinance": "Finance",
+  "homeNavProfile": "Profile",
+  "homeBrandSubtitle": "University Portal",
+  "homePlaceholderSubtitle": "This section will be available soon."
 }

@@ -10,6 +10,8 @@ import 'package:academic_life/features/disciplines/presentation/bloc/discipline/
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_bloc.dart';
 import 'package:academic_life/features/disciplines/presentation/pages/discipline_page.dart';
 import 'package:academic_life/features/disciplines/presentation/pages/disciplines_page.dart';
+import 'package:academic_life/features/home/presentation/bloc/home/home_bloc.dart';
+import 'package:academic_life/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -51,8 +53,8 @@ GoRouter get mainRouter {
       GoRoute(
         path: MainNavigation.home,
         builder: (context, state) => BlocProvider(
-          create: (context) => di.get<DisciplinesBloc>(),
-          child: const DisciplinesPage(),
+          create: (context) => di.get<HomeBloc>(),
+          child: const HomePage(),
         ),
       ),
       GoRoute(

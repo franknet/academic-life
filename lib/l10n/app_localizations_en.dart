@@ -26,4 +26,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newAction => 'New';
+
+  @override
+  String get homeNavDashboard => 'Home';
+
+  @override
+  String get homeNavDisciplines => 'Disciplines';
+
+  @override
+  String get homeNavSchedule => 'Schedule';
+
+  @override
+  String get homeNavFinance => 'Finance';
+
+  @override
+  String get homeNavProfile => 'Profile';
+
+  @override
+  String get homeBrandSubtitle => 'University Portal';
+
+  @override
+  String get homePlaceholderSubtitle => 'This section will be available soon.';
 }

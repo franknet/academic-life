@@ -51,7 +51,7 @@ class _LoginPageState extends State<LoginPage> {
             previous.errorMessage != current.errorMessage,
         listener: (context, state) {
           if (state.status == LoginStatus.success) {
-            context.go(MainNavigation.disciplines);
+            context.go(MainNavigation.home);
           } else if (state.status == LoginStatus.error &&
               state.errorMessage != null) {
             ScaffoldMessenger.of(context)
@@ -79,160 +79,160 @@ class _LoginPageState extends State<LoginPage> {
                     children: [
                       const AuthHeroHeader().centered(),
                       AuthBottomSheetCard(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              if (savedCredential != null) ...[
-                                SavedCredentialCard(
-                                  credential: savedCredential,
-                                  onSwitchAccount: () {
-                                    context.read<LoginBloc>().add(
-                                      const LoginSwitchAccountEvent(),
-                                    );
-                                  },
-                                ),
-                              ] else ...[
-                                AuthTextField(
-                                  controller: _emailController,
-                                  label: 'E-mail',
-                                  hintText: 'aluno@universidade.br',
-                                  prefixIcon: Icons.badge_outlined,
-                                  keyboardType: TextInputType.emailAddress,
-                                ),
-                                const SizedBox(height: 14),
-                                LoginObscurePasswordBuilder(
-                                  builder: (context, obscure) {
-                                    return AuthTextField(
-                                      controller: _passwordController,
-                                      label: 'Senha de Acesso',
-                                      hintText: '••••••••••••',
-                                      prefixIcon: Icons.lock_outline,
-                                      obscureText: obscure,
-                                      textInputAction: TextInputAction.done,
-                                      onSubmitted: (_) => _submitLogin(context),
-                                      suffixIcon: IconButton(
-                                        icon: Icon(
-                                          obscure
-                                              ? Icons.visibility_outlined
-                                              : Icons.visibility_off_outlined,
-                                          size: 20,
-                                          color: colorScheme.outline,
-                                        ),
-                                        onPressed: () {
-                                          context.read<LoginBloc>().add(
-                                            const LoginPasswordVisibilityToggledEvent(),
-                                          );
-                                        },
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
-                              const SizedBox(height: 10),
-                              _RememberAndForgotRow(
-                                rememberMe: state.rememberMe,
-                                onRememberChanged: (value) {
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (savedCredential != null) ...[
+                              SavedCredentialCard(
+                                credential: savedCredential,
+                                onSwitchAccount: () {
                                   context.read<LoginBloc>().add(
-                                    LoginRememberMeToggledEvent(
-                                      rememberMe: value,
+                                    const LoginSwitchAccountEvent(),
+                                  );
+                                },
+                              ),
+                            ] else ...[
+                              AuthTextField(
+                                controller: _emailController,
+                                label: 'E-mail',
+                                hintText: 'aluno@universidade.br',
+                                prefixIcon: Icons.badge_outlined,
+                                keyboardType: TextInputType.emailAddress,
+                              ),
+                              const SizedBox(height: 14),
+                              LoginObscurePasswordBuilder(
+                                builder: (context, obscure) {
+                                  return AuthTextField(
+                                    controller: _passwordController,
+                                    label: 'Senha de Acesso',
+                                    hintText: '••••••••••••',
+                                    prefixIcon: Icons.lock_outline,
+                                    obscureText: obscure,
+                                    textInputAction: TextInputAction.done,
+                                    onSubmitted: (_) => _submitLogin(context),
+                                    suffixIcon: IconButton(
+                                      icon: Icon(
+                                        obscure
+                                            ? Icons.visibility_outlined
+                                            : Icons.visibility_off_outlined,
+                                        size: 20,
+                                        color: colorScheme.outline,
+                                      ),
+                                      onPressed: () {
+                                        context.read<LoginBloc>().add(
+                                          const LoginPasswordVisibilityToggledEvent(),
+                                        );
+                                      },
                                     ),
                                   );
                                 },
-                                onForgotTap: () =>
-                                    context.push(MainNavigation.forgotPassword),
-                              ),
-                              const SizedBox(height: 16),
-                              SizedBox(
-                                height: 48,
-                                child: FilledButton.icon(
-                                  onPressed: isLoading
-                                      ? null
-                                      : () {
-                                          if (savedCredential != null) {
-                                            context.read<LoginBloc>().add(
-                                              const LoginWithSavedCredentialEvent(),
-                                            );
-                                          } else {
-                                            _submitLogin(context);
-                                          }
-                                        },
-                                  style: FilledButton.styleFrom(
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
-                                  icon: isLoading
-                                      ? SizedBox(
-                                          width: 18,
-                                          height: 18,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            color: colorScheme.onPrimary,
-                                          ),
-                                        )
-                                      : Icon(
-                                          savedCredential != null
-                                              ? Icons.fingerprint
-                                              : Icons.login,
-                                          size: 20,
-                                        ),
-                                  label: Text(
-                                    savedCredential != null
-                                        ? 'Entrar como ${savedCredential.firstName}'
-                                        : 'Entrar no Academic Life',
-                                    style: AppTextStyle.bold14,
-                                  ),
-                                ),
-                              ),
-                              if (savedCredential == null) ...[
-                                const SizedBox(height: 16),
-                                AuthSocialButtons(
-                                  isLoading: isLoading,
-                                  onGoogleTap: () {
-                                    context.read<LoginBloc>().add(
-                                      const LoginSocialSubmittedEvent(
-                                        provider: SocialAuthProvider.google,
-                                      ),
-                                    );
-                                  },
-                                  onAppleTap: () {
-                                    context.read<LoginBloc>().add(
-                                      const LoginSocialSubmittedEvent(
-                                        provider: SocialAuthProvider.apple,
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
-                              const SizedBox(height: 16),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    'Novo no Academic Life? ',
-                                    style: AppTextStyle.normal14.copyWith(
-                                      color: colorScheme.onSurfaceVariant,
-                                    ),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () =>
-                                        context.push(MainNavigation.register),
-                                    child: Text(
-                                      'Crie sua conta gratuitamente',
-                                      style: AppTextStyle.bold12.copyWith(
-                                        color: colorScheme.primary,
-                                      ),
-                                    ),
-                                  ),
-                                ],
                               ),
                             ],
-                          ),
+                            const SizedBox(height: 10),
+                            _RememberAndForgotRow(
+                              rememberMe: state.rememberMe,
+                              onRememberChanged: (value) {
+                                context.read<LoginBloc>().add(
+                                  LoginRememberMeToggledEvent(
+                                    rememberMe: value,
+                                  ),
+                                );
+                              },
+                              onForgotTap: () =>
+                                  context.push(MainNavigation.forgotPassword),
+                            ),
+                            const SizedBox(height: 16),
+                            SizedBox(
+                              height: 48,
+                              child: FilledButton.icon(
+                                onPressed: isLoading
+                                    ? null
+                                    : () {
+                                        if (savedCredential != null) {
+                                          context.read<LoginBloc>().add(
+                                            const LoginWithSavedCredentialEvent(),
+                                          );
+                                        } else {
+                                          _submitLogin(context);
+                                        }
+                                      },
+                                style: FilledButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                icon: isLoading
+                                    ? SizedBox(
+                                        width: 18,
+                                        height: 18,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: colorScheme.onPrimary,
+                                        ),
+                                      )
+                                    : Icon(
+                                        savedCredential != null
+                                            ? Icons.fingerprint
+                                            : Icons.login,
+                                        size: 20,
+                                      ),
+                                label: Text(
+                                  savedCredential != null
+                                      ? 'Entrar como ${savedCredential.firstName}'
+                                      : 'Entrar no Academic Life',
+                                  style: AppTextStyle.bold14,
+                                ),
+                              ),
+                            ),
+                            if (savedCredential == null) ...[
+                              const SizedBox(height: 16),
+                              AuthSocialButtons(
+                                isLoading: isLoading,
+                                onGoogleTap: () {
+                                  context.read<LoginBloc>().add(
+                                    const LoginSocialSubmittedEvent(
+                                      provider: SocialAuthProvider.google,
+                                    ),
+                                  );
+                                },
+                                onAppleTap: () {
+                                  context.read<LoginBloc>().add(
+                                    const LoginSocialSubmittedEvent(
+                                      provider: SocialAuthProvider.apple,
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                            const SizedBox(height: 16),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'Novo no Academic Life? ',
+                                  style: AppTextStyle.normal14.copyWith(
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                                GestureDetector(
+                                  onTap: () =>
+                                      context.push(MainNavigation.register),
+                                  child: Text(
+                                    'Crie sua conta gratuitamente',
+                                    style: AppTextStyle.bold12.copyWith(
+                                      color: colorScheme.primary,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ).safeArea();
+                ),
+              ).safeArea();
             },
           );
         },

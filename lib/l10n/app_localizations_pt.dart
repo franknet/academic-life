@@ -26,4 +26,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get newAction => 'Nova';
+
+  @override
+  String get homeNavDashboard => 'Início';
+
+  @override
+  String get homeNavDisciplines => 'Disciplinas';
+
+  @override
+  String get homeNavSchedule => 'Agenda';
+
+  @override
+  String get homeNavFinance => 'Financeiro';
+
+  @override
+  String get homeNavProfile => 'Perfil';
+
+  @override
+  String get homeBrandSubtitle => 'Portal Universitário';
+
+  @override
+  String get homePlaceholderSubtitle =>
+      'Esta seção estará disponível em breve.';
 }

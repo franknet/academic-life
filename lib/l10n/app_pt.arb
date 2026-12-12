@@ -23,5 +23,33 @@
   "newAction": "Nova",
   "@newAction": {
     "description": "Ação para adicionar uma nova disciplina"
+  },
+  "homeNavDashboard": "Início",
+  "@homeNavDashboard": {
+    "description": "Item de navegação da aba Início"
+  },
+  "homeNavDisciplines": "Disciplinas",
+  "@homeNavDisciplines": {
+    "description": "Item de navegação da aba Disciplinas"
+  },
+  "homeNavSchedule": "Agenda",
+  "@homeNavSchedule": {
+    "description": "Item de navegação da aba Agenda"
+  },
+  "homeNavFinance": "Financeiro",
+  "@homeNavFinance": {
+    "description": "Item de navegação da aba Financeiro"
+  },
+  "homeNavProfile": "Perfil",
+  "@homeNavProfile": {
+    "description": "Item de navegação da aba Perfil"
+  },
+  "homeBrandSubtitle": "Portal Universitário",
+  "@homeBrandSubtitle": {
+    "description": "Subtítulo da marca na barra lateral"
+  },
+  "homePlaceholderSubtitle": "Esta seção estará disponível em breve.",
+  "@homePlaceholderSubtitle": {
+    "description": "Mensagem de seção ainda não implementada"
   }
 }
