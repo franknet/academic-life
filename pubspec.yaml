@@ -43,6 +43,7 @@ dependencies:
   # Firebase
   firebase_core:
   firebase_auth:
+  google_sign_in:
   cloud_firestore:
   firebase_remote_config:
   firebase_analytics:

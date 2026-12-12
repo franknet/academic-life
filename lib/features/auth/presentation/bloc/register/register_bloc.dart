@@ -1,3 +1,4 @@
+import 'package:academic_life/features/auth/domain/entities/auth_exception.dart';
 import 'package:academic_life/features/auth/domain/usecases/register_use_case.dart';
 import 'package:academic_life/features/auth/presentation/bloc/register/register_event.dart';
 import 'package:academic_life/features/auth/presentation/bloc/register/register_state.dart';
@@ -93,6 +94,13 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
         password: password,
       );
       emit(state.copyWith(status: RegisterStatus.success, user: user));
+    } on AuthException catch (e) {
+      emit(
+        state.copyWith(
+          status: RegisterStatus.error,
+          errorMessage: _messageFor(e.type),
+        ),
+      );
     } catch (_) {
       emit(
         state.copyWith(
@@ -122,4 +130,16 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
       _ => PasswordStrength.strong,
     };
   }
+
+  String _messageFor(AuthErrorType type) => switch (type) {
+    AuthErrorType.invalidEmail => 'Informe um e-mail válido.',
+    AuthErrorType.emailAlreadyInUse =>
+      'Já existe uma conta cadastrada com este e-mail.',
+    AuthErrorType.weakPassword =>
+      'A senha é muito fraca. Escolha uma senha mais forte.',
+    AuthErrorType.network => 'Sem conexão. Verifique sua internet.',
+    AuthErrorType.operationNotAllowed =>
+      'Cadastro por e-mail não está habilitado no momento.',
+    _ => 'Não foi possível criar sua conta. Tente novamente.',
+  };
 }

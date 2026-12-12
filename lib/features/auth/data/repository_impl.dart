@@ -1,16 +1,19 @@
-import 'package:academic_life/features/auth/data/datasources/auth_api.dart';
+import 'package:academic_life/features/auth/data/datasources/auth_firebase_data_source.dart';
 import 'package:academic_life/features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:academic_life/features/auth/data/models/saved_credential_model.dart';
-import 'package:academic_life/features/auth/data/models/user_model.dart';
+import 'package:academic_life/features/auth/domain/entities/auth_exception.dart';
 import 'package:academic_life/features/auth/domain/entities/saved_credential_entity.dart';
 import 'package:academic_life/features/auth/domain/entities/user_entity.dart';
 import 'package:academic_life/features/auth/domain/repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  final AuthApi authApi;
+  final AuthFirebaseDataSource firebaseDataSource;
   final AuthLocalDataSource localDataSource;
 
-  AuthRepositoryImpl({required this.authApi, required this.localDataSource});
+  AuthRepositoryImpl({
+    required this.firebaseDataSource,
+    required this.localDataSource,
+  });
 
   @override
   Future<UserEntity> login({
@@ -18,13 +21,10 @@ class AuthRepositoryImpl implements AuthRepository {
     required String password,
     bool rememberMe = false,
   }) async {
-    UserModel userModel;
-    try {
-      userModel = await authApi.login(email: email, password: password);
-    } catch (_) {
-      // Offline / prototype fallback when no backend is configured
-      userModel = _buildPrototypeUser(email: email);
-    }
+    final userModel = await firebaseDataSource.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
 
     if (userModel.token != null) {
       await localDataSource.saveToken(userModel.token!);
@@ -60,31 +60,32 @@ class AuthRepositoryImpl implements AuthRepository {
       throw Exception('Autenticação biométrica cancelada');
     }
 
-    final token = await localDataSource.getToken();
+    // Firebase persists the session; require it to still be valid.
+    final current = await firebaseDataSource.getCurrentUser();
+    if (current == null ||
+        current.email.toLowerCase() != saved.email.toLowerCase()) {
+      throw const AuthException(AuthErrorType.sessionExpired);
+    }
+
+    if (current.token != null) {
+      await localDataSource.saveToken(current.token!);
+    }
+
     return UserEntity(
-      id: saved.registrationNumber ?? saved.email,
+      id: current.id,
       name: saved.name,
-      email: saved.email,
+      email: current.email,
       course: saved.course,
       institution: saved.institution,
       registrationNumber: saved.registrationNumber,
-      avatarUrl: saved.avatarUrl,
-      token: token ?? 'saved-session-token',
+      avatarUrl: current.avatarUrl ?? saved.avatarUrl,
+      token: current.token,
     );
   }
 
   @override
   Future<UserEntity> loginWithSocial(SocialAuthProvider provider) async {
-    UserModel userModel;
-    try {
-      userModel = await authApi.loginWithSocial(provider: provider.name);
-    } catch (_) {
-      userModel = _buildPrototypeUser(
-        email: provider == SocialAuthProvider.google
-            ? 'beatriz.oliveira@usp.br'
-            : 'beatriz.apple@usp.br',
-      );
-    }
+    final userModel = await firebaseDataSource.signInWithSocial(provider);
 
     if (userModel.token != null) {
       await localDataSource.saveToken(userModel.token!);
@@ -99,24 +100,11 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
-    UserModel userModel;
-    try {
-      userModel = await authApi.register(
-        fullName: fullName,
-        email: email,
-        password: password,
-      );
-    } catch (_) {
-      userModel = UserModel(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
-        name: fullName.trim(),
-        email: email.trim(),
-        course: 'Engenharia de Software',
-        institution: 'USP',
-        registrationNumber: '2024.10892',
-        token: 'prototype-register-token',
-      );
-    }
+    final userModel = await firebaseDataSource.registerWithEmailAndPassword(
+      fullName: fullName,
+      email: email,
+      password: password,
+    );
 
     if (userModel.token != null) {
       await localDataSource.saveToken(userModel.token!);
@@ -127,12 +115,12 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> recoverPassword({required String identifier}) async {
-    try {
-      await authApi.recoverPassword(identifier: identifier);
-    } catch (_) {
-      // Prototype fallback when no backend is configured
-      await Future<void>.delayed(const Duration(milliseconds: 500));
+    final email = identifier.trim();
+    // Firebase Auth resets passwords by e-mail only.
+    if (!email.contains('@')) {
+      throw const AuthException(AuthErrorType.invalidEmail);
     }
+    await firebaseDataSource.sendPasswordResetEmail(email: email);
   }
 
   @override
@@ -144,27 +132,6 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> clearSavedCredential() async {
     await localDataSource.clearSavedCredential();
-  }
-
-  UserModel _buildPrototypeUser({required String email}) {
-    final normalized = email.trim();
-    final namePart = normalized.split('@').first;
-    final displayName = namePart.isEmpty
-        ? 'Beatriz Oliveira'
-        : namePart
-              .split(RegExp(r'[._-]'))
-              .where((s) => s.isNotEmpty)
-              .map((s) => '${s[0].toUpperCase()}${s.substring(1)}')
-              .join(' ');
-
-    return UserModel(
-      id: 'user-1',
-      name: displayName,
-      email: normalized.isEmpty ? 'aluno@universidade.br' : normalized,
-      course: 'Engenharia de Software',
-      institution: 'USP',
-      registrationNumber: '2024.10892',
-      token: 'prototype-jwt-token',
-    );
+    await firebaseDataSource.signOut();
   }
 }

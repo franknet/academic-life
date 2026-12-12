@@ -1,5 +1,4 @@
-import 'package:academic_life/core/networking/http_client.dart';
-import 'package:academic_life/features/auth/data/datasources/auth_api.dart';
+import 'package:academic_life/features/auth/data/datasources/auth_firebase_data_source.dart';
 import 'package:academic_life/features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:academic_life/features/auth/data/repository_impl.dart';
 import 'package:academic_life/features/auth/domain/repository.dart';
@@ -13,6 +12,7 @@ import 'package:academic_life/features/auth/domain/usecases/social_login_use_cas
 import 'package:academic_life/features/auth/presentation/bloc/login/login_bloc.dart';
 import 'package:academic_life/features/auth/presentation/bloc/recover_password/recover_password_bloc.dart';
 import 'package:academic_life/features/auth/presentation/bloc/register/register_bloc.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:local_auth/local_auth.dart';
@@ -26,10 +26,11 @@ class AuthDI {
     getIt.registerLazySingleton<LocalAuthentication>(
       () => LocalAuthentication(),
     );
+    getIt.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
 
     // Data Sources
-    getIt.registerLazySingleton<AuthApi>(
-      () => AuthApi(client: getIt<HttpClient>()),
+    getIt.registerLazySingleton<AuthFirebaseDataSource>(
+      () => AuthFirebaseDataSource(firebaseAuth: getIt<FirebaseAuth>()),
     );
     getIt.registerLazySingleton<AuthLocalDataSource>(
       () => AuthLocalDataSource(
@@ -41,7 +42,7 @@ class AuthDI {
     // Repositories
     getIt.registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(
-        authApi: getIt<AuthApi>(),
+        firebaseDataSource: getIt<AuthFirebaseDataSource>(),
         localDataSource: getIt<AuthLocalDataSource>(),
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:academic_life/features/auth/domain/entities/auth_exception.dart';
 import 'package:academic_life/features/auth/domain/usecases/recover_password_use_case.dart';
 import 'package:academic_life/features/auth/presentation/bloc/recover_password/recover_password_event.dart';
 import 'package:academic_life/features/auth/presentation/bloc/recover_password/recover_password_state.dart';
@@ -75,6 +76,13 @@ class RecoverPasswordBloc
           sentTarget: target,
         ),
       );
+    } on AuthException catch (e) {
+      emit(
+        state.copyWith(
+          status: RecoverPasswordStatus.error,
+          errorMessage: _messageFor(e.type),
+        ),
+      );
     } catch (_) {
       emit(
         state.copyWith(
@@ -97,4 +105,15 @@ class RecoverPasswordBloc
       ),
     );
   }
+
+  String _messageFor(AuthErrorType type) => switch (type) {
+    AuthErrorType.invalidEmail =>
+      'Informe um e-mail válido para receber as instruções.',
+    AuthErrorType.userNotFound =>
+      'Nenhuma conta encontrada com este e-mail.',
+    AuthErrorType.tooManyRequests =>
+      'Muitas tentativas. Aguarde alguns minutos e tente novamente.',
+    AuthErrorType.network => 'Sem conexão. Verifique sua internet.',
+    _ => 'Não foi possível enviar as instruções.',
+  };
 }

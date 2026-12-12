@@ -1,3 +1,4 @@
+import 'package:academic_life/features/auth/domain/entities/auth_exception.dart';
 import 'package:academic_life/features/auth/domain/usecases/clear_saved_credential_use_case.dart';
 import 'package:academic_life/features/auth/domain/usecases/get_saved_credential_use_case.dart';
 import 'package:academic_life/features/auth/domain/usecases/login_use_case.dart';
@@ -69,6 +70,13 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
         rememberMe: state.rememberMe,
       );
       emit(state.copyWith(status: LoginStatus.success, user: user));
+    } on AuthException catch (e) {
+      emit(
+        state.copyWith(
+          status: LoginStatus.error,
+          errorMessage: _messageFor(e.type),
+        ),
+      );
     } catch (e) {
       emit(
         state.copyWith(
@@ -87,6 +95,13 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     try {
       final user = await loginWithSavedCredentialUseCase();
       emit(state.copyWith(status: LoginStatus.success, user: user));
+    } on AuthException catch (e) {
+      emit(
+        state.copyWith(
+          status: LoginStatus.error,
+          errorMessage: _messageFor(e.type),
+        ),
+      );
     } catch (_) {
       emit(
         state.copyWith(
@@ -105,6 +120,17 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     try {
       final user = await socialLoginUseCase(event.provider);
       emit(state.copyWith(status: LoginStatus.success, user: user));
+    } on AuthException catch (e) {
+      if (e.type == AuthErrorType.cancelled) {
+        emit(state.copyWith(status: LoginStatus.initial, clearError: true));
+        return;
+      }
+      emit(
+        state.copyWith(
+          status: LoginStatus.error,
+          errorMessage: _messageFor(e.type),
+        ),
+      );
     } catch (_) {
       emit(
         state.copyWith(
@@ -143,4 +169,25 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       ),
     );
   }
+
+  String _messageFor(AuthErrorType type) => switch (type) {
+    AuthErrorType.invalidEmail => 'Informe um e-mail válido.',
+    AuthErrorType.invalidCredentials ||
+    AuthErrorType.userNotFound => 'E-mail ou senha incorretos.',
+    AuthErrorType.userDisabled => 'Esta conta foi desativada.',
+    AuthErrorType.tooManyRequests =>
+      'Muitas tentativas. Aguarde alguns minutos e tente novamente.',
+    AuthErrorType.network => 'Sem conexão. Verifique sua internet.',
+    AuthErrorType.sessionExpired =>
+      'Sua sessão expirou. Entre novamente com e-mail e senha.',
+    AuthErrorType.accountExistsWithDifferentCredential =>
+      'Já existe uma conta cadastrada com este e-mail usando outro método de acesso.',
+    AuthErrorType.operationNotAllowed =>
+      'Este método de login não está habilitado no momento.',
+    AuthErrorType.cancelled => 'Autenticação cancelada.',
+    AuthErrorType.emailAlreadyInUse ||
+    AuthErrorType.weakPassword ||
+    AuthErrorType.unknown =>
+      'Não foi possível entrar. Tente novamente mais tarde.',
+  };
 }
