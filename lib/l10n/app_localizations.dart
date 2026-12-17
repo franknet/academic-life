@@ -1051,6 +1051,462 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ocorreu um erro inesperado na assinatura.'**
   String get subscriptionErrorUnknown;
+
+  /// Botão na aba de perfil para abrir a tela de assinaturas
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver planos Premium'**
+  String get subscriptionViewPlansAction;
+
+  /// Título da aba de perfil no mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil'**
+  String get profileTitle;
+
+  /// Título principal da tela de perfil no tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil do Estudante'**
+  String get profileStudentTitle;
+
+  /// Subtítulo da tela de perfil no tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerencie seus dados pessoais, vínculo institucional e assinatura.'**
+  String get profileStudentSubtitle;
+
+  /// Badge de semestre corrente no cabeçalho do tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Semestre corrente'**
+  String get profileCurrentSemesterBadge;
+
+  /// Botão para editar dados pessoais no card de identidade mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar dados pessoais'**
+  String get profileEditPersonalData;
+
+  /// Botão curto para editar dados no card de identidade tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar dados'**
+  String get profileEditDataShort;
+
+  /// Tooltip do botão de câmera sobre a foto de perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Alterar foto de perfil'**
+  String get profileChangePhotoTooltip;
+
+  /// Badge de matrícula ativa no card de identidade
+  ///
+  /// In pt, this message translates to:
+  /// **'Matrícula Ativa'**
+  String get profileActiveEnrollment;
+
+  /// Badge de registro acadêmico no perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'RA {number}'**
+  String profileRaBadge(String number);
+
+  /// Título do card de dados acadêmicos
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados Acadêmicos'**
+  String get profileAcademicDataTitle;
+
+  /// Subtítulo do card de dados acadêmicos no mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Vínculo institucional vigente'**
+  String get profileAcademicDataSubtitle;
+
+  /// Subtítulo do card de dados acadêmicos no tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Informações da instituição de ensino e matrícula'**
+  String get profileAcademicDataTabletSubtitle;
+
+  /// Rótulo curto de instituição
+  ///
+  /// In pt, this message translates to:
+  /// **'Instituição'**
+  String get profileInstitutionLabel;
+
+  /// Rótulo completo de instituição de ensino
+  ///
+  /// In pt, this message translates to:
+  /// **'Instituição de Ensino'**
+  String get profileInstitutionFullLabel;
+
+  /// Rótulo do campus
+  ///
+  /// In pt, this message translates to:
+  /// **'Campus'**
+  String get profileCampusLabel;
+
+  /// Rótulo do curso
+  ///
+  /// In pt, this message translates to:
+  /// **'Curso'**
+  String get profileCourseLabel;
+
+  /// Rótulo do semestre atual
+  ///
+  /// In pt, this message translates to:
+  /// **'Semestre Atual'**
+  String get profileCurrentSemesterLabel;
+
+  /// Rótulo do turno e modalidade
+  ///
+  /// In pt, this message translates to:
+  /// **'Turno / Modalidade'**
+  String get profileShiftModalityLabel;
+
+  /// Rótulo da previsão de conclusão
+  ///
+  /// In pt, this message translates to:
+  /// **'Previsão de Conclusão'**
+  String get profileExpectedGraduationLabel;
+
+  /// Fallback para campo acadêmico não preenchido
+  ///
+  /// In pt, this message translates to:
+  /// **'Não informado'**
+  String get profileNotInformed;
+
+  /// Título do card de assinatura no perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano Contratado'**
+  String get profileContractedPlanTitle;
+
+  /// Subtítulo do card de assinatura no perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes da sua assinatura'**
+  String get profileContractedPlanSubtitle;
+
+  /// Status de assinatura ativa
+  ///
+  /// In pt, this message translates to:
+  /// **'Ativo'**
+  String get profilePlanStatusActive;
+
+  /// Status de assinatura pendente
+  ///
+  /// In pt, this message translates to:
+  /// **'Pendente'**
+  String get profilePlanStatusPending;
+
+  /// Status de plano gratuito
+  ///
+  /// In pt, this message translates to:
+  /// **'Free'**
+  String get profilePlanStatusFree;
+
+  /// Nome do plano Premium
+  ///
+  /// In pt, this message translates to:
+  /// **'Academic Life Premium'**
+  String get profilePlanPremiumName;
+
+  /// Nome do plano Free
+  ///
+  /// In pt, this message translates to:
+  /// **'Academic Life Free'**
+  String get profilePlanFreeName;
+
+  /// Preço exibido no plano gratuito
+  ///
+  /// In pt, this message translates to:
+  /// **'Grátis'**
+  String get profilePlanFreePrice;
+
+  /// Dica exibida quando o usuário está no plano gratuito
+  ///
+  /// In pt, this message translates to:
+  /// **'Faça upgrade para desbloquear importação automática e relatórios avançados.'**
+  String get profilePlanFreeHint;
+
+  /// Dica exibida quando a assinatura está pendente
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento aguardando confirmação da loja.'**
+  String get profilePlanPendingHint;
+
+  /// Dica exibida quando a assinatura está ativa
+  ///
+  /// In pt, this message translates to:
+  /// **'Assinatura ativa gerenciada pela loja de aplicativos.'**
+  String get profilePlanActiveStoreHint;
+
+  /// Botão para abrir a tela de assinaturas
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar assinatura'**
+  String get profileManageSubscription;
+
+  /// Botão de logout no perfil mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair da conta'**
+  String get profileLogoutAction;
+
+  /// Botão curto de logout no cabeçalho tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get profileLogoutShort;
+
+  /// Título de confirmação de logout
+  ///
+  /// In pt, this message translates to:
+  /// **'Deseja realmente sair da sua conta?'**
+  String get profileLogoutConfirmTitle;
+
+  /// Mensagem explicativa na confirmação de logout
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus dados acadêmicos permanecerão salvos na nuvem.'**
+  String get profileLogoutConfirmMessage;
+
+  /// Botão que confirma a saída da conta
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar saída'**
+  String get profileLogoutConfirmAction;
+
+  /// Botão de cancelar
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get profileCancelAction;
+
+  /// Rodapé com versão do aplicativo
+  ///
+  /// In pt, this message translates to:
+  /// **'Academic Life • Versão {version}'**
+  String profileVersionFooter(String version);
+
+  /// Título da tela/modal de edição de perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Dados do Perfil'**
+  String get profileEditTitle;
+
+  /// Subtítulo da tela/modal de edição de perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualize suas informações pessoais e acadêmicas'**
+  String get profileEditSubtitle;
+
+  /// Título da linha de foto na edição de perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto de perfil'**
+  String get profilePhotoSectionTitle;
+
+  /// Dica de formato e tamanho de foto
+  ///
+  /// In pt, this message translates to:
+  /// **'JPG ou PNG até 5 MB'**
+  String get profilePhotoHint;
+
+  /// Botão curto para alterar foto
+  ///
+  /// In pt, this message translates to:
+  /// **'Alterar'**
+  String get profilePhotoChangeAction;
+
+  /// Botão para alterar foto no modal tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Alterar foto'**
+  String get profilePhotoChangeFullAction;
+
+  /// Rótulo do campo de nome completo no perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome completo'**
+  String get profileFullNameLabel;
+
+  /// Rótulo do campo de e-mail institucional
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail institucional'**
+  String get profileInstitutionalEmailLabel;
+
+  /// Rótulo do campo de RA ou matrícula
+  ///
+  /// In pt, this message translates to:
+  /// **'RA / Matrícula'**
+  String get profileRaFieldLabel;
+
+  /// Botão salvar no formulário mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get profileSaveAction;
+
+  /// Botão salvar alterações no modal tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Alterações'**
+  String get profileSaveChangesAction;
+
+  /// Tooltip do botão fechar modal
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get profileCloseAction;
+
+  /// Título do seletor de origem da foto
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizar foto de perfil'**
+  String get profilePhotoSheetTitle;
+
+  /// Subtítulo do seletor de origem da foto
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha de onde deseja selecionar sua nova imagem.'**
+  String get profilePhotoSheetSubtitle;
+
+  /// Opção de câmera no seletor de foto
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar foto com a câmera'**
+  String get profilePhotoSourceCamera;
+
+  /// Opção de galeria no seletor de foto
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher da galeria'**
+  String get profilePhotoSourceGallery;
+
+  /// Opção de disco/arquivos no seletor de foto
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher dos arquivos do dispositivo'**
+  String get profilePhotoSourceStorage;
+
+  /// Opção para remover a foto de perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover foto atual'**
+  String get profilePhotoRemoveAction;
+
+  /// Título do diálogo quando a permissão foi negada permanentemente
+  ///
+  /// In pt, this message translates to:
+  /// **'Permissão necessária'**
+  String get profilePermissionDialogTitle;
+
+  /// Mensagem de permissão permanente negada para câmera
+  ///
+  /// In pt, this message translates to:
+  /// **'O acesso à câmera está bloqueado. Habilite a permissão nas configurações do dispositivo para tirar uma foto.'**
+  String get profilePermissionCameraMessage;
+
+  /// Mensagem de permissão permanente negada para galeria
+  ///
+  /// In pt, this message translates to:
+  /// **'O acesso à galeria está bloqueado. Habilite a permissão nas configurações do dispositivo para selecionar uma imagem.'**
+  String get profilePermissionGalleryMessage;
+
+  /// Mensagem de permissão permanente negada para disco/armazenamento
+  ///
+  /// In pt, this message translates to:
+  /// **'O acesso ao armazenamento do dispositivo está bloqueado. Habilite a permissão nas configurações para escolher uma foto.'**
+  String get profilePermissionStorageMessage;
+
+  /// Ação para abrir as configurações do sistema
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir configurações'**
+  String get profileOpenSettingsAction;
+
+  /// Mensagem de sucesso ao salvar alterações do perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil atualizado com sucesso!'**
+  String get profileFeedbackUpdated;
+
+  /// Mensagem de sucesso ao atualizar foto do perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto de perfil atualizada com sucesso!'**
+  String get profileFeedbackPhotoUpdated;
+
+  /// Mensagem de sucesso ao remover foto do perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto de perfil removida.'**
+  String get profileFeedbackPhotoRemoved;
+
+  /// Erro quando o nome está vazio ao salvar perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe seu nome completo.'**
+  String get profileErrorEmptyName;
+
+  /// Erro quando não há usuário autenticado
+  ///
+  /// In pt, this message translates to:
+  /// **'Sessão expirada. Faça login novamente.'**
+  String get profileErrorUnauthenticated;
+
+  /// Erro ao carregar perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar os dados do perfil.'**
+  String get profileErrorLoadFailed;
+
+  /// Erro ao atualizar perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar as alterações do perfil.'**
+  String get profileErrorUpdateFailed;
+
+  /// Erro ao enviar foto de perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível atualizar sua foto de perfil.'**
+  String get profileErrorPhotoUploadFailed;
+
+  /// Erro quando a foto selecionada passa de 5 MB
+  ///
+  /// In pt, this message translates to:
+  /// **'A imagem selecionada excede o limite de 5 MB.'**
+  String get profileErrorImageTooLarge;
+
+  /// Erro quando a permissão foi negada
+  ///
+  /// In pt, this message translates to:
+  /// **'Permissão negada. Autorize o acesso para continuar.'**
+  String get profileErrorPermissionDenied;
+
+  /// Erro quando a permissão está bloqueada permanentemente
+  ///
+  /// In pt, this message translates to:
+  /// **'Permissão bloqueada permanentemente. Abra as configurações do aparelho.'**
+  String get profileErrorPermissionPermanentlyDenied;
+
+  /// Erro ao encerrar sessão
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível sair da conta.'**
+  String get profileErrorSignOutFailed;
+
+  /// Erro desconhecido no perfil
+  ///
+  /// In pt, this message translates to:
+  /// **'Ocorreu um erro inesperado no perfil.'**
+  String get profileErrorUnknown;
 }
 
 class _AppLocalizationsDelegate

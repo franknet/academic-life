@@ -544,4 +544,252 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get subscriptionErrorUnknown =>
       'An unexpected subscription error occurred.';
+
+  @override
+  String get subscriptionViewPlansAction => 'View Premium plans';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileStudentTitle => 'Student Profile';
+
+  @override
+  String get profileStudentSubtitle =>
+      'Manage your personal data, academic affiliation, and subscription.';
+
+  @override
+  String get profileCurrentSemesterBadge => 'Current semester';
+
+  @override
+  String get profileEditPersonalData => 'Edit personal data';
+
+  @override
+  String get profileEditDataShort => 'Edit data';
+
+  @override
+  String get profileChangePhotoTooltip => 'Change profile photo';
+
+  @override
+  String get profileActiveEnrollment => 'Active Enrollment';
+
+  @override
+  String profileRaBadge(String number) {
+    return 'ID $number';
+  }
+
+  @override
+  String get profileAcademicDataTitle => 'Academic Data';
+
+  @override
+  String get profileAcademicDataSubtitle => 'Current institutional affiliation';
+
+  @override
+  String get profileAcademicDataTabletSubtitle =>
+      'Institution and enrollment information';
+
+  @override
+  String get profileInstitutionLabel => 'Institution';
+
+  @override
+  String get profileInstitutionFullLabel => 'Educational Institution';
+
+  @override
+  String get profileCampusLabel => 'Campus';
+
+  @override
+  String get profileCourseLabel => 'Course';
+
+  @override
+  String get profileCurrentSemesterLabel => 'Current Semester';
+
+  @override
+  String get profileShiftModalityLabel => 'Shift / Modality';
+
+  @override
+  String get profileExpectedGraduationLabel => 'Expected Graduation';
+
+  @override
+  String get profileNotInformed => 'Not informed';
+
+  @override
+  String get profileContractedPlanTitle => 'Contracted Plan';
+
+  @override
+  String get profileContractedPlanSubtitle => 'Your subscription details';
+
+  @override
+  String get profilePlanStatusActive => 'Active';
+
+  @override
+  String get profilePlanStatusPending => 'Pending';
+
+  @override
+  String get profilePlanStatusFree => 'Free';
+
+  @override
+  String get profilePlanPremiumName => 'Academic Life Premium';
+
+  @override
+  String get profilePlanFreeName => 'Academic Life Free';
+
+  @override
+  String get profilePlanFreePrice => 'Free';
+
+  @override
+  String get profilePlanFreeHint =>
+      'Upgrade to unlock automatic import and advanced reports.';
+
+  @override
+  String get profilePlanPendingHint => 'Payment awaiting store confirmation.';
+
+  @override
+  String get profilePlanActiveStoreHint =>
+      'Active subscription managed by the app store.';
+
+  @override
+  String get profileManageSubscription => 'Manage subscription';
+
+  @override
+  String get profileLogoutAction => 'Sign out';
+
+  @override
+  String get profileLogoutShort => 'Sign out';
+
+  @override
+  String get profileLogoutConfirmTitle => 'Are you sure you want to sign out?';
+
+  @override
+  String get profileLogoutConfirmMessage =>
+      'Your academic data will remain safely stored in the cloud.';
+
+  @override
+  String get profileLogoutConfirmAction => 'Confirm sign out';
+
+  @override
+  String get profileCancelAction => 'Cancel';
+
+  @override
+  String profileVersionFooter(String version) {
+    return 'Academic Life • Version $version';
+  }
+
+  @override
+  String get profileEditTitle => 'Edit Profile Data';
+
+  @override
+  String get profileEditSubtitle =>
+      'Update your personal and academic information';
+
+  @override
+  String get profilePhotoSectionTitle => 'Profile photo';
+
+  @override
+  String get profilePhotoHint => 'JPG or PNG up to 5 MB';
+
+  @override
+  String get profilePhotoChangeAction => 'Change';
+
+  @override
+  String get profilePhotoChangeFullAction => 'Change photo';
+
+  @override
+  String get profileFullNameLabel => 'Full name';
+
+  @override
+  String get profileInstitutionalEmailLabel => 'Institutional email';
+
+  @override
+  String get profileRaFieldLabel => 'Student ID';
+
+  @override
+  String get profileSaveAction => 'Save';
+
+  @override
+  String get profileSaveChangesAction => 'Save Changes';
+
+  @override
+  String get profileCloseAction => 'Close';
+
+  @override
+  String get profilePhotoSheetTitle => 'Update profile photo';
+
+  @override
+  String get profilePhotoSheetSubtitle =>
+      'Choose where to select your new image from.';
+
+  @override
+  String get profilePhotoSourceCamera => 'Take photo with camera';
+
+  @override
+  String get profilePhotoSourceGallery => 'Choose from gallery';
+
+  @override
+  String get profilePhotoSourceStorage => 'Choose from device files';
+
+  @override
+  String get profilePhotoRemoveAction => 'Remove current photo';
+
+  @override
+  String get profilePermissionDialogTitle => 'Permission required';
+
+  @override
+  String get profilePermissionCameraMessage =>
+      'Camera access is blocked. Enable the permission in device settings to take a photo.';
+
+  @override
+  String get profilePermissionGalleryMessage =>
+      'Photo gallery access is blocked. Enable the permission in device settings to select an image.';
+
+  @override
+  String get profilePermissionStorageMessage =>
+      'Device storage access is blocked. Enable the permission in settings to choose a photo.';
+
+  @override
+  String get profileOpenSettingsAction => 'Open settings';
+
+  @override
+  String get profileFeedbackUpdated => 'Profile updated successfully!';
+
+  @override
+  String get profileFeedbackPhotoUpdated =>
+      'Profile photo updated successfully!';
+
+  @override
+  String get profileFeedbackPhotoRemoved => 'Profile photo removed.';
+
+  @override
+  String get profileErrorEmptyName => 'Enter your full name.';
+
+  @override
+  String get profileErrorUnauthenticated =>
+      'Session expired. Please sign in again.';
+
+  @override
+  String get profileErrorLoadFailed => 'Could not load profile data.';
+
+  @override
+  String get profileErrorUpdateFailed => 'Could not save profile changes.';
+
+  @override
+  String get profileErrorPhotoUploadFailed =>
+      'Could not update your profile photo.';
+
+  @override
+  String get profileErrorImageTooLarge =>
+      'The selected image exceeds the 5 MB limit.';
+
+  @override
+  String get profileErrorPermissionDenied =>
+      'Permission denied. Grant access to continue.';
+
+  @override
+  String get profileErrorPermissionPermanentlyDenied =>
+      'Permission permanently blocked. Open device settings.';
+
+  @override
+  String get profileErrorSignOutFailed => 'Could not sign out.';
+
+  @override
+  String get profileErrorUnknown => 'An unexpected profile error occurred.';
 }

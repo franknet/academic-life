@@ -2,6 +2,7 @@ import 'package:academic_life/core/networking/http_client.dart';
 import 'package:academic_life/di/auth_di.dart';
 import 'package:academic_life/di/disciplines_di.dart';
 import 'package:academic_life/di/home_di.dart';
+import 'package:academic_life/di/profile_di.dart';
 import 'package:academic_life/di/subscription_di.dart';
 import 'package:get_it/get_it.dart';
 
@@ -24,6 +25,9 @@ class DependenciesManager {
 
     // Subscription Feature
     SubscriptionDI.register(_getIt);
+
+    // Profile Feature
+    ProfileDI.register(_getIt);
 
     // Home Feature
     HomeDI.register(_getIt);

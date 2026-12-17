@@ -12,6 +12,8 @@ import 'package:academic_life/features/disciplines/presentation/pages/discipline
 import 'package:academic_life/features/disciplines/presentation/pages/disciplines_page.dart';
 import 'package:academic_life/features/home/presentation/bloc/home/home_bloc.dart';
 import 'package:academic_life/features/home/presentation/pages/home_page.dart';
+import 'package:academic_life/features/profile/presentation/bloc/profile/profile_bloc.dart';
+import 'package:academic_life/features/profile/presentation/pages/profile_page.dart';
 import 'package:academic_life/features/subscription/presentation/bloc/subscription/subscription_bloc.dart';
 import 'package:academic_life/features/subscription/presentation/pages/subscription_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,6 +26,7 @@ class MainNavigation {
   static const String disciplines = '/disciplines';
   static const String disciplinesDiscipline = '/disciplines/discipline';
   static const String subscription = '/subscription';
+  static const String profile = '/profile';
   static const String home = '/';
 }
 
@@ -83,6 +86,13 @@ GoRouter get mainRouter {
         builder: (context, state) => BlocProvider(
           create: (context) => di.get<SubscriptionBloc>(),
           child: const SubscriptionPage(),
+        ),
+      ),
+      GoRoute(
+        path: MainNavigation.profile,
+        builder: (context, state) => BlocProvider(
+          create: (context) => di.get<ProfileBloc>(),
+          child: const ProfilePage(),
         ),
       ),
     ],

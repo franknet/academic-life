@@ -993,5 +993,315 @@
   "subscriptionErrorUnknown": "Ocorreu um erro inesperado na assinatura.",
   "@subscriptionErrorUnknown": {
     "description": "Erro desconhecido no fluxo de assinatura"
+  },
+  "profileTitle": "Perfil",
+  "@profileTitle": {
+    "description": "Título da aba de perfil no mobile"
+  },
+  "profileStudentTitle": "Perfil do Estudante",
+  "@profileStudentTitle": {
+    "description": "Título principal da tela de perfil no tablet"
+  },
+  "profileStudentSubtitle": "Gerencie seus dados pessoais, vínculo institucional e assinatura.",
+  "@profileStudentSubtitle": {
+    "description": "Subtítulo da tela de perfil no tablet"
+  },
+  "profileCurrentSemesterBadge": "Semestre corrente",
+  "@profileCurrentSemesterBadge": {
+    "description": "Badge de semestre corrente no cabeçalho do tablet"
+  },
+  "profileEditPersonalData": "Editar dados pessoais",
+  "@profileEditPersonalData": {
+    "description": "Botão para editar dados pessoais no card de identidade mobile"
+  },
+  "profileEditDataShort": "Editar dados",
+  "@profileEditDataShort": {
+    "description": "Botão curto para editar dados no card de identidade tablet"
+  },
+  "profileChangePhotoTooltip": "Alterar foto de perfil",
+  "@profileChangePhotoTooltip": {
+    "description": "Tooltip do botão de câmera sobre a foto de perfil"
+  },
+  "profileActiveEnrollment": "Matrícula Ativa",
+  "@profileActiveEnrollment": {
+    "description": "Badge de matrícula ativa no card de identidade"
+  },
+  "profileRaBadge": "RA {number}",
+  "@profileRaBadge": {
+    "description": "Badge de registro acadêmico no perfil",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "profileAcademicDataTitle": "Dados Acadêmicos",
+  "@profileAcademicDataTitle": {
+    "description": "Título do card de dados acadêmicos"
+  },
+  "profileAcademicDataSubtitle": "Vínculo institucional vigente",
+  "@profileAcademicDataSubtitle": {
+    "description": "Subtítulo do card de dados acadêmicos no mobile"
+  },
+  "profileAcademicDataTabletSubtitle": "Informações da instituição de ensino e matrícula",
+  "@profileAcademicDataTabletSubtitle": {
+    "description": "Subtítulo do card de dados acadêmicos no tablet"
+  },
+  "profileInstitutionLabel": "Instituição",
+  "@profileInstitutionLabel": {
+    "description": "Rótulo curto de instituição"
+  },
+  "profileInstitutionFullLabel": "Instituição de Ensino",
+  "@profileInstitutionFullLabel": {
+    "description": "Rótulo completo de instituição de ensino"
+  },
+  "profileCampusLabel": "Campus",
+  "@profileCampusLabel": {
+    "description": "Rótulo do campus"
+  },
+  "profileCourseLabel": "Curso",
+  "@profileCourseLabel": {
+    "description": "Rótulo do curso"
+  },
+  "profileCurrentSemesterLabel": "Semestre Atual",
+  "@profileCurrentSemesterLabel": {
+    "description": "Rótulo do semestre atual"
+  },
+  "profileShiftModalityLabel": "Turno / Modalidade",
+  "@profileShiftModalityLabel": {
+    "description": "Rótulo do turno e modalidade"
+  },
+  "profileExpectedGraduationLabel": "Previsão de Conclusão",
+  "@profileExpectedGraduationLabel": {
+    "description": "Rótulo da previsão de conclusão"
+  },
+  "profileNotInformed": "Não informado",
+  "@profileNotInformed": {
+    "description": "Fallback para campo acadêmico não preenchido"
+  },
+  "profileContractedPlanTitle": "Plano Contratado",
+  "@profileContractedPlanTitle": {
+    "description": "Título do card de assinatura no perfil"
+  },
+  "profileContractedPlanSubtitle": "Detalhes da sua assinatura",
+  "@profileContractedPlanSubtitle": {
+    "description": "Subtítulo do card de assinatura no perfil"
+  },
+  "profilePlanStatusActive": "Ativo",
+  "@profilePlanStatusActive": {
+    "description": "Status de assinatura ativa"
+  },
+  "profilePlanStatusPending": "Pendente",
+  "@profilePlanStatusPending": {
+    "description": "Status de assinatura pendente"
+  },
+  "profilePlanStatusFree": "Free",
+  "@profilePlanStatusFree": {
+    "description": "Status de plano gratuito"
+  },
+  "profilePlanPremiumName": "Academic Life Premium",
+  "@profilePlanPremiumName": {
+    "description": "Nome do plano Premium"
+  },
+  "profilePlanFreeName": "Academic Life Free",
+  "@profilePlanFreeName": {
+    "description": "Nome do plano Free"
+  },
+  "profilePlanFreePrice": "Grátis",
+  "@profilePlanFreePrice": {
+    "description": "Preço exibido no plano gratuito"
+  },
+  "profilePlanFreeHint": "Faça upgrade para desbloquear importação automática e relatórios avançados.",
+  "@profilePlanFreeHint": {
+    "description": "Dica exibida quando o usuário está no plano gratuito"
+  },
+  "profilePlanPendingHint": "Pagamento aguardando confirmação da loja.",
+  "@profilePlanPendingHint": {
+    "description": "Dica exibida quando a assinatura está pendente"
+  },
+  "profilePlanActiveStoreHint": "Assinatura ativa gerenciada pela loja de aplicativos.",
+  "@profilePlanActiveStoreHint": {
+    "description": "Dica exibida quando a assinatura está ativa"
+  },
+  "profileManageSubscription": "Gerenciar assinatura",
+  "@profileManageSubscription": {
+    "description": "Botão para abrir a tela de assinaturas"
+  },
+  "profileLogoutAction": "Sair da conta",
+  "@profileLogoutAction": {
+    "description": "Botão de logout no perfil mobile"
+  },
+  "profileLogoutShort": "Sair",
+  "@profileLogoutShort": {
+    "description": "Botão curto de logout no cabeçalho tablet"
+  },
+  "profileLogoutConfirmTitle": "Deseja realmente sair da sua conta?",
+  "@profileLogoutConfirmTitle": {
+    "description": "Título de confirmação de logout"
+  },
+  "profileLogoutConfirmMessage": "Seus dados acadêmicos permanecerão salvos na nuvem.",
+  "@profileLogoutConfirmMessage": {
+    "description": "Mensagem explicativa na confirmação de logout"
+  },
+  "profileLogoutConfirmAction": "Confirmar saída",
+  "@profileLogoutConfirmAction": {
+    "description": "Botão que confirma a saída da conta"
+  },
+  "profileCancelAction": "Cancelar",
+  "@profileCancelAction": {
+    "description": "Botão de cancelar"
+  },
+  "profileVersionFooter": "Academic Life • Versão {version}",
+  "@profileVersionFooter": {
+    "description": "Rodapé com versão do aplicativo",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "profileEditTitle": "Editar Dados do Perfil",
+  "@profileEditTitle": {
+    "description": "Título da tela/modal de edição de perfil"
+  },
+  "profileEditSubtitle": "Atualize suas informações pessoais e acadêmicas",
+  "@profileEditSubtitle": {
+    "description": "Subtítulo da tela/modal de edição de perfil"
+  },
+  "profilePhotoSectionTitle": "Foto de perfil",
+  "@profilePhotoSectionTitle": {
+    "description": "Título da linha de foto na edição de perfil"
+  },
+  "profilePhotoHint": "JPG ou PNG até 5 MB",
+  "@profilePhotoHint": {
+    "description": "Dica de formato e tamanho de foto"
+  },
+  "profilePhotoChangeAction": "Alterar",
+  "@profilePhotoChangeAction": {
+    "description": "Botão curto para alterar foto"
+  },
+  "profilePhotoChangeFullAction": "Alterar foto",
+  "@profilePhotoChangeFullAction": {
+    "description": "Botão para alterar foto no modal tablet"
+  },
+  "profileFullNameLabel": "Nome completo",
+  "@profileFullNameLabel": {
+    "description": "Rótulo do campo de nome completo no perfil"
+  },
+  "profileInstitutionalEmailLabel": "E-mail institucional",
+  "@profileInstitutionalEmailLabel": {
+    "description": "Rótulo do campo de e-mail institucional"
+  },
+  "profileRaFieldLabel": "RA / Matrícula",
+  "@profileRaFieldLabel": {
+    "description": "Rótulo do campo de RA ou matrícula"
+  },
+  "profileSaveAction": "Salvar",
+  "@profileSaveAction": {
+    "description": "Botão salvar no formulário mobile"
+  },
+  "profileSaveChangesAction": "Salvar Alterações",
+  "@profileSaveChangesAction": {
+    "description": "Botão salvar alterações no modal tablet"
+  },
+  "profileCloseAction": "Fechar",
+  "@profileCloseAction": {
+    "description": "Tooltip do botão fechar modal"
+  },
+  "profilePhotoSheetTitle": "Atualizar foto de perfil",
+  "@profilePhotoSheetTitle": {
+    "description": "Título do seletor de origem da foto"
+  },
+  "profilePhotoSheetSubtitle": "Escolha de onde deseja selecionar sua nova imagem.",
+  "@profilePhotoSheetSubtitle": {
+    "description": "Subtítulo do seletor de origem da foto"
+  },
+  "profilePhotoSourceCamera": "Tirar foto com a câmera",
+  "@profilePhotoSourceCamera": {
+    "description": "Opção de câmera no seletor de foto"
+  },
+  "profilePhotoSourceGallery": "Escolher da galeria",
+  "@profilePhotoSourceGallery": {
+    "description": "Opção de galeria no seletor de foto"
+  },
+  "profilePhotoSourceStorage": "Escolher dos arquivos do dispositivo",
+  "@profilePhotoSourceStorage": {
+    "description": "Opção de disco/arquivos no seletor de foto"
+  },
+  "profilePhotoRemoveAction": "Remover foto atual",
+  "@profilePhotoRemoveAction": {
+    "description": "Opção para remover a foto de perfil"
+  },
+  "profilePermissionDialogTitle": "Permissão necessária",
+  "@profilePermissionDialogTitle": {
+    "description": "Título do diálogo quando a permissão foi negada permanentemente"
+  },
+  "profilePermissionCameraMessage": "O acesso à câmera está bloqueado. Habilite a permissão nas configurações do dispositivo para tirar uma foto.",
+  "@profilePermissionCameraMessage": {
+    "description": "Mensagem de permissão permanente negada para câmera"
+  },
+  "profilePermissionGalleryMessage": "O acesso à galeria está bloqueado. Habilite a permissão nas configurações do dispositivo para selecionar uma imagem.",
+  "@profilePermissionGalleryMessage": {
+    "description": "Mensagem de permissão permanente negada para galeria"
+  },
+  "profilePermissionStorageMessage": "O acesso ao armazenamento do dispositivo está bloqueado. Habilite a permissão nas configurações para escolher uma foto.",
+  "@profilePermissionStorageMessage": {
+    "description": "Mensagem de permissão permanente negada para disco/armazenamento"
+  },
+  "profileOpenSettingsAction": "Abrir configurações",
+  "@profileOpenSettingsAction": {
+    "description": "Ação para abrir as configurações do sistema"
+  },
+  "profileFeedbackUpdated": "Perfil atualizado com sucesso!",
+  "@profileFeedbackUpdated": {
+    "description": "Mensagem de sucesso ao salvar alterações do perfil"
+  },
+  "profileFeedbackPhotoUpdated": "Foto de perfil atualizada com sucesso!",
+  "@profileFeedbackPhotoUpdated": {
+    "description": "Mensagem de sucesso ao atualizar foto do perfil"
+  },
+  "profileFeedbackPhotoRemoved": "Foto de perfil removida.",
+  "@profileFeedbackPhotoRemoved": {
+    "description": "Mensagem de sucesso ao remover foto do perfil"
+  },
+  "profileErrorEmptyName": "Informe seu nome completo.",
+  "@profileErrorEmptyName": {
+    "description": "Erro quando o nome está vazio ao salvar perfil"
+  },
+  "profileErrorUnauthenticated": "Sessão expirada. Faça login novamente.",
+  "@profileErrorUnauthenticated": {
+    "description": "Erro quando não há usuário autenticado"
+  },
+  "profileErrorLoadFailed": "Não foi possível carregar os dados do perfil.",
+  "@profileErrorLoadFailed": {
+    "description": "Erro ao carregar perfil"
+  },
+  "profileErrorUpdateFailed": "Não foi possível salvar as alterações do perfil.",
+  "@profileErrorUpdateFailed": {
+    "description": "Erro ao atualizar perfil"
+  },
+  "profileErrorPhotoUploadFailed": "Não foi possível atualizar sua foto de perfil.",
+  "@profileErrorPhotoUploadFailed": {
+    "description": "Erro ao enviar foto de perfil"
+  },
+  "profileErrorImageTooLarge": "A imagem selecionada excede o limite de 5 MB.",
+  "@profileErrorImageTooLarge": {
+    "description": "Erro quando a foto selecionada passa de 5 MB"
+  },
+  "profileErrorPermissionDenied": "Permissão negada. Autorize o acesso para continuar.",
+  "@profileErrorPermissionDenied": {
+    "description": "Erro quando a permissão foi negada"
+  },
+  "profileErrorPermissionPermanentlyDenied": "Permissão bloqueada permanentemente. Abra as configurações do aparelho.",
+  "@profileErrorPermissionPermanentlyDenied": {
+    "description": "Erro quando a permissão está bloqueada permanentemente"
+  },
+  "profileErrorSignOutFailed": "Não foi possível sair da conta.",
+  "@profileErrorSignOutFailed": {
+    "description": "Erro ao encerrar sessão"
+  },
+  "profileErrorUnknown": "Ocorreu um erro inesperado no perfil.",
+  "@profileErrorUnknown": {
+    "description": "Erro desconhecido no perfil"
   }
 }
