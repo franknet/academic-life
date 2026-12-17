@@ -3,6 +3,7 @@ import 'package:academic_life/features/disciplines/domain/entities/discipline_en
 
 class DisciplineModel {
   final String id;
+  final String? userId;
   final String name;
   final String? code;
   final String? professor;
@@ -22,6 +23,7 @@ class DisciplineModel {
 
   DisciplineModel({
     required this.id,
+    this.userId,
     required this.name,
     this.code,
     this.professor,
@@ -43,6 +45,7 @@ class DisciplineModel {
   factory DisciplineModel.fromJson(Map<String, dynamic> json) {
     return DisciplineModel(
       id: json['id'] as String? ?? '',
+      userId: json['userId'] as String?,
       name: json['name'] as String? ?? '',
       code: json['code'] as String?,
       professor: json['professor'] as String?,
@@ -121,9 +124,52 @@ class DisciplineModel {
     );
   }
 
+  DisciplineModel copyWith({
+    String? id,
+    String? userId,
+    String? name,
+    String? code,
+    String? professor,
+    String? semester,
+    String? color,
+    String? workloadHours,
+    String? room,
+    int? attendancePercentage,
+    String? status,
+    String? statusDescription,
+    String? nextEvaluation,
+    double? currentGrade,
+    double? minimumGrade,
+    String? gradingSystem,
+    List<String>? scheduleTimes,
+    List<GradeModel>? grades,
+  }) {
+    return DisciplineModel(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      name: name ?? this.name,
+      code: code ?? this.code,
+      professor: professor ?? this.professor,
+      semester: semester ?? this.semester,
+      color: color ?? this.color,
+      workloadHours: workloadHours ?? this.workloadHours,
+      room: room ?? this.room,
+      attendancePercentage: attendancePercentage ?? this.attendancePercentage,
+      status: status ?? this.status,
+      statusDescription: statusDescription ?? this.statusDescription,
+      nextEvaluation: nextEvaluation ?? this.nextEvaluation,
+      currentGrade: currentGrade ?? this.currentGrade,
+      minimumGrade: minimumGrade ?? this.minimumGrade,
+      gradingSystem: gradingSystem ?? this.gradingSystem,
+      scheduleTimes: scheduleTimes ?? this.scheduleTimes,
+      grades: grades ?? this.grades,
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,
+      if (userId != null) 'userId': userId,
       'name': name,
       if (code != null) 'code': code,
       if (professor != null) 'professor': professor,

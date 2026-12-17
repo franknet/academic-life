@@ -11,23 +11,29 @@ class DisciplinesDatabase {
     FirebaseFirestore? firestore,
   }) : _firestore = firestore ?? FirebaseFirestore.instance;
 
-  CollectionReference<Map<String, dynamic>> get _disciplinesCollection {
+  String get _currentUserId {
     final user = authDataSource.currentUser;
     if (user == null || user.id.isEmpty) {
       throw StateError('No authenticated user found.');
     }
+    return user.id;
+  }
+
+  CollectionReference<Map<String, dynamic>> get _disciplinesCollection {
     return _firestore
         .collection('users')
-        .doc(user.id)
+        .doc(_currentUserId)
         .collection('disciplines');
   }
 
   Future<void> addDiscipline(DisciplineModel discipline) async {
-    await _disciplinesCollection.add(discipline.toJson());
+    final withUser = discipline.copyWith(userId: _currentUserId);
+    await _disciplinesCollection.add(withUser.toJson());
   }
 
   Future<void> updateDiscipline(DisciplineModel discipline) async {
-    await _disciplinesCollection.doc(discipline.id).update(discipline.toJson());
+    final withUser = discipline.copyWith(userId: _currentUserId);
+    await _disciplinesCollection.doc(withUser.id).update(withUser.toJson());
   }
 
   Future<void> deleteDiscipline(String id) async {

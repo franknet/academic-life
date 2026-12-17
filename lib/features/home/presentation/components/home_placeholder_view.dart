@@ -6,11 +6,13 @@ import 'package:flutter/material.dart';
 class HomePlaceholderView extends StatelessWidget {
   final IconData icon;
   final String title;
+  final Widget? action;
 
   const HomePlaceholderView({
     super.key,
     required this.icon,
     required this.title,
+    this.action,
   });
 
   @override
@@ -45,6 +47,10 @@ class HomePlaceholderView extends StatelessWidget {
             ),
             textAlign: TextAlign.center,
           ),
+          if (action != null) ...[
+            const SizedBox(height: 20.0),
+            action!,
+          ],
         ],
       ).withPadding(const EdgeInsets.all(24.0)).centered(),
     );

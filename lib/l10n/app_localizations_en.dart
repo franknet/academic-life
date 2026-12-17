@@ -291,4 +291,257 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorRecoverFailed => 'Could not send recovery instructions.';
+
+  @override
+  String get subscriptionTitle => 'Choose your plan';
+
+  @override
+  String get subscriptionSubtitle =>
+      'Take more control over your academic life.';
+
+  @override
+  String get subscriptionBillingMonthly => 'Monthly';
+
+  @override
+  String get subscriptionBillingAnnual => 'Annual';
+
+  @override
+  String subscriptionAnnualDiscountBadge(int percent) {
+    return '-$percent%';
+  }
+
+  @override
+  String subscriptionAnnualSavingsBadge(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String subscriptionAnnualSavingsNote(int percent) {
+    return 'Save $percent% by choosing the annual plan';
+  }
+
+  @override
+  String get subscriptionFreeTitle => 'Free';
+
+  @override
+  String get subscriptionFreeBadge => 'Basic';
+
+  @override
+  String get subscriptionFreeSubtitle =>
+      'The essentials to organize your academic life.';
+
+  @override
+  String get subscriptionFreePrice => 'Free';
+
+  @override
+  String get subscriptionFreePriceNote => 'Forever, no credit card required';
+
+  @override
+  String get subscriptionCurrentPlan => 'Current plan';
+
+  @override
+  String get subscriptionBasicPlanLabel => 'Basic plan';
+
+  @override
+  String get subscriptionFreeFeatureManualDisciplines =>
+      'Manual discipline registration';
+
+  @override
+  String get subscriptionFreeFeatureGrades => 'Grades and assessments tracking';
+
+  @override
+  String get subscriptionFreeFeatureCalculator => 'Basic grade calculator';
+
+  @override
+  String get subscriptionFreeFeatureCalendar => 'Academic calendar';
+
+  @override
+  String get subscriptionFreeFeaturePayments => 'Basic payment tracking';
+
+  @override
+  String get subscriptionFreeFeatureDashboard => 'Basic academic dashboard';
+
+  @override
+  String get subscriptionPremiumTitle => 'Premium';
+
+  @override
+  String get subscriptionMostPopular => 'Most popular';
+
+  @override
+  String get subscriptionPremiumSubtitle =>
+      'Get a complete view of your academic journey.';
+
+  @override
+  String get subscriptionPeriodYear => '/year';
+
+  @override
+  String get subscriptionPeriodMonth => '/month';
+
+  @override
+  String subscriptionAnnualSubnote(String monthlyPrice) {
+    return 'or $monthlyPrice/month on the monthly plan';
+  }
+
+  @override
+  String subscriptionMonthlySubnote(String annualPrice, int percent) {
+    return 'or $annualPrice/year on the annual plan (save $percent%)';
+  }
+
+  @override
+  String get subscriptionSubscribeCta => 'Subscribe to Premium';
+
+  @override
+  String get subscriptionProcessingCta => 'Processing...';
+
+  @override
+  String get subscriptionPendingCta => 'Payment pending';
+
+  @override
+  String get subscriptionPremiumFeatureAllFree => 'Everything in the Free plan';
+
+  @override
+  String get subscriptionPremiumFeatureAutoImport =>
+      'Automatic import from university portal';
+
+  @override
+  String get subscriptionPremiumFeatureSync =>
+      'Disciplines and grades synchronization';
+
+  @override
+  String get subscriptionPremiumFeatureAdvancedCharts =>
+      'Advanced academic performance charts';
+
+  @override
+  String get subscriptionPremiumFeatureCourseHistory =>
+      'Course progression history';
+
+  @override
+  String get subscriptionPremiumFeatureFinancialReports =>
+      'Financial analyses and reports';
+
+  @override
+  String get subscriptionPremiumFeatureAdvancedIndicators =>
+      'Advanced performance indicators';
+
+  @override
+  String get subscriptionPremiumFeatureAdFree => 'Ad-free experience';
+
+  @override
+  String get subscriptionComparisonTitle => 'Feature comparison';
+
+  @override
+  String get subscriptionComparisonSubtitle =>
+      'See in detail what each plan offers for your routine.';
+
+  @override
+  String get subscriptionComparisonFeatureColumn => 'Feature';
+
+  @override
+  String get subscriptionComparisonAutoImport => 'Automatic import';
+
+  @override
+  String get subscriptionComparisonAdvancedAnalytics => 'Advanced analytics';
+
+  @override
+  String get subscriptionComparisonAcademicHistory => 'Academic history';
+
+  @override
+  String get subscriptionComparisonFinancialReports => 'Financial reports';
+
+  @override
+  String get subscriptionComparisonAdFree => 'Ad-free experience';
+
+  @override
+  String get subscriptionBenefitsTitle => 'Why choose Premium?';
+
+  @override
+  String get subscriptionBenefitSmartImportTitle => 'Smart import';
+
+  @override
+  String get subscriptionBenefitSmartImportDescription =>
+      'Save time by automatically importing your academic data.';
+
+  @override
+  String get subscriptionBenefitPerformanceTitle => 'Academic performance';
+
+  @override
+  String get subscriptionBenefitPerformanceDescription =>
+      'Track your progress and identify opportunities to improve.';
+
+  @override
+  String get subscriptionBenefitFinanceTitle => 'Financial control';
+
+  @override
+  String get subscriptionBenefitFinanceDescription =>
+      'Get a complete view of your university-related expenses.';
+
+  @override
+  String get subscriptionCancelAnytime => 'Cancel anytime.';
+
+  @override
+  String get subscriptionTermsOfUse => 'Terms of use';
+
+  @override
+  String get subscriptionPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get subscriptionRestorePurchases => 'Restore purchases';
+
+  @override
+  String get subscriptionStoreProcessedNotice =>
+      'Subscriptions are processed by the app store.';
+
+  @override
+  String get subscriptionRetryAction => 'Try again';
+
+  @override
+  String get subscriptionStatusPendingBanner =>
+      'Your purchase is awaiting store confirmation. Your Premium access will be unlocked once approved.';
+
+  @override
+  String get subscriptionStatusActiveBanner =>
+      'You already have an active Premium subscription on this account.';
+
+  @override
+  String get subscriptionFeedbackPurchaseSuccess =>
+      'Premium subscription activated successfully!';
+
+  @override
+  String get subscriptionFeedbackPurchasePending =>
+      'Purchase recorded as pending. Waiting for store confirmation.';
+
+  @override
+  String get subscriptionFeedbackPurchaseCanceled => 'Purchase canceled.';
+
+  @override
+  String get subscriptionFeedbackRestoreCompleted =>
+      'Purchase restoration completed.';
+
+  @override
+  String get subscriptionErrorStoreUnavailable =>
+      'The app store is not available on this device.';
+
+  @override
+  String get subscriptionErrorProductsNotFound =>
+      'No subscription plans were found in the store.';
+
+  @override
+  String get subscriptionErrorPurchaseFailed =>
+      'Could not complete your subscription. Please try again.';
+
+  @override
+  String get subscriptionErrorRestoreFailed =>
+      'Could not restore your purchases.';
+
+  @override
+  String get subscriptionErrorUnauthenticated =>
+      'You must be signed in to subscribe.';
+
+  @override
+  String get subscriptionErrorPersistenceFailed =>
+      'Your purchase was processed, but failed to save to the database.';
+
+  @override
+  String get subscriptionErrorUnknown =>
+      'An unexpected subscription error occurred.';
 }

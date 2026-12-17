@@ -357,5 +357,641 @@
   "authErrorRecoverFailed": "Não foi possível enviar as instruções.",
   "@authErrorRecoverFailed": {
     "description": "Erro genérico na recuperação de senha"
+  },
+  "subscriptionTitle": "Escolha seu plano",
+  "@subscriptionTitle": {
+    "description": "Título principal da tela de assinaturas"
+  },
+  "subscriptionSubtitle": "Tenha mais controle sobre sua vida acadêmica.",
+  "@subscriptionSubtitle": {
+    "description": "Subtítulo da tela de assinaturas"
+  },
+  "subscriptionBillingMonthly": "Mensal",
+  "@subscriptionBillingMonthly": {
+    "description": "Opção de cobrança mensal"
+  },
+  "subscriptionBillingAnnual": "Anual",
+  "@subscriptionBillingAnnual": {
+    "description": "Opção de cobrança anual"
+  },
+  "subscriptionAnnualDiscountBadge": "-{percent}%",
+  "@subscriptionAnnualDiscountBadge": {
+    "description": "Selo curto de desconto no plano anual",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionAnnualSavingsBadge": "Economize {percent}%",
+  "@subscriptionAnnualSavingsBadge": {
+    "description": "Selo completo de economia no plano anual",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionAnnualSavingsNote": "Economize {percent}% escolhendo o plano anual",
+  "@subscriptionAnnualSavingsNote": {
+    "description": "Nota de economia exibida abaixo do seletor de periodicidade",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionFreeTitle": "Free",
+  "@subscriptionFreeTitle": {
+    "description": "Título do plano gratuito"
+  },
+  "subscriptionFreeBadge": "Básico",
+  "@subscriptionFreeBadge": {
+    "description": "Selo do plano gratuito"
+  },
+  "subscriptionFreeSubtitle": "O essencial para organizar sua vida acadêmica.",
+  "@subscriptionFreeSubtitle": {
+    "description": "Subtítulo do plano gratuito"
+  },
+  "subscriptionFreePrice": "Grátis",
+  "@subscriptionFreePrice": {
+    "description": "Preço exibido no plano gratuito"
+  },
+  "subscriptionFreePriceNote": "Para sempre, sem cartão de crédito",
+  "@subscriptionFreePriceNote": {
+    "description": "Observação de gratuidade do plano Free"
+  },
+  "subscriptionCurrentPlan": "Plano atual",
+  "@subscriptionCurrentPlan": {
+    "description": "Rótulo do plano ativo do usuário"
+  },
+  "subscriptionBasicPlanLabel": "Plano básico",
+  "@subscriptionBasicPlanLabel": {
+    "description": "Rótulo do plano Free quando usuário já é Premium"
+  },
+  "subscriptionFreeFeatureManualDisciplines": "Cadastro manual de disciplinas",
+  "@subscriptionFreeFeatureManualDisciplines": {
+    "description": "Recurso do plano Free: cadastro manual"
+  },
+  "subscriptionFreeFeatureGrades": "Registro de notas e avaliações",
+  "@subscriptionFreeFeatureGrades": {
+    "description": "Recurso do plano Free: notas e avaliações"
+  },
+  "subscriptionFreeFeatureCalculator": "Calculadora básica de notas",
+  "@subscriptionFreeFeatureCalculator": {
+    "description": "Recurso do plano Free: calculadora básica"
+  },
+  "subscriptionFreeFeatureCalendar": "Calendário acadêmico",
+  "@subscriptionFreeFeatureCalendar": {
+    "description": "Recurso do plano Free: calendário acadêmico"
+  },
+  "subscriptionFreeFeaturePayments": "Controle básico de pagamentos",
+  "@subscriptionFreeFeaturePayments": {
+    "description": "Recurso do plano Free: controle de pagamentos"
+  },
+  "subscriptionFreeFeatureDashboard": "Dashboard acadêmico básico",
+  "@subscriptionFreeFeatureDashboard": {
+    "description": "Recurso do plano Free: dashboard básico"
+  },
+  "subscriptionPremiumTitle": "Premium",
+  "@subscriptionPremiumTitle": {
+    "description": "Título do plano Premium"
+  },
+  "subscriptionMostPopular": "Mais popular",
+  "@subscriptionMostPopular": {
+    "description": "Badge de destaque do plano Premium"
+  },
+  "subscriptionPremiumSubtitle": "Tenha uma visão completa da sua jornada acadêmica.",
+  "@subscriptionPremiumSubtitle": {
+    "description": "Subtítulo do plano Premium"
+  },
+  "subscriptionPeriodYear": "/ano",
+  "@subscriptionPeriodYear": {
+    "description": "Sufixo de cobrança anual"
+  },
+  "subscriptionPeriodMonth": "/mês",
+  "@subscriptionPeriodMonth": {
+    "description": "Sufixo de cobrança mensal"
+  },
+  "subscriptionAnnualSubnote": "ou {monthlyPrice}/mês no plano mensal",
+  "@subscriptionAnnualSubnote": {
+    "description": "Subnota de preço mensal exibida no plano anual",
+    "placeholders": {
+      "monthlyPrice": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionMonthlySubnote": "ou {annualPrice}/ano no plano anual (economize {percent}%)",
+  "@subscriptionMonthlySubnote": {
+    "description": "Subnota de preço anual exibida no plano mensal",
+    "placeholders": {
+      "annualPrice": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionSubscribeCta": "Assinar Premium",
+  "@subscriptionSubscribeCta": {
+    "description": "Botão principal para assinar o plano Premium"
+  },
+  "subscriptionProcessingCta": "Processando...",
+  "@subscriptionProcessingCta": {
+    "description": "Texto exibido no botão durante o fluxo de compra"
+  },
+  "subscriptionPendingCta": "Pagamento pendente",
+  "@subscriptionPendingCta": {
+    "description": "Texto exibido no botão quando há compra pendente"
+  },
+  "subscriptionPremiumFeatureAllFree": "Tudo do plano Free",
+  "@subscriptionPremiumFeatureAllFree": {
+    "description": "Recurso do plano Premium: inclui tudo do Free"
+  },
+  "subscriptionPremiumFeatureAutoImport": "Importação automática de dados do portal universitário",
+  "@subscriptionPremiumFeatureAutoImport": {
+    "description": "Recurso do plano Premium: importação automática"
+  },
+  "subscriptionPremiumFeatureSync": "Sincronização de disciplinas e notas",
+  "@subscriptionPremiumFeatureSync": {
+    "description": "Recurso do plano Premium: sincronização"
+  },
+  "subscriptionPremiumFeatureAdvancedCharts": "Gráficos avançados de desempenho acadêmico",
+  "@subscriptionPremiumFeatureAdvancedCharts": {
+    "description": "Recurso do plano Premium: gráficos avançados"
+  },
+  "subscriptionPremiumFeatureCourseHistory": "Histórico de evolução durante o curso",
+  "@subscriptionPremiumFeatureCourseHistory": {
+    "description": "Recurso do plano Premium: histórico de evolução"
+  },
+  "subscriptionPremiumFeatureFinancialReports": "Análises e relatórios financeiros",
+  "@subscriptionPremiumFeatureFinancialReports": {
+    "description": "Recurso do plano Premium: relatórios financeiros"
+  },
+  "subscriptionPremiumFeatureAdvancedIndicators": "Indicadores avançados de desempenho",
+  "@subscriptionPremiumFeatureAdvancedIndicators": {
+    "description": "Recurso do plano Premium: indicadores avançados"
+  },
+  "subscriptionPremiumFeatureAdFree": "Experiência sem anúncios",
+  "@subscriptionPremiumFeatureAdFree": {
+    "description": "Recurso do plano Premium: sem anúncios"
+  },
+  "subscriptionComparisonTitle": "Comparação de funcionalidades",
+  "@subscriptionComparisonTitle": {
+    "description": "Título da tabela de comparação de funcionalidades"
+  },
+  "subscriptionComparisonSubtitle": "Veja em detalhes o que cada plano oferece para sua rotina.",
+  "@subscriptionComparisonSubtitle": {
+    "description": "Subtítulo da tabela de comparação"
+  },
+  "subscriptionComparisonFeatureColumn": "Recurso",
+  "@subscriptionComparisonFeatureColumn": {
+    "description": "Cabeçalho da coluna de recursos na tabela de comparação"
+  },
+  "subscriptionComparisonAutoImport": "Importação automática",
+  "@subscriptionComparisonAutoImport": {
+    "description": "Linha de comparação: importação automática"
+  },
+  "subscriptionComparisonAdvancedAnalytics": "Análises avançadas",
+  "@subscriptionComparisonAdvancedAnalytics": {
+    "description": "Linha de comparação: análises avançadas"
+  },
+  "subscriptionComparisonAcademicHistory": "Histórico acadêmico",
+  "@subscriptionComparisonAcademicHistory": {
+    "description": "Linha de comparação: histórico acadêmico"
+  },
+  "subscriptionComparisonFinancialReports": "Relatórios financeiros",
+  "@subscriptionComparisonFinancialReports": {
+    "description": "Linha de comparação: relatórios financeiros"
+  },
+  "subscriptionComparisonAdFree": "Experiência sem anúncios",
+  "@subscriptionComparisonAdFree": {
+    "description": "Linha de comparação: experiência sem anúncios"
+  },
+  "subscriptionBenefitsTitle": "Por que escolher o Premium?",
+  "@subscriptionBenefitsTitle": {
+    "description": "Título da seção de benefícios Premium"
+  },
+  "subscriptionBenefitSmartImportTitle": "Importação inteligente",
+  "@subscriptionBenefitSmartImportTitle": {
+    "description": "Título do benefício de importação inteligente"
+  },
+  "subscriptionBenefitSmartImportDescription": "Economize tempo trazendo seus dados acadêmicos automaticamente.",
+  "@subscriptionBenefitSmartImportDescription": {
+    "description": "Descrição do benefício de importação inteligente"
+  },
+  "subscriptionBenefitPerformanceTitle": "Desempenho acadêmico",
+  "@subscriptionBenefitPerformanceTitle": {
+    "description": "Título do benefício de desempenho acadêmico"
+  },
+  "subscriptionBenefitPerformanceDescription": "Acompanhe sua evolução e identifique oportunidades de melhoria.",
+  "@subscriptionBenefitPerformanceDescription": {
+    "description": "Descrição do benefício de desempenho acadêmico"
+  },
+  "subscriptionBenefitFinanceTitle": "Controle financeiro",
+  "@subscriptionBenefitFinanceTitle": {
+    "description": "Título do benefício de controle financeiro"
+  },
+  "subscriptionBenefitFinanceDescription": "Tenha uma visão completa dos gastos relacionados à universidade.",
+  "@subscriptionBenefitFinanceDescription": {
+    "description": "Descrição do benefício de controle financeiro"
+  },
+  "subscriptionCancelAnytime": "Cancele quando quiser.",
+  "@subscriptionCancelAnytime": {
+    "description": "Aviso de cancelamento flexível no rodapé"
+  },
+  "subscriptionTermsOfUse": "Termos de uso",
+  "@subscriptionTermsOfUse": {
+    "description": "Link de termos de uso no rodapé"
+  },
+  "subscriptionPrivacyPolicy": "Política de privacidade",
+  "@subscriptionPrivacyPolicy": {
+    "description": "Link de política de privacidade no rodapé"
+  },
+  "subscriptionRestorePurchases": "Restaurar compras",
+  "@subscriptionRestorePurchases": {
+    "description": "Botão para restaurar compras anteriores"
+  },
+  "subscriptionStoreProcessedNotice": "As assinaturas são processadas pela loja de aplicativos.",
+  "@subscriptionStoreProcessedNotice": {
+    "description": "Aviso sobre processamento pela loja de aplicativos"
+  },
+  "subscriptionRetryAction": "Tentar novamente",
+  "@subscriptionRetryAction": {
+    "description": "Botão para tentar carregar novamente os planos"
+  },
+  "subscriptionStatusPendingBanner": "Sua compra está pendente de confirmação pela loja. Assim que for aprovada, seu acesso Premium será liberado.",
+  "@subscriptionStatusPendingBanner": {
+    "description": "Banner exibido quando a compra está pendente"
+  },
+  "subscriptionStatusActiveBanner": "Você já possui uma assinatura Premium ativa nesta conta.",
+  "@subscriptionStatusActiveBanner": {
+    "description": "Banner exibido quando a assinatura está ativa"
+  },
+  "subscriptionFeedbackPurchaseSuccess": "Assinatura Premium ativada com sucesso!",
+  "@subscriptionFeedbackPurchaseSuccess": {
+    "description": "Mensagem de sucesso ao concluir compra"
+  },
+  "subscriptionFeedbackPurchasePending": "Compra registrada como pendente. Aguardando confirmação da loja.",
+  "@subscriptionFeedbackPurchasePending": {
+    "description": "Mensagem quando a compra entra em estado pendente"
+  },
+  "subscriptionFeedbackPurchaseCanceled": "Compra cancelada.",
+  "@subscriptionFeedbackPurchaseCanceled": {
+    "description": "Mensagem quando o usuário cancela a compra"
+  },
+  "subscriptionFeedbackRestoreCompleted": "Solicitação de restauração de compras concluída.",
+  "@subscriptionFeedbackRestoreCompleted": {
+    "description": "Mensagem após restaurar compras"
+  },
+  "subscriptionErrorStoreUnavailable": "A loja de aplicativos não está disponível neste dispositivo.",
+  "@subscriptionErrorStoreUnavailable": {
+    "description": "Erro quando a loja de compras no app está indisponível"
+  },
+  "subscriptionErrorProductsNotFound": "Nenhum plano de assinatura foi encontrado na loja.",
+  "@subscriptionErrorProductsNotFound": {
+    "description": "Erro quando os produtos não são encontrados"
+  },
+  "subscriptionErrorPurchaseFailed": "Não foi possível concluir a assinatura. Tente novamente.",
+  "@subscriptionErrorPurchaseFailed": {
+    "description": "Erro genérico durante a compra"
+  },
+  "subscriptionErrorRestoreFailed": "Não foi possível restaurar suas compras.",
+  "@subscriptionErrorRestoreFailed": {
+    "description": "Erro ao restaurar compras"
+  },
+  "subscriptionErrorUnauthenticated": "Você precisa estar autenticado para realizar uma assinatura.",
+  "@subscriptionErrorUnauthenticated": {
+    "description": "Erro quando o usuário não está autenticado"
+  },
+  "subscriptionErrorPersistenceFailed": "Sua compra foi processada, mas falhou ao salvar no banco de dados.",
+  "@subscriptionErrorPersistenceFailed": {
+    "description": "Erro ao salvar compra no Firestore"
+  },
+  "subscriptionErrorUnknown": "Ocorreu um erro inesperado na assinatura.",
+  "@subscriptionErrorUnknown": {
+    "description": "Erro desconhecido no fluxo de assinatura"
+  },
+  "subscriptionTitle": "Escolha seu plano",
+  "@subscriptionTitle": {
+    "description": "Título principal da tela de assinaturas"
+  },
+  "subscriptionSubtitle": "Tenha mais controle sobre sua vida acadêmica.",
+  "@subscriptionSubtitle": {
+    "description": "Subtítulo da tela de assinaturas"
+  },
+  "subscriptionBillingMonthly": "Mensal",
+  "@subscriptionBillingMonthly": {
+    "description": "Opção de cobrança mensal"
+  },
+  "subscriptionBillingAnnual": "Anual",
+  "@subscriptionBillingAnnual": {
+    "description": "Opção de cobrança anual"
+  },
+  "subscriptionAnnualDiscountBadge": "-{percent}%",
+  "@subscriptionAnnualDiscountBadge": {
+    "description": "Selo curto de desconto no plano anual",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionAnnualSavingsBadge": "Economize {percent}%",
+  "@subscriptionAnnualSavingsBadge": {
+    "description": "Selo completo de economia no plano anual",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionAnnualSavingsNote": "Economize {percent}% escolhendo o plano anual",
+  "@subscriptionAnnualSavingsNote": {
+    "description": "Nota de economia exibida abaixo do seletor de periodicidade",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionFreeTitle": "Free",
+  "@subscriptionFreeTitle": {
+    "description": "Título do plano gratuito"
+  },
+  "subscriptionFreeBadge": "Básico",
+  "@subscriptionFreeBadge": {
+    "description": "Selo do plano gratuito"
+  },
+  "subscriptionFreeSubtitle": "O essencial para organizar sua vida acadêmica.",
+  "@subscriptionFreeSubtitle": {
+    "description": "Subtítulo do plano gratuito"
+  },
+  "subscriptionFreePrice": "Grátis",
+  "@subscriptionFreePrice": {
+    "description": "Preço exibido no plano gratuito"
+  },
+  "subscriptionFreePriceNote": "Para sempre, sem cartão de crédito",
+  "@subscriptionFreePriceNote": {
+    "description": "Observação de gratuidade do plano Free"
+  },
+  "subscriptionCurrentPlan": "Plano atual",
+  "@subscriptionCurrentPlan": {
+    "description": "Rótulo do plano ativo do usuário"
+  },
+  "subscriptionBasicPlanLabel": "Plano básico",
+  "@subscriptionBasicPlanLabel": {
+    "description": "Rótulo do plano Free quando usuário já é Premium"
+  },
+  "subscriptionFreeFeatureManualDisciplines": "Cadastro manual de disciplinas",
+  "@subscriptionFreeFeatureManualDisciplines": {
+    "description": "Recurso do plano Free: cadastro manual"
+  },
+  "subscriptionFreeFeatureGrades": "Registro de notas e avaliações",
+  "@subscriptionFreeFeatureGrades": {
+    "description": "Recurso do plano Free: notas e avaliações"
+  },
+  "subscriptionFreeFeatureCalculator": "Calculadora básica de notas",
+  "@subscriptionFreeFeatureCalculator": {
+    "description": "Recurso do plano Free: calculadora básica"
+  },
+  "subscriptionFreeFeatureCalendar": "Calendário acadêmico",
+  "@subscriptionFreeFeatureCalendar": {
+    "description": "Recurso do plano Free: calendário acadêmico"
+  },
+  "subscriptionFreeFeaturePayments": "Controle básico de pagamentos",
+  "@subscriptionFreeFeaturePayments": {
+    "description": "Recurso do plano Free: controle de pagamentos"
+  },
+  "subscriptionFreeFeatureDashboard": "Dashboard acadêmico básico",
+  "@subscriptionFreeFeatureDashboard": {
+    "description": "Recurso do plano Free: dashboard básico"
+  },
+  "subscriptionPremiumTitle": "Premium",
+  "@subscriptionPremiumTitle": {
+    "description": "Título do plano Premium"
+  },
+  "subscriptionMostPopular": "Mais popular",
+  "@subscriptionMostPopular": {
+    "description": "Badge de destaque do plano Premium"
+  },
+  "subscriptionPremiumSubtitle": "Tenha uma visão completa da sua jornada acadêmica.",
+  "@subscriptionPremiumSubtitle": {
+    "description": "Subtítulo do plano Premium"
+  },
+  "subscriptionPeriodYear": "/ano",
+  "@subscriptionPeriodYear": {
+    "description": "Sufixo de cobrança anual"
+  },
+  "subscriptionPeriodMonth": "/mês",
+  "@subscriptionPeriodMonth": {
+    "description": "Sufixo de cobrança mensal"
+  },
+  "subscriptionAnnualSubnote": "ou {monthlyPrice}/mês no plano mensal",
+  "@subscriptionAnnualSubnote": {
+    "description": "Subnota de preço mensal exibida no plano anual",
+    "placeholders": {
+      "monthlyPrice": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionMonthlySubnote": "ou {annualPrice}/ano no plano anual (economize {percent}%)",
+  "@subscriptionMonthlySubnote": {
+    "description": "Subnota de preço anual exibida no plano mensal",
+    "placeholders": {
+      "annualPrice": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionSubscribeCta": "Assinar Premium",
+  "@subscriptionSubscribeCta": {
+    "description": "Botão principal para assinar o plano Premium"
+  },
+  "subscriptionProcessingCta": "Processando...",
+  "@subscriptionProcessingCta": {
+    "description": "Texto exibido no botão durante o fluxo de compra"
+  },
+  "subscriptionPendingCta": "Pagamento pendente",
+  "@subscriptionPendingCta": {
+    "description": "Texto exibido no botão quando há compra pendente"
+  },
+  "subscriptionPremiumFeatureAllFree": "Tudo do plano Free",
+  "@subscriptionPremiumFeatureAllFree": {
+    "description": "Recurso do plano Premium: inclui tudo do Free"
+  },
+  "subscriptionPremiumFeatureAutoImport": "Importação automática de dados do portal universitário",
+  "@subscriptionPremiumFeatureAutoImport": {
+    "description": "Recurso do plano Premium: importação automática"
+  },
+  "subscriptionPremiumFeatureSync": "Sincronização de disciplinas e notas",
+  "@subscriptionPremiumFeatureSync": {
+    "description": "Recurso do plano Premium: sincronização"
+  },
+  "subscriptionPremiumFeatureAdvancedCharts": "Gráficos avançados de desempenho acadêmico",
+  "@subscriptionPremiumFeatureAdvancedCharts": {
+    "description": "Recurso do plano Premium: gráficos avançados"
+  },
+  "subscriptionPremiumFeatureCourseHistory": "Histórico de evolução durante o curso",
+  "@subscriptionPremiumFeatureCourseHistory": {
+    "description": "Recurso do plano Premium: histórico de evolução"
+  },
+  "subscriptionPremiumFeatureFinancialReports": "Análises e relatórios financeiros",
+  "@subscriptionPremiumFeatureFinancialReports": {
+    "description": "Recurso do plano Premium: relatórios financeiros"
+  },
+  "subscriptionPremiumFeatureAdvancedIndicators": "Indicadores avançados de desempenho",
+  "@subscriptionPremiumFeatureAdvancedIndicators": {
+    "description": "Recurso do plano Premium: indicadores avançados"
+  },
+  "subscriptionPremiumFeatureAdFree": "Experiência sem anúncios",
+  "@subscriptionPremiumFeatureAdFree": {
+    "description": "Recurso do plano Premium: sem anúncios"
+  },
+  "subscriptionComparisonTitle": "Comparação de funcionalidades",
+  "@subscriptionComparisonTitle": {
+    "description": "Título da tabela de comparação de funcionalidades"
+  },
+  "subscriptionComparisonSubtitle": "Veja em detalhes o que cada plano oferece para sua rotina.",
+  "@subscriptionComparisonSubtitle": {
+    "description": "Subtítulo da tabela de comparação"
+  },
+  "subscriptionComparisonFeatureColumn": "Recurso",
+  "@subscriptionComparisonFeatureColumn": {
+    "description": "Cabeçalho da coluna de recursos na tabela de comparação"
+  },
+  "subscriptionComparisonAutoImport": "Importação automática",
+  "@subscriptionComparisonAutoImport": {
+    "description": "Linha de comparação: importação automática"
+  },
+  "subscriptionComparisonAdvancedAnalytics": "Análises avançadas",
+  "@subscriptionComparisonAdvancedAnalytics": {
+    "description": "Linha de comparação: análises avançadas"
+  },
+  "subscriptionComparisonAcademicHistory": "Histórico acadêmico",
+  "@subscriptionComparisonAcademicHistory": {
+    "description": "Linha de comparação: histórico acadêmico"
+  },
+  "subscriptionComparisonFinancialReports": "Relatórios financeiros",
+  "@subscriptionComparisonFinancialReports": {
+    "description": "Linha de comparação: relatórios financeiros"
+  },
+  "subscriptionComparisonAdFree": "Experiência sem anúncios",
+  "@subscriptionComparisonAdFree": {
+    "description": "Linha de comparação: experiência sem anúncios"
+  },
+  "subscriptionBenefitsTitle": "Por que escolher o Premium?",
+  "@subscriptionBenefitsTitle": {
+    "description": "Título da seção de benefícios Premium"
+  },
+  "subscriptionBenefitSmartImportTitle": "Importação inteligente",
+  "@subscriptionBenefitSmartImportTitle": {
+    "description": "Título do benefício de importação inteligente"
+  },
+  "subscriptionBenefitSmartImportDescription": "Economize tempo trazendo seus dados acadêmicos automaticamente.",
+  "@subscriptionBenefitSmartImportDescription": {
+    "description": "Descrição do benefício de importação inteligente"
+  },
+  "subscriptionBenefitPerformanceTitle": "Desempenho acadêmico",
+  "@subscriptionBenefitPerformanceTitle": {
+    "description": "Título do benefício de desempenho acadêmico"
+  },
+  "subscriptionBenefitPerformanceDescription": "Acompanhe sua evolução e identifique oportunidades de melhoria.",
+  "@subscriptionBenefitPerformanceDescription": {
+    "description": "Descrição do benefício de desempenho acadêmico"
+  },
+  "subscriptionBenefitFinanceTitle": "Controle financeiro",
+  "@subscriptionBenefitFinanceTitle": {
+    "description": "Título do benefício de controle financeiro"
+  },
+  "subscriptionBenefitFinanceDescription": "Tenha uma visão completa dos gastos relacionados à universidade.",
+  "@subscriptionBenefitFinanceDescription": {
+    "description": "Descrição do benefício de controle financeiro"
+  },
+  "subscriptionCancelAnytime": "Cancele quando quiser.",
+  "@subscriptionCancelAnytime": {
+    "description": "Aviso de cancelamento flexível no rodapé"
+  },
+  "subscriptionTermsOfUse": "Termos de uso",
+  "@subscriptionTermsOfUse": {
+    "description": "Link de termos de uso no rodapé"
+  },
+  "subscriptionPrivacyPolicy": "Política de privacidade",
+  "@subscriptionPrivacyPolicy": {
+    "description": "Link de política de privacidade no rodapé"
+  },
+  "subscriptionRestorePurchases": "Restaurar compras",
+  "@subscriptionRestorePurchases": {
+    "description": "Botão para restaurar compras anteriores"
+  },
+  "subscriptionStoreProcessedNotice": "As assinaturas são processadas pela loja de aplicativos.",
+  "@subscriptionStoreProcessedNotice": {
+    "description": "Aviso sobre processamento pela loja de aplicativos"
+  },
+  "subscriptionRetryAction": "Tentar novamente",
+  "@subscriptionRetryAction": {
+    "description": "Botão para tentar carregar novamente os planos"
+  },
+  "subscriptionViewPlansAction": "Ver planos Premium",
+  "@subscriptionViewPlansAction": {
+    "description": "Botão na aba de perfil para abrir a tela de assinaturas"
+  },
+  "subscriptionStatusPendingBanner": "Sua compra está pendente de confirmação pela loja. Assim que for aprovada, seu acesso Premium será liberado.",
+  "@subscriptionStatusPendingBanner": {
+    "description": "Banner exibido quando a compra está pendente"
+  },
+  "subscriptionStatusActiveBanner": "Você já possui uma assinatura Premium ativa nesta conta.",
+  "@subscriptionStatusActiveBanner": {
+    "description": "Banner exibido quando a assinatura está ativa"
+  },
+  "subscriptionFeedbackPurchaseSuccess": "Assinatura Premium ativada com sucesso!",
+  "@subscriptionFeedbackPurchaseSuccess": {
+    "description": "Mensagem de sucesso ao concluir compra"
+  },
+  "subscriptionFeedbackPurchasePending": "Compra registrada como pendente. Aguardando confirmação da loja.",
+  "@subscriptionFeedbackPurchasePending": {
+    "description": "Mensagem quando a compra entra em estado pendente"
+  },
+  "subscriptionFeedbackPurchaseCanceled": "Compra cancelada.",
+  "@subscriptionFeedbackPurchaseCanceled": {
+    "description": "Mensagem quando o usuário cancela a compra"
+  },
+  "subscriptionFeedbackRestoreCompleted": "Solicitação de restauração de compras concluída.",
+  "@subscriptionFeedbackRestoreCompleted": {
+    "description": "Mensagem após restaurar compras"
+  },
+  "subscriptionErrorStoreUnavailable": "A loja de aplicativos não está disponível neste dispositivo.",
+  "@subscriptionErrorStoreUnavailable": {
+    "description": "Erro quando a loja de compras no app está indisponível"
+  },
+  "subscriptionErrorProductsNotFound": "Nenhum plano de assinatura foi encontrado na loja.",
+  "@subscriptionErrorProductsNotFound": {
+    "description": "Erro quando os produtos não são encontrados"
+  },
+  "subscriptionErrorPurchaseFailed": "Não foi possível concluir a assinatura. Tente novamente.",
+  "@subscriptionErrorPurchaseFailed": {
+    "description": "Erro genérico durante a compra"
+  },
+  "subscriptionErrorRestoreFailed": "Não foi possível restaurar suas compras.",
+  "@subscriptionErrorRestoreFailed": {
+    "description": "Erro ao restaurar compras"
+  },
+  "subscriptionErrorUnauthenticated": "Você precisa estar autenticado para realizar uma assinatura.",
+  "@subscriptionErrorUnauthenticated": {
+    "description": "Erro quando o usuário não está autenticado"
+  },
+  "subscriptionErrorPersistenceFailed": "Sua compra foi processada, mas falhou ao salvar no banco de dados.",
+  "@subscriptionErrorPersistenceFailed": {
+    "description": "Erro ao salvar compra no Firestore"
+  },
+  "subscriptionErrorUnknown": "Ocorreu um erro inesperado na assinatura.",
+  "@subscriptionErrorUnknown": {
+    "description": "Erro desconhecido no fluxo de assinatura"
   }
 }

@@ -297,4 +297,257 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get authErrorRecoverFailed => 'Não foi possível enviar as instruções.';
+
+  @override
+  String get subscriptionTitle => 'Escolha seu plano';
+
+  @override
+  String get subscriptionSubtitle =>
+      'Tenha mais controle sobre sua vida acadêmica.';
+
+  @override
+  String get subscriptionBillingMonthly => 'Mensal';
+
+  @override
+  String get subscriptionBillingAnnual => 'Anual';
+
+  @override
+  String subscriptionAnnualDiscountBadge(int percent) {
+    return '-$percent%';
+  }
+
+  @override
+  String subscriptionAnnualSavingsBadge(int percent) {
+    return 'Economize $percent%';
+  }
+
+  @override
+  String subscriptionAnnualSavingsNote(int percent) {
+    return 'Economize $percent% escolhendo o plano anual';
+  }
+
+  @override
+  String get subscriptionFreeTitle => 'Free';
+
+  @override
+  String get subscriptionFreeBadge => 'Básico';
+
+  @override
+  String get subscriptionFreeSubtitle =>
+      'O essencial para organizar sua vida acadêmica.';
+
+  @override
+  String get subscriptionFreePrice => 'Grátis';
+
+  @override
+  String get subscriptionFreePriceNote => 'Para sempre, sem cartão de crédito';
+
+  @override
+  String get subscriptionCurrentPlan => 'Plano atual';
+
+  @override
+  String get subscriptionBasicPlanLabel => 'Plano básico';
+
+  @override
+  String get subscriptionFreeFeatureManualDisciplines =>
+      'Cadastro manual de disciplinas';
+
+  @override
+  String get subscriptionFreeFeatureGrades => 'Registro de notas e avaliações';
+
+  @override
+  String get subscriptionFreeFeatureCalculator => 'Calculadora básica de notas';
+
+  @override
+  String get subscriptionFreeFeatureCalendar => 'Calendário acadêmico';
+
+  @override
+  String get subscriptionFreeFeaturePayments => 'Controle básico de pagamentos';
+
+  @override
+  String get subscriptionFreeFeatureDashboard => 'Dashboard acadêmico básico';
+
+  @override
+  String get subscriptionPremiumTitle => 'Premium';
+
+  @override
+  String get subscriptionMostPopular => 'Mais popular';
+
+  @override
+  String get subscriptionPremiumSubtitle =>
+      'Tenha uma visão completa da sua jornada acadêmica.';
+
+  @override
+  String get subscriptionPeriodYear => '/ano';
+
+  @override
+  String get subscriptionPeriodMonth => '/mês';
+
+  @override
+  String subscriptionAnnualSubnote(String monthlyPrice) {
+    return 'ou $monthlyPrice/mês no plano mensal';
+  }
+
+  @override
+  String subscriptionMonthlySubnote(String annualPrice, int percent) {
+    return 'ou $annualPrice/ano no plano anual (economize $percent%)';
+  }
+
+  @override
+  String get subscriptionSubscribeCta => 'Assinar Premium';
+
+  @override
+  String get subscriptionProcessingCta => 'Processando...';
+
+  @override
+  String get subscriptionPendingCta => 'Pagamento pendente';
+
+  @override
+  String get subscriptionPremiumFeatureAllFree => 'Tudo do plano Free';
+
+  @override
+  String get subscriptionPremiumFeatureAutoImport =>
+      'Importação automática de dados do portal universitário';
+
+  @override
+  String get subscriptionPremiumFeatureSync =>
+      'Sincronização de disciplinas e notas';
+
+  @override
+  String get subscriptionPremiumFeatureAdvancedCharts =>
+      'Gráficos avançados de desempenho acadêmico';
+
+  @override
+  String get subscriptionPremiumFeatureCourseHistory =>
+      'Histórico de evolução durante o curso';
+
+  @override
+  String get subscriptionPremiumFeatureFinancialReports =>
+      'Análises e relatórios financeiros';
+
+  @override
+  String get subscriptionPremiumFeatureAdvancedIndicators =>
+      'Indicadores avançados de desempenho';
+
+  @override
+  String get subscriptionPremiumFeatureAdFree => 'Experiência sem anúncios';
+
+  @override
+  String get subscriptionComparisonTitle => 'Comparação de funcionalidades';
+
+  @override
+  String get subscriptionComparisonSubtitle =>
+      'Veja em detalhes o que cada plano oferece para sua rotina.';
+
+  @override
+  String get subscriptionComparisonFeatureColumn => 'Recurso';
+
+  @override
+  String get subscriptionComparisonAutoImport => 'Importação automática';
+
+  @override
+  String get subscriptionComparisonAdvancedAnalytics => 'Análises avançadas';
+
+  @override
+  String get subscriptionComparisonAcademicHistory => 'Histórico acadêmico';
+
+  @override
+  String get subscriptionComparisonFinancialReports => 'Relatórios financeiros';
+
+  @override
+  String get subscriptionComparisonAdFree => 'Experiência sem anúncios';
+
+  @override
+  String get subscriptionBenefitsTitle => 'Por que escolher o Premium?';
+
+  @override
+  String get subscriptionBenefitSmartImportTitle => 'Importação inteligente';
+
+  @override
+  String get subscriptionBenefitSmartImportDescription =>
+      'Economize tempo trazendo seus dados acadêmicos automaticamente.';
+
+  @override
+  String get subscriptionBenefitPerformanceTitle => 'Desempenho acadêmico';
+
+  @override
+  String get subscriptionBenefitPerformanceDescription =>
+      'Acompanhe sua evolução e identifique oportunidades de melhoria.';
+
+  @override
+  String get subscriptionBenefitFinanceTitle => 'Controle financeiro';
+
+  @override
+  String get subscriptionBenefitFinanceDescription =>
+      'Tenha uma visão completa dos gastos relacionados à universidade.';
+
+  @override
+  String get subscriptionCancelAnytime => 'Cancele quando quiser.';
+
+  @override
+  String get subscriptionTermsOfUse => 'Termos de uso';
+
+  @override
+  String get subscriptionPrivacyPolicy => 'Política de privacidade';
+
+  @override
+  String get subscriptionRestorePurchases => 'Restaurar compras';
+
+  @override
+  String get subscriptionStoreProcessedNotice =>
+      'As assinaturas são processadas pela loja de aplicativos.';
+
+  @override
+  String get subscriptionRetryAction => 'Tentar novamente';
+
+  @override
+  String get subscriptionStatusPendingBanner =>
+      'Sua compra está pendente de confirmação pela loja. Assim que for aprovada, seu acesso Premium será liberado.';
+
+  @override
+  String get subscriptionStatusActiveBanner =>
+      'Você já possui uma assinatura Premium ativa nesta conta.';
+
+  @override
+  String get subscriptionFeedbackPurchaseSuccess =>
+      'Assinatura Premium ativada com sucesso!';
+
+  @override
+  String get subscriptionFeedbackPurchasePending =>
+      'Compra registrada como pendente. Aguardando confirmação da loja.';
+
+  @override
+  String get subscriptionFeedbackPurchaseCanceled => 'Compra cancelada.';
+
+  @override
+  String get subscriptionFeedbackRestoreCompleted =>
+      'Solicitação de restauração de compras concluída.';
+
+  @override
+  String get subscriptionErrorStoreUnavailable =>
+      'A loja de aplicativos não está disponível neste dispositivo.';
+
+  @override
+  String get subscriptionErrorProductsNotFound =>
+      'Nenhum plano de assinatura foi encontrado na loja.';
+
+  @override
+  String get subscriptionErrorPurchaseFailed =>
+      'Não foi possível concluir a assinatura. Tente novamente.';
+
+  @override
+  String get subscriptionErrorRestoreFailed =>
+      'Não foi possível restaurar suas compras.';
+
+  @override
+  String get subscriptionErrorUnauthenticated =>
+      'Você precisa estar autenticado para realizar uma assinatura.';
+
+  @override
+  String get subscriptionErrorPersistenceFailed =>
+      'Sua compra foi processada, mas falhou ao salvar no banco de dados.';
+
+  @override
+  String get subscriptionErrorUnknown =>
+      'Ocorreu um erro inesperado na assinatura.';
 }

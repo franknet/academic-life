@@ -54,6 +54,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_secure_storage: ^11.2.0
   local_auth: ^3.0.2
+  in_app_purchase: ^3.3.2
 
 dev_dependencies:
   flutter_test:

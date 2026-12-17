@@ -1,3 +1,4 @@
 {
-  "USE_FIREBASE_EMULATOR": false
+  "USE_FIREBASE_EMULATOR": false,
+  "USE_MOCK_SUBSCRIPTION": false
 }

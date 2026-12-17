@@ -1,0 +1,135 @@
+{
+  "identifier": "academic_life_storekit",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "pt_BR",
+    "_storefront": "BRA",
+    "_storeKitErrors": [
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Load Products"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Purchase"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Verification"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "App Store Sync"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Subscription Status"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "App Transaction"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Manage Subscriptions Sheet"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Refund Request Sheet"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups": [
+    {
+      "id": "academic_life_premium",
+      "localizations": [
+        {
+          "description": "Acesso completo aos recursos avançados do Academic Life.",
+          "displayName": "Academic Life Premium",
+          "locale": "pt_BR"
+        },
+        {
+          "description": "Full access to Academic Life advanced features.",
+          "displayName": "Academic Life Premium",
+          "locale": "en_US"
+        }
+      ],
+      "name": "Academic Life Premium",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "19.90",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "academic_life_premium_monthly",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Assinatura mensal do Academic Life Premium.",
+              "displayName": "Premium Mensal",
+              "locale": "pt_BR"
+            },
+            {
+              "description": "Monthly subscription to Academic Life Premium.",
+              "displayName": "Premium Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "academic_life_premium_monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Premium Mensal",
+          "subscriptionGroupID": "academic_life_premium",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "189.90",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "academic_life_premium_annual",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Assinatura anual do Academic Life Premium com 20% de economia.",
+              "displayName": "Premium Anual",
+              "locale": "pt_BR"
+            },
+            {
+              "description": "Annual subscription to Academic Life Premium with 20% savings.",
+              "displayName": "Premium Annual",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "academic_life_premium_annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Premium Anual",
+          "subscriptionGroupID": "academic_life_premium",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

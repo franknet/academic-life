@@ -1,0 +1,1 @@
+enum SubscriptionBillingCycle { monthly, annual }

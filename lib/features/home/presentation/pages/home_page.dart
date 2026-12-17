@@ -56,7 +56,8 @@ class _HomePageState extends State<HomePage> {
         final width = constraints.maxWidth;
         final useSidebar = width >= 900;
         final useRail =
-            !useSidebar && (width >= 600 || orientation == Orientation.landscape);
+            !useSidebar &&
+            (width >= 600 || orientation == Orientation.landscape);
 
         return HomeTabSelector(
           selector: (state) => state.selectedTab,
@@ -137,7 +138,7 @@ class _HomeTabPlaceholder extends StatelessWidget {
         title: l10n.homeNavFinance,
       ),
       HomeTab.profile => HomePlaceholderView(
-        icon: Icons.person_outline,
+        icon: Icons.person_2_rounded,
         title: l10n.homeNavProfile,
       ),
     };

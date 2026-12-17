@@ -619,6 +619,438 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível enviar as instruções.'**
   String get authErrorRecoverFailed;
+
+  /// Título principal da tela de assinaturas
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha seu plano'**
+  String get subscriptionTitle;
+
+  /// Subtítulo da tela de assinaturas
+  ///
+  /// In pt, this message translates to:
+  /// **'Tenha mais controle sobre sua vida acadêmica.'**
+  String get subscriptionSubtitle;
+
+  /// Opção de cobrança mensal
+  ///
+  /// In pt, this message translates to:
+  /// **'Mensal'**
+  String get subscriptionBillingMonthly;
+
+  /// Opção de cobrança anual
+  ///
+  /// In pt, this message translates to:
+  /// **'Anual'**
+  String get subscriptionBillingAnnual;
+
+  /// Selo curto de desconto no plano anual
+  ///
+  /// In pt, this message translates to:
+  /// **'-{percent}%'**
+  String subscriptionAnnualDiscountBadge(int percent);
+
+  /// Selo completo de economia no plano anual
+  ///
+  /// In pt, this message translates to:
+  /// **'Economize {percent}%'**
+  String subscriptionAnnualSavingsBadge(int percent);
+
+  /// Nota de economia exibida abaixo do seletor de periodicidade
+  ///
+  /// In pt, this message translates to:
+  /// **'Economize {percent}% escolhendo o plano anual'**
+  String subscriptionAnnualSavingsNote(int percent);
+
+  /// Título do plano gratuito
+  ///
+  /// In pt, this message translates to:
+  /// **'Free'**
+  String get subscriptionFreeTitle;
+
+  /// Selo do plano gratuito
+  ///
+  /// In pt, this message translates to:
+  /// **'Básico'**
+  String get subscriptionFreeBadge;
+
+  /// Subtítulo do plano gratuito
+  ///
+  /// In pt, this message translates to:
+  /// **'O essencial para organizar sua vida acadêmica.'**
+  String get subscriptionFreeSubtitle;
+
+  /// Preço exibido no plano gratuito
+  ///
+  /// In pt, this message translates to:
+  /// **'Grátis'**
+  String get subscriptionFreePrice;
+
+  /// Observação de gratuidade do plano Free
+  ///
+  /// In pt, this message translates to:
+  /// **'Para sempre, sem cartão de crédito'**
+  String get subscriptionFreePriceNote;
+
+  /// Rótulo do plano ativo do usuário
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano atual'**
+  String get subscriptionCurrentPlan;
+
+  /// Rótulo do plano Free quando usuário já é Premium
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano básico'**
+  String get subscriptionBasicPlanLabel;
+
+  /// Recurso do plano Free: cadastro manual
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastro manual de disciplinas'**
+  String get subscriptionFreeFeatureManualDisciplines;
+
+  /// Recurso do plano Free: notas e avaliações
+  ///
+  /// In pt, this message translates to:
+  /// **'Registro de notas e avaliações'**
+  String get subscriptionFreeFeatureGrades;
+
+  /// Recurso do plano Free: calculadora básica
+  ///
+  /// In pt, this message translates to:
+  /// **'Calculadora básica de notas'**
+  String get subscriptionFreeFeatureCalculator;
+
+  /// Recurso do plano Free: calendário acadêmico
+  ///
+  /// In pt, this message translates to:
+  /// **'Calendário acadêmico'**
+  String get subscriptionFreeFeatureCalendar;
+
+  /// Recurso do plano Free: controle de pagamentos
+  ///
+  /// In pt, this message translates to:
+  /// **'Controle básico de pagamentos'**
+  String get subscriptionFreeFeaturePayments;
+
+  /// Recurso do plano Free: dashboard básico
+  ///
+  /// In pt, this message translates to:
+  /// **'Dashboard acadêmico básico'**
+  String get subscriptionFreeFeatureDashboard;
+
+  /// Título do plano Premium
+  ///
+  /// In pt, this message translates to:
+  /// **'Premium'**
+  String get subscriptionPremiumTitle;
+
+  /// Badge de destaque do plano Premium
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais popular'**
+  String get subscriptionMostPopular;
+
+  /// Subtítulo do plano Premium
+  ///
+  /// In pt, this message translates to:
+  /// **'Tenha uma visão completa da sua jornada acadêmica.'**
+  String get subscriptionPremiumSubtitle;
+
+  /// Sufixo de cobrança anual
+  ///
+  /// In pt, this message translates to:
+  /// **'/ano'**
+  String get subscriptionPeriodYear;
+
+  /// Sufixo de cobrança mensal
+  ///
+  /// In pt, this message translates to:
+  /// **'/mês'**
+  String get subscriptionPeriodMonth;
+
+  /// Subnota de preço mensal exibida no plano anual
+  ///
+  /// In pt, this message translates to:
+  /// **'ou {monthlyPrice}/mês no plano mensal'**
+  String subscriptionAnnualSubnote(String monthlyPrice);
+
+  /// Subnota de preço anual exibida no plano mensal
+  ///
+  /// In pt, this message translates to:
+  /// **'ou {annualPrice}/ano no plano anual (economize {percent}%)'**
+  String subscriptionMonthlySubnote(String annualPrice, int percent);
+
+  /// Botão principal para assinar o plano Premium
+  ///
+  /// In pt, this message translates to:
+  /// **'Assinar Premium'**
+  String get subscriptionSubscribeCta;
+
+  /// Texto exibido no botão durante o fluxo de compra
+  ///
+  /// In pt, this message translates to:
+  /// **'Processando...'**
+  String get subscriptionProcessingCta;
+
+  /// Texto exibido no botão quando há compra pendente
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento pendente'**
+  String get subscriptionPendingCta;
+
+  /// Recurso do plano Premium: inclui tudo do Free
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo do plano Free'**
+  String get subscriptionPremiumFeatureAllFree;
+
+  /// Recurso do plano Premium: importação automática
+  ///
+  /// In pt, this message translates to:
+  /// **'Importação automática de dados do portal universitário'**
+  String get subscriptionPremiumFeatureAutoImport;
+
+  /// Recurso do plano Premium: sincronização
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronização de disciplinas e notas'**
+  String get subscriptionPremiumFeatureSync;
+
+  /// Recurso do plano Premium: gráficos avançados
+  ///
+  /// In pt, this message translates to:
+  /// **'Gráficos avançados de desempenho acadêmico'**
+  String get subscriptionPremiumFeatureAdvancedCharts;
+
+  /// Recurso do plano Premium: histórico de evolução
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico de evolução durante o curso'**
+  String get subscriptionPremiumFeatureCourseHistory;
+
+  /// Recurso do plano Premium: relatórios financeiros
+  ///
+  /// In pt, this message translates to:
+  /// **'Análises e relatórios financeiros'**
+  String get subscriptionPremiumFeatureFinancialReports;
+
+  /// Recurso do plano Premium: indicadores avançados
+  ///
+  /// In pt, this message translates to:
+  /// **'Indicadores avançados de desempenho'**
+  String get subscriptionPremiumFeatureAdvancedIndicators;
+
+  /// Recurso do plano Premium: sem anúncios
+  ///
+  /// In pt, this message translates to:
+  /// **'Experiência sem anúncios'**
+  String get subscriptionPremiumFeatureAdFree;
+
+  /// Título da tabela de comparação de funcionalidades
+  ///
+  /// In pt, this message translates to:
+  /// **'Comparação de funcionalidades'**
+  String get subscriptionComparisonTitle;
+
+  /// Subtítulo da tabela de comparação
+  ///
+  /// In pt, this message translates to:
+  /// **'Veja em detalhes o que cada plano oferece para sua rotina.'**
+  String get subscriptionComparisonSubtitle;
+
+  /// Cabeçalho da coluna de recursos na tabela de comparação
+  ///
+  /// In pt, this message translates to:
+  /// **'Recurso'**
+  String get subscriptionComparisonFeatureColumn;
+
+  /// Linha de comparação: importação automática
+  ///
+  /// In pt, this message translates to:
+  /// **'Importação automática'**
+  String get subscriptionComparisonAutoImport;
+
+  /// Linha de comparação: análises avançadas
+  ///
+  /// In pt, this message translates to:
+  /// **'Análises avançadas'**
+  String get subscriptionComparisonAdvancedAnalytics;
+
+  /// Linha de comparação: histórico acadêmico
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico acadêmico'**
+  String get subscriptionComparisonAcademicHistory;
+
+  /// Linha de comparação: relatórios financeiros
+  ///
+  /// In pt, this message translates to:
+  /// **'Relatórios financeiros'**
+  String get subscriptionComparisonFinancialReports;
+
+  /// Linha de comparação: experiência sem anúncios
+  ///
+  /// In pt, this message translates to:
+  /// **'Experiência sem anúncios'**
+  String get subscriptionComparisonAdFree;
+
+  /// Título da seção de benefícios Premium
+  ///
+  /// In pt, this message translates to:
+  /// **'Por que escolher o Premium?'**
+  String get subscriptionBenefitsTitle;
+
+  /// Título do benefício de importação inteligente
+  ///
+  /// In pt, this message translates to:
+  /// **'Importação inteligente'**
+  String get subscriptionBenefitSmartImportTitle;
+
+  /// Descrição do benefício de importação inteligente
+  ///
+  /// In pt, this message translates to:
+  /// **'Economize tempo trazendo seus dados acadêmicos automaticamente.'**
+  String get subscriptionBenefitSmartImportDescription;
+
+  /// Título do benefício de desempenho acadêmico
+  ///
+  /// In pt, this message translates to:
+  /// **'Desempenho acadêmico'**
+  String get subscriptionBenefitPerformanceTitle;
+
+  /// Descrição do benefício de desempenho acadêmico
+  ///
+  /// In pt, this message translates to:
+  /// **'Acompanhe sua evolução e identifique oportunidades de melhoria.'**
+  String get subscriptionBenefitPerformanceDescription;
+
+  /// Título do benefício de controle financeiro
+  ///
+  /// In pt, this message translates to:
+  /// **'Controle financeiro'**
+  String get subscriptionBenefitFinanceTitle;
+
+  /// Descrição do benefício de controle financeiro
+  ///
+  /// In pt, this message translates to:
+  /// **'Tenha uma visão completa dos gastos relacionados à universidade.'**
+  String get subscriptionBenefitFinanceDescription;
+
+  /// Aviso de cancelamento flexível no rodapé
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancele quando quiser.'**
+  String get subscriptionCancelAnytime;
+
+  /// Link de termos de uso no rodapé
+  ///
+  /// In pt, this message translates to:
+  /// **'Termos de uso'**
+  String get subscriptionTermsOfUse;
+
+  /// Link de política de privacidade no rodapé
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de privacidade'**
+  String get subscriptionPrivacyPolicy;
+
+  /// Botão para restaurar compras anteriores
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar compras'**
+  String get subscriptionRestorePurchases;
+
+  /// Aviso sobre processamento pela loja de aplicativos
+  ///
+  /// In pt, this message translates to:
+  /// **'As assinaturas são processadas pela loja de aplicativos.'**
+  String get subscriptionStoreProcessedNotice;
+
+  /// Botão para tentar carregar novamente os planos
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar novamente'**
+  String get subscriptionRetryAction;
+
+  /// Banner exibido quando a compra está pendente
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua compra está pendente de confirmação pela loja. Assim que for aprovada, seu acesso Premium será liberado.'**
+  String get subscriptionStatusPendingBanner;
+
+  /// Banner exibido quando a assinatura está ativa
+  ///
+  /// In pt, this message translates to:
+  /// **'Você já possui uma assinatura Premium ativa nesta conta.'**
+  String get subscriptionStatusActiveBanner;
+
+  /// Mensagem de sucesso ao concluir compra
+  ///
+  /// In pt, this message translates to:
+  /// **'Assinatura Premium ativada com sucesso!'**
+  String get subscriptionFeedbackPurchaseSuccess;
+
+  /// Mensagem quando a compra entra em estado pendente
+  ///
+  /// In pt, this message translates to:
+  /// **'Compra registrada como pendente. Aguardando confirmação da loja.'**
+  String get subscriptionFeedbackPurchasePending;
+
+  /// Mensagem quando o usuário cancela a compra
+  ///
+  /// In pt, this message translates to:
+  /// **'Compra cancelada.'**
+  String get subscriptionFeedbackPurchaseCanceled;
+
+  /// Mensagem após restaurar compras
+  ///
+  /// In pt, this message translates to:
+  /// **'Solicitação de restauração de compras concluída.'**
+  String get subscriptionFeedbackRestoreCompleted;
+
+  /// Erro quando a loja de compras no app está indisponível
+  ///
+  /// In pt, this message translates to:
+  /// **'A loja de aplicativos não está disponível neste dispositivo.'**
+  String get subscriptionErrorStoreUnavailable;
+
+  /// Erro quando os produtos não são encontrados
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum plano de assinatura foi encontrado na loja.'**
+  String get subscriptionErrorProductsNotFound;
+
+  /// Erro genérico durante a compra
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível concluir a assinatura. Tente novamente.'**
+  String get subscriptionErrorPurchaseFailed;
+
+  /// Erro ao restaurar compras
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível restaurar suas compras.'**
+  String get subscriptionErrorRestoreFailed;
+
+  /// Erro quando o usuário não está autenticado
+  ///
+  /// In pt, this message translates to:
+  /// **'Você precisa estar autenticado para realizar uma assinatura.'**
+  String get subscriptionErrorUnauthenticated;
+
+  /// Erro ao salvar compra no Firestore
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua compra foi processada, mas falhou ao salvar no banco de dados.'**
+  String get subscriptionErrorPersistenceFailed;
+
+  /// Erro desconhecido no fluxo de assinatura
+  ///
+  /// In pt, this message translates to:
+  /// **'Ocorreu um erro inesperado na assinatura.'**
+  String get subscriptionErrorUnknown;
 }
 
 class _AppLocalizationsDelegate
