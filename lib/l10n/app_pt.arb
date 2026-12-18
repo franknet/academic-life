@@ -2156,5 +2156,351 @@
   "disciplinesErrorUnknown": "Ocorreu um erro inesperado nas disciplinas.",
   "@disciplinesErrorUnknown": {
     "description": "Erro desconhecido em disciplinas"
+  },
+  "scheduleTitle": "Agenda",
+  "@scheduleTitle": {
+    "description": "Título principal da página de agenda"
+  },
+  "scheduleSubtitle": "Provas, entregas, aulas e vencimentos",
+  "@scheduleSubtitle": {
+    "description": "Subtítulo da agenda no modo mobile"
+  },
+  "scheduleTabletSubtitle": "Provas, entregas, aulas e vencimentos em um só lugar.",
+  "@scheduleTabletSubtitle": {
+    "description": "Subtítulo da agenda no modo tablet"
+  },
+  "scheduleSemesterCaption": "SEMESTRE CORRENTE",
+  "@scheduleSemesterCaption": {
+    "description": "Rótulo auxiliar acima do semestre atual na agenda"
+  },
+  "scheduleImportAction": "Importar",
+  "@scheduleImportAction": {
+    "description": "Botão para importar agenda"
+  },
+  "scheduleNewEventAction": "Novo Evento",
+  "@scheduleNewEventAction": {
+    "description": "Botão para criar um novo evento na agenda"
+  },
+  "scheduleTodayAction": "Hoje",
+  "@scheduleTodayAction": {
+    "description": "Botão para voltar ao dia atual na agenda"
+  },
+  "scheduleRetryAction": "Tentar novamente",
+  "@scheduleRetryAction": {
+    "description": "Botão para tentar carregar a agenda novamente"
+  },
+  "scheduleViewMonth": "Mês",
+  "@scheduleViewMonth": {
+    "description": "Aba de visualização mensal"
+  },
+  "scheduleViewWeek": "Semana",
+  "@scheduleViewWeek": {
+    "description": "Aba de visualização semanal"
+  },
+  "scheduleViewDay": "Dia",
+  "@scheduleViewDay": {
+    "description": "Aba de visualização diária"
+  },
+  "scheduleMonthJanuary": "Janeiro",
+  "@scheduleMonthJanuary": { "description": "Nome do mês Janeiro" },
+  "scheduleMonthFebruary": "Fevereiro",
+  "@scheduleMonthFebruary": { "description": "Nome do mês Fevereiro" },
+  "scheduleMonthMarch": "Março",
+  "@scheduleMonthMarch": { "description": "Nome do mês Março" },
+  "scheduleMonthApril": "Abril",
+  "@scheduleMonthApril": { "description": "Nome do mês Abril" },
+  "scheduleMonthMay": "Maio",
+  "@scheduleMonthMay": { "description": "Nome do mês Maio" },
+  "scheduleMonthJune": "Junho",
+  "@scheduleMonthJune": { "description": "Nome do mês Junho" },
+  "scheduleMonthJuly": "Julho",
+  "@scheduleMonthJuly": { "description": "Nome do mês Julho" },
+  "scheduleMonthAugust": "Agosto",
+  "@scheduleMonthAugust": { "description": "Nome do mês Agosto" },
+  "scheduleMonthSeptember": "Setembro",
+  "@scheduleMonthSeptember": { "description": "Nome do mês Setembro" },
+  "scheduleMonthOctober": "Outubro",
+  "@scheduleMonthOctober": { "description": "Nome do mês Outubro" },
+  "scheduleMonthNovember": "Novembro",
+  "@scheduleMonthNovember": { "description": "Nome do mês Novembro" },
+  "scheduleMonthDecember": "Dezembro",
+  "@scheduleMonthDecember": { "description": "Nome do mês Dezembro" },
+  "scheduleMonthShortJan": "Jan",
+  "@scheduleMonthShortJan": { "description": "Abreviação de Janeiro" },
+  "scheduleMonthShortFeb": "Fev",
+  "@scheduleMonthShortFeb": { "description": "Abreviação de Fevereiro" },
+  "scheduleMonthShortMar": "Mar",
+  "@scheduleMonthShortMar": { "description": "Abreviação de Março" },
+  "scheduleMonthShortApr": "Abr",
+  "@scheduleMonthShortApr": { "description": "Abreviação de Abril" },
+  "scheduleMonthShortMay": "Mai",
+  "@scheduleMonthShortMay": { "description": "Abreviação de Maio" },
+  "scheduleMonthShortJun": "Jun",
+  "@scheduleMonthShortJun": { "description": "Abreviação de Junho" },
+  "scheduleMonthShortJul": "Jul",
+  "@scheduleMonthShortJul": { "description": "Abreviação de Julho" },
+  "scheduleMonthShortAug": "Ago",
+  "@scheduleMonthShortAug": { "description": "Abreviação de Agosto" },
+  "scheduleMonthShortSep": "Set",
+  "@scheduleMonthShortSep": { "description": "Abreviação de Setembro" },
+  "scheduleMonthShortOct": "Out",
+  "@scheduleMonthShortOct": { "description": "Abreviação de Outubro" },
+  "scheduleMonthShortNov": "Nov",
+  "@scheduleMonthShortNov": { "description": "Abreviação de Novembro" },
+  "scheduleMonthShortDec": "Dez",
+  "@scheduleMonthShortDec": { "description": "Abreviação de Dezembro" },
+  "scheduleWeekdayShortSun": "Dom",
+  "@scheduleWeekdayShortSun": { "description": "Abreviação de Domingo" },
+  "scheduleWeekdayShortMon": "Seg",
+  "@scheduleWeekdayShortMon": { "description": "Abreviação de Segunda" },
+  "scheduleWeekdayShortTue": "Ter",
+  "@scheduleWeekdayShortTue": { "description": "Abreviação de Terça" },
+  "scheduleWeekdayShortWed": "Qua",
+  "@scheduleWeekdayShortWed": { "description": "Abreviação de Quarta" },
+  "scheduleWeekdayShortThu": "Qui",
+  "@scheduleWeekdayShortThu": { "description": "Abreviação de Quinta" },
+  "scheduleWeekdayShortFri": "Sex",
+  "@scheduleWeekdayShortFri": { "description": "Abreviação de Sexta" },
+  "scheduleWeekdayShortSat": "Sáb",
+  "@scheduleWeekdayShortSat": { "description": "Abreviação de Sábado" },
+  "scheduleWeekdayFullSun": "Domingo",
+  "@scheduleWeekdayFullSun": { "description": "Nome completo Domingo" },
+  "scheduleWeekdayFullMon": "Segunda-feira",
+  "@scheduleWeekdayFullMon": { "description": "Nome completo Segunda-feira" },
+  "scheduleWeekdayFullTue": "Terça-feira",
+  "@scheduleWeekdayFullTue": { "description": "Nome completo Terça-feira" },
+  "scheduleWeekdayFullWed": "Quarta-feira",
+  "@scheduleWeekdayFullWed": { "description": "Nome completo Quarta-feira" },
+  "scheduleWeekdayFullThu": "Quinta-feira",
+  "@scheduleWeekdayFullThu": { "description": "Nome completo Quinta-feira" },
+  "scheduleWeekdayFullFri": "Sexta-feira",
+  "@scheduleWeekdayFullFri": { "description": "Nome completo Sexta-feira" },
+  "scheduleWeekdayFullSat": "Sábado",
+  "@scheduleWeekdayFullSat": { "description": "Nome completo Sábado" },
+  "scheduleDayDetailsTitle": "Detalhes do Dia",
+  "@scheduleDayDetailsTitle": {
+    "description": "Título do painel lateral de detalhes do dia no tablet"
+  },
+  "scheduleEventsOfDay": "Eventos de {date}",
+  "@scheduleEventsOfDay": {
+    "description": "Título da lista de eventos de um dia específico",
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "scheduleWeekHeading": "Semana ({range})",
+  "@scheduleWeekHeading": {
+    "description": "Título da lista de eventos na visualização semanal",
+    "placeholders": { "range": { "type": "String" } }
+  },
+  "scheduleDayScheduleHeading": "Cronograma • {date}",
+  "@scheduleDayScheduleHeading": {
+    "description": "Título da lista de eventos na visualização diária",
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "scheduleEventCount": "{count, plural, =1{1 evento} other{{count} eventos}}",
+  "@scheduleEventCount": {
+    "description": "Contador de eventos",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "scheduleEventsScheduledCount": "{count, plural, =0{0 eventos agendados} =1{1 evento agendado} other{{count} eventos agendados}}",
+  "@scheduleEventsScheduledCount": {
+    "description": "Contador de eventos agendados no banner do dia",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "scheduleMoreEventsCount": "+{count} mais",
+  "@scheduleMoreEventsCount": {
+    "description": "Indicador de eventos extras na célula do calendário",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "scheduleEmptyTitle": "Nenhum evento cadastrado",
+  "@scheduleEmptyTitle": {
+    "description": "Título quando a agenda está completamente vazia"
+  },
+  "scheduleEmptySubtitle": "Sua agenda está vazia. Adicione provas, entregas e aulas ou importe seus compromissos.",
+  "@scheduleEmptySubtitle": {
+    "description": "Subtítulo quando a agenda está completamente vazia"
+  },
+  "scheduleEmptyNewEventAction": "Novo evento",
+  "@scheduleEmptyNewEventAction": {
+    "description": "Botão para criar evento no estado vazio"
+  },
+  "scheduleEmptyImportAction": "Importar Agenda",
+  "@scheduleEmptyImportAction": {
+    "description": "Botão para importar agenda no estado vazio"
+  },
+  "scheduleDayEmptyTitle": "Nenhum evento neste dia",
+  "@scheduleDayEmptyTitle": {
+    "description": "Título quando não há eventos no dia selecionado"
+  },
+  "scheduleDayEmptySubtitle": "Adicione um novo compromisso ou importe seu calendário acadêmico.",
+  "@scheduleDayEmptySubtitle": {
+    "description": "Subtítulo quando não há eventos no dia selecionado"
+  },
+  "scheduleFreeDayTitle": "Dia livre",
+  "@scheduleFreeDayTitle": {
+    "description": "Título do painel lateral quando o dia não possui eventos"
+  },
+  "scheduleFreeDaySubtitle": "Nenhum evento cadastrado para esta data.",
+  "@scheduleFreeDaySubtitle": {
+    "description": "Subtítulo do painel lateral quando o dia não possui eventos"
+  },
+  "scheduleFormCreateTitle": "Novo Evento",
+  "@scheduleFormCreateTitle": {
+    "description": "Título do formulário ao criar evento no mobile"
+  },
+  "scheduleFormCreateTabletTitle": "Cadastrar Novo Evento",
+  "@scheduleFormCreateTabletTitle": {
+    "description": "Título do modal ao criar evento no tablet"
+  },
+  "scheduleFormEditTitle": "Editar Evento",
+  "@scheduleFormEditTitle": {
+    "description": "Título do formulário ao editar evento"
+  },
+  "scheduleFormCreateSubtitle": "Adicione um compromisso na sua agenda acadêmica",
+  "@scheduleFormCreateSubtitle": {
+    "description": "Subtítulo do formulário ao criar evento no mobile"
+  },
+  "scheduleFormCreateTabletSubtitle": "Preencha os detalhes do compromisso e vincule a uma disciplina ou pagamento.",
+  "@scheduleFormCreateTabletSubtitle": {
+    "description": "Subtítulo do modal ao criar evento no tablet"
+  },
+  "scheduleFormEditSubtitle": "Atualize ou remova o compromisso cadastrado",
+  "@scheduleFormEditSubtitle": {
+    "description": "Subtítulo do formulário ao editar evento"
+  },
+  "scheduleFormTitleLabel": "Título",
+  "@scheduleFormTitleLabel": {
+    "description": "Rótulo do campo título do evento"
+  },
+  "scheduleFormTitleHint": "Ex: Avaliação Final P2 — Cálculo Numérico",
+  "@scheduleFormTitleHint": {
+    "description": "Placeholder do campo título do evento"
+  },
+  "scheduleFormDescriptionLabel": "Descrição",
+  "@scheduleFormDescriptionLabel": {
+    "description": "Rótulo do campo descrição do evento"
+  },
+  "scheduleFormDescriptionHint": "Local, observações ou materiais necessários...",
+  "@scheduleFormDescriptionHint": {
+    "description": "Placeholder do campo descrição do evento"
+  },
+  "scheduleFormOptionalTag": "Opcional",
+  "@scheduleFormOptionalTag": {
+    "description": "Indicação de campo opcional no formulário da agenda"
+  },
+  "scheduleFormStartLabel": "Data e hora de início",
+  "@scheduleFormStartLabel": {
+    "description": "Rótulo do campo de início do evento"
+  },
+  "scheduleFormStartHint": "YYYY-MM-DDTHH:mm",
+  "@scheduleFormStartHint": {
+    "description": "Placeholder do campo data e hora de início"
+  },
+  "scheduleFormEndLabel": "Data e hora de fim",
+  "@scheduleFormEndLabel": {
+    "description": "Rótulo do campo de término do evento"
+  },
+  "scheduleFormEndHint": "YYYY-MM-DDTHH:mm",
+  "@scheduleFormEndHint": {
+    "description": "Placeholder do campo data e hora de fim"
+  },
+  "scheduleFormLinkSectionLabel": "Vincular registro",
+  "@scheduleFormLinkSectionLabel": {
+    "description": "Rótulo da seção de vínculo no mobile"
+  },
+  "scheduleFormLinkSectionTabletLabel": "Vincular com disciplina ou pagamento",
+  "@scheduleFormLinkSectionTabletLabel": {
+    "description": "Rótulo da seção de vínculo no tablet"
+  },
+  "scheduleFormLinkNone": "Nenhum",
+  "@scheduleFormLinkNone": {
+    "description": "Opção sem vínculo no formulário do evento"
+  },
+  "scheduleFormLinkDiscipline": "Disciplina",
+  "@scheduleFormLinkDiscipline": {
+    "description": "Opção para vincular o evento a uma disciplina"
+  },
+  "scheduleFormLinkPayment": "Pagamento",
+  "@scheduleFormLinkPayment": {
+    "description": "Opção para vincular o evento a um pagamento"
+  },
+  "scheduleFormSelectDisciplineLabel": "Selecionar disciplina",
+  "@scheduleFormSelectDisciplineLabel": {
+    "description": "Rótulo do seletor de disciplina vinculada"
+  },
+  "scheduleFormSelectDisciplineHint": "Escolha uma disciplina",
+  "@scheduleFormSelectDisciplineHint": {
+    "description": "Placeholder do seletor de disciplina"
+  },
+  "scheduleFormSelectPaymentLabel": "Selecionar pagamento",
+  "@scheduleFormSelectPaymentLabel": {
+    "description": "Rótulo do seletor de pagamento vinculado"
+  },
+  "scheduleFormSelectPaymentHint": "Escolha um pagamento",
+  "@scheduleFormSelectPaymentHint": {
+    "description": "Placeholder do seletor de pagamento"
+  },
+  "scheduleFormNoDisciplinesAvailable": "Nenhuma disciplina cadastrada para vincular.",
+  "@scheduleFormNoDisciplinesAvailable": {
+    "description": "Aviso quando não há disciplinas disponíveis para vínculo"
+  },
+  "scheduleFormNoPaymentsAvailable": "Nenhum pagamento cadastrado para vincular.",
+  "@scheduleFormNoPaymentsAvailable": {
+    "description": "Aviso quando não há pagamentos disponíveis para vínculo"
+  },
+  "scheduleFormCancelAction": "Cancelar",
+  "@scheduleFormCancelAction": {
+    "description": "Botão cancelar no formulário do evento"
+  },
+  "scheduleFormSaveAction": "Salvar Evento",
+  "@scheduleFormSaveAction": {
+    "description": "Botão salvar evento"
+  },
+  "scheduleFormUpdateAction": "Atualizar Evento",
+  "@scheduleFormUpdateAction": {
+    "description": "Botão atualizar evento"
+  },
+  "scheduleFormDeleteAction": "Excluir",
+  "@scheduleFormDeleteAction": {
+    "description": "Botão excluir evento"
+  },
+  "scheduleFormDeleteConfirmAction": "Confirmar exclusão?",
+  "@scheduleFormDeleteConfirmAction": {
+    "description": "Texto de confirmação antes de excluir evento"
+  },
+  "scheduleFeedbackAdded": "Evento salvo com sucesso!",
+  "@scheduleFeedbackAdded": {
+    "description": "Feedback ao salvar novo evento"
+  },
+  "scheduleFeedbackUpdated": "Evento atualizado com sucesso!",
+  "@scheduleFeedbackUpdated": {
+    "description": "Feedback ao atualizar evento"
+  },
+  "scheduleFeedbackDeleted": "Evento excluído com sucesso!",
+  "@scheduleFeedbackDeleted": {
+    "description": "Feedback ao excluir evento"
+  },
+  "scheduleErrorUnauthenticated": "Sessão expirada. Faça login novamente.",
+  "@scheduleErrorUnauthenticated": {
+    "description": "Erro quando não há usuário autenticado na agenda"
+  },
+  "scheduleErrorLoadFailed": "Não foi possível carregar a agenda.",
+  "@scheduleErrorLoadFailed": {
+    "description": "Erro ao carregar eventos da agenda"
+  },
+  "scheduleErrorSaveFailed": "Não foi possível salvar o evento.",
+  "@scheduleErrorSaveFailed": {
+    "description": "Erro ao salvar evento"
+  },
+  "scheduleErrorUpdateFailed": "Não foi possível atualizar o evento.",
+  "@scheduleErrorUpdateFailed": {
+    "description": "Erro ao atualizar evento"
+  },
+  "scheduleErrorDeleteFailed": "Não foi possível excluir o evento.",
+  "@scheduleErrorDeleteFailed": {
+    "description": "Erro ao excluir evento"
+  },
+  "scheduleErrorUnknown": "Ocorreu um erro inesperado na agenda.",
+  "@scheduleErrorUnknown": {
+    "description": "Erro desconhecido na agenda"
   }
 }

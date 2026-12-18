@@ -19,6 +19,11 @@ import 'package:academic_life/features/home/presentation/bloc/home/home_bloc.dar
 import 'package:academic_life/features/home/presentation/pages/home_page.dart';
 import 'package:academic_life/features/profile/presentation/bloc/profile/profile_bloc.dart';
 import 'package:academic_life/features/profile/presentation/pages/profile_page.dart';
+import 'package:academic_life/features/schedule/presentation/bloc/event_form/schedule_event_form_bloc.dart';
+import 'package:academic_life/features/schedule/presentation/bloc/event_form/schedule_event_form_params.dart';
+import 'package:academic_life/features/schedule/presentation/bloc/schedule/schedule_bloc.dart';
+import 'package:academic_life/features/schedule/presentation/pages/schedule_event_form_page.dart';
+import 'package:academic_life/features/schedule/presentation/pages/schedule_page.dart';
 import 'package:academic_life/features/subscription/presentation/bloc/subscription/subscription_bloc.dart';
 import 'package:academic_life/features/subscription/presentation/pages/subscription_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,6 +39,8 @@ class MainNavigation {
   static const String profile = '/profile';
   static const String finance = '/finance';
   static const String financePaymentDetail = '/finance/payment';
+  static const String schedule = '/schedule';
+  static const String scheduleEvent = '/schedule/event';
   static const String home = '/';
 }
 
@@ -119,6 +126,26 @@ GoRouter get mainRouter {
                   payment,
                 ),
             child: const FinancePaymentDetailPage(isTablet: false),
+          );
+        },
+      ),
+      GoRoute(
+        path: MainNavigation.schedule,
+        builder: (context, state) => BlocProvider(
+          create: (context) => di.get<ScheduleBloc>(),
+          child: const SchedulePage(),
+        ),
+      ),
+      GoRoute(
+        path: MainNavigation.scheduleEvent,
+        builder: (context, state) {
+          final params = state.extra as ScheduleEventFormParams?;
+          return BlocProvider(
+            create: (context) =>
+                di.getWithParam<ScheduleEventFormBloc, ScheduleEventFormParams?>(
+                  params,
+                ),
+            child: const ScheduleEventFormPage(isTablet: false),
           );
         },
       ),

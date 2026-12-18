@@ -1465,4 +1465,355 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get disciplinesErrorUnknown =>
       'Ocorreu um erro inesperado nas disciplinas.';
+
+  @override
+  String get scheduleTitle => 'Agenda';
+
+  @override
+  String get scheduleSubtitle => 'Provas, entregas, aulas e vencimentos';
+
+  @override
+  String get scheduleTabletSubtitle =>
+      'Provas, entregas, aulas e vencimentos em um só lugar.';
+
+  @override
+  String get scheduleSemesterCaption => 'SEMESTRE CORRENTE';
+
+  @override
+  String get scheduleImportAction => 'Importar';
+
+  @override
+  String get scheduleNewEventAction => 'Novo Evento';
+
+  @override
+  String get scheduleTodayAction => 'Hoje';
+
+  @override
+  String get scheduleRetryAction => 'Tentar novamente';
+
+  @override
+  String get scheduleViewMonth => 'Mês';
+
+  @override
+  String get scheduleViewWeek => 'Semana';
+
+  @override
+  String get scheduleViewDay => 'Dia';
+
+  @override
+  String get scheduleMonthJanuary => 'Janeiro';
+
+  @override
+  String get scheduleMonthFebruary => 'Fevereiro';
+
+  @override
+  String get scheduleMonthMarch => 'Março';
+
+  @override
+  String get scheduleMonthApril => 'Abril';
+
+  @override
+  String get scheduleMonthMay => 'Maio';
+
+  @override
+  String get scheduleMonthJune => 'Junho';
+
+  @override
+  String get scheduleMonthJuly => 'Julho';
+
+  @override
+  String get scheduleMonthAugust => 'Agosto';
+
+  @override
+  String get scheduleMonthSeptember => 'Setembro';
+
+  @override
+  String get scheduleMonthOctober => 'Outubro';
+
+  @override
+  String get scheduleMonthNovember => 'Novembro';
+
+  @override
+  String get scheduleMonthDecember => 'Dezembro';
+
+  @override
+  String get scheduleMonthShortJan => 'Jan';
+
+  @override
+  String get scheduleMonthShortFeb => 'Fev';
+
+  @override
+  String get scheduleMonthShortMar => 'Mar';
+
+  @override
+  String get scheduleMonthShortApr => 'Abr';
+
+  @override
+  String get scheduleMonthShortMay => 'Mai';
+
+  @override
+  String get scheduleMonthShortJun => 'Jun';
+
+  @override
+  String get scheduleMonthShortJul => 'Jul';
+
+  @override
+  String get scheduleMonthShortAug => 'Ago';
+
+  @override
+  String get scheduleMonthShortSep => 'Set';
+
+  @override
+  String get scheduleMonthShortOct => 'Out';
+
+  @override
+  String get scheduleMonthShortNov => 'Nov';
+
+  @override
+  String get scheduleMonthShortDec => 'Dez';
+
+  @override
+  String get scheduleWeekdayShortSun => 'Dom';
+
+  @override
+  String get scheduleWeekdayShortMon => 'Seg';
+
+  @override
+  String get scheduleWeekdayShortTue => 'Ter';
+
+  @override
+  String get scheduleWeekdayShortWed => 'Qua';
+
+  @override
+  String get scheduleWeekdayShortThu => 'Qui';
+
+  @override
+  String get scheduleWeekdayShortFri => 'Sex';
+
+  @override
+  String get scheduleWeekdayShortSat => 'Sáb';
+
+  @override
+  String get scheduleWeekdayFullSun => 'Domingo';
+
+  @override
+  String get scheduleWeekdayFullMon => 'Segunda-feira';
+
+  @override
+  String get scheduleWeekdayFullTue => 'Terça-feira';
+
+  @override
+  String get scheduleWeekdayFullWed => 'Quarta-feira';
+
+  @override
+  String get scheduleWeekdayFullThu => 'Quinta-feira';
+
+  @override
+  String get scheduleWeekdayFullFri => 'Sexta-feira';
+
+  @override
+  String get scheduleWeekdayFullSat => 'Sábado';
+
+  @override
+  String get scheduleDayDetailsTitle => 'Detalhes do Dia';
+
+  @override
+  String scheduleEventsOfDay(String date) {
+    return 'Eventos de $date';
+  }
+
+  @override
+  String scheduleWeekHeading(String range) {
+    return 'Semana ($range)';
+  }
+
+  @override
+  String scheduleDayScheduleHeading(String date) {
+    return 'Cronograma • $date';
+  }
+
+  @override
+  String scheduleEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eventos',
+      one: '1 evento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduleEventsScheduledCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eventos agendados',
+      one: '1 evento agendado',
+      zero: '0 eventos agendados',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduleMoreEventsCount(int count) {
+    return '+$count mais';
+  }
+
+  @override
+  String get scheduleEmptyTitle => 'Nenhum evento cadastrado';
+
+  @override
+  String get scheduleEmptySubtitle =>
+      'Sua agenda está vazia. Adicione provas, entregas e aulas ou importe seus compromissos.';
+
+  @override
+  String get scheduleEmptyNewEventAction => 'Novo evento';
+
+  @override
+  String get scheduleEmptyImportAction => 'Importar Agenda';
+
+  @override
+  String get scheduleDayEmptyTitle => 'Nenhum evento neste dia';
+
+  @override
+  String get scheduleDayEmptySubtitle =>
+      'Adicione um novo compromisso ou importe seu calendário acadêmico.';
+
+  @override
+  String get scheduleFreeDayTitle => 'Dia livre';
+
+  @override
+  String get scheduleFreeDaySubtitle =>
+      'Nenhum evento cadastrado para esta data.';
+
+  @override
+  String get scheduleFormCreateTitle => 'Novo Evento';
+
+  @override
+  String get scheduleFormCreateTabletTitle => 'Cadastrar Novo Evento';
+
+  @override
+  String get scheduleFormEditTitle => 'Editar Evento';
+
+  @override
+  String get scheduleFormCreateSubtitle =>
+      'Adicione um compromisso na sua agenda acadêmica';
+
+  @override
+  String get scheduleFormCreateTabletSubtitle =>
+      'Preencha os detalhes do compromisso e vincule a uma disciplina ou pagamento.';
+
+  @override
+  String get scheduleFormEditSubtitle =>
+      'Atualize ou remova o compromisso cadastrado';
+
+  @override
+  String get scheduleFormTitleLabel => 'Título';
+
+  @override
+  String get scheduleFormTitleHint =>
+      'Ex: Avaliação Final P2 — Cálculo Numérico';
+
+  @override
+  String get scheduleFormDescriptionLabel => 'Descrição';
+
+  @override
+  String get scheduleFormDescriptionHint =>
+      'Local, observações ou materiais necessários...';
+
+  @override
+  String get scheduleFormOptionalTag => 'Opcional';
+
+  @override
+  String get scheduleFormStartLabel => 'Data e hora de início';
+
+  @override
+  String get scheduleFormStartHint => 'YYYY-MM-DDTHH:mm';
+
+  @override
+  String get scheduleFormEndLabel => 'Data e hora de fim';
+
+  @override
+  String get scheduleFormEndHint => 'YYYY-MM-DDTHH:mm';
+
+  @override
+  String get scheduleFormLinkSectionLabel => 'Vincular registro';
+
+  @override
+  String get scheduleFormLinkSectionTabletLabel =>
+      'Vincular com disciplina ou pagamento';
+
+  @override
+  String get scheduleFormLinkNone => 'Nenhum';
+
+  @override
+  String get scheduleFormLinkDiscipline => 'Disciplina';
+
+  @override
+  String get scheduleFormLinkPayment => 'Pagamento';
+
+  @override
+  String get scheduleFormSelectDisciplineLabel => 'Selecionar disciplina';
+
+  @override
+  String get scheduleFormSelectDisciplineHint => 'Escolha uma disciplina';
+
+  @override
+  String get scheduleFormSelectPaymentLabel => 'Selecionar pagamento';
+
+  @override
+  String get scheduleFormSelectPaymentHint => 'Escolha um pagamento';
+
+  @override
+  String get scheduleFormNoDisciplinesAvailable =>
+      'Nenhuma disciplina cadastrada para vincular.';
+
+  @override
+  String get scheduleFormNoPaymentsAvailable =>
+      'Nenhum pagamento cadastrado para vincular.';
+
+  @override
+  String get scheduleFormCancelAction => 'Cancelar';
+
+  @override
+  String get scheduleFormSaveAction => 'Salvar Evento';
+
+  @override
+  String get scheduleFormUpdateAction => 'Atualizar Evento';
+
+  @override
+  String get scheduleFormDeleteAction => 'Excluir';
+
+  @override
+  String get scheduleFormDeleteConfirmAction => 'Confirmar exclusão?';
+
+  @override
+  String get scheduleFeedbackAdded => 'Evento salvo com sucesso!';
+
+  @override
+  String get scheduleFeedbackUpdated => 'Evento atualizado com sucesso!';
+
+  @override
+  String get scheduleFeedbackDeleted => 'Evento excluído com sucesso!';
+
+  @override
+  String get scheduleErrorUnauthenticated =>
+      'Sessão expirada. Faça login novamente.';
+
+  @override
+  String get scheduleErrorLoadFailed => 'Não foi possível carregar a agenda.';
+
+  @override
+  String get scheduleErrorSaveFailed => 'Não foi possível salvar o evento.';
+
+  @override
+  String get scheduleErrorUpdateFailed =>
+      'Não foi possível atualizar o evento.';
+
+  @override
+  String get scheduleErrorDeleteFailed => 'Não foi possível excluir o evento.';
+
+  @override
+  String get scheduleErrorUnknown => 'Ocorreu um erro inesperado na agenda.';
 }

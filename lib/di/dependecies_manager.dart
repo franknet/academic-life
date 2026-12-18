@@ -4,6 +4,7 @@ import 'package:academic_life/di/disciplines_di.dart';
 import 'package:academic_life/di/finance_di.dart';
 import 'package:academic_life/di/home_di.dart';
 import 'package:academic_life/di/profile_di.dart';
+import 'package:academic_life/di/schedule_di.dart';
 import 'package:academic_life/di/subscription_di.dart';
 import 'package:get_it/get_it.dart';
 
@@ -38,5 +39,8 @@ class DependenciesManager {
 
     // Finance Feature
     FinanceDI.register(_getIt);
+
+    // Schedule Feature
+    ScheduleDI.register(_getIt);
   }
 }

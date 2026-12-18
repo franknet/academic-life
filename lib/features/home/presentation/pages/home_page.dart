@@ -15,6 +15,8 @@ import 'package:academic_life/features/home/presentation/components/home_placeho
 import 'package:academic_life/features/home/presentation/components/home_sidebar.dart';
 import 'package:academic_life/features/profile/presentation/bloc/profile/profile_bloc.dart';
 import 'package:academic_life/features/profile/presentation/pages/profile_page.dart';
+import 'package:academic_life/features/schedule/presentation/bloc/schedule/schedule_bloc.dart';
+import 'package:academic_life/features/schedule/presentation/pages/schedule_page.dart';
 import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,7 +41,10 @@ class _HomePageState extends State<HomePage> {
         create: (_) => DependenciesManager.instance.get<DisciplinesBloc>(),
         child: const DisciplinesPage(),
       ),
-      const _HomeTabPlaceholder(tab: HomeTab.schedule),
+      BlocProvider(
+        create: (_) => DependenciesManager.instance.get<ScheduleBloc>(),
+        child: const SchedulePage(),
+      ),
       BlocProvider(
         create: (_) => DependenciesManager.instance.get<FinanceBloc>(),
         child: const FinancePage(),

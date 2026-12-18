@@ -2737,6 +2737,630 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ocorreu um erro inesperado nas disciplinas.'**
   String get disciplinesErrorUnknown;
+
+  /// Título principal da página de agenda
+  ///
+  /// In pt, this message translates to:
+  /// **'Agenda'**
+  String get scheduleTitle;
+
+  /// Subtítulo da agenda no modo mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Provas, entregas, aulas e vencimentos'**
+  String get scheduleSubtitle;
+
+  /// Subtítulo da agenda no modo tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Provas, entregas, aulas e vencimentos em um só lugar.'**
+  String get scheduleTabletSubtitle;
+
+  /// Rótulo auxiliar acima do semestre atual na agenda
+  ///
+  /// In pt, this message translates to:
+  /// **'SEMESTRE CORRENTE'**
+  String get scheduleSemesterCaption;
+
+  /// Botão para importar agenda
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar'**
+  String get scheduleImportAction;
+
+  /// Botão para criar um novo evento na agenda
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Evento'**
+  String get scheduleNewEventAction;
+
+  /// Botão para voltar ao dia atual na agenda
+  ///
+  /// In pt, this message translates to:
+  /// **'Hoje'**
+  String get scheduleTodayAction;
+
+  /// Botão para tentar carregar a agenda novamente
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar novamente'**
+  String get scheduleRetryAction;
+
+  /// Aba de visualização mensal
+  ///
+  /// In pt, this message translates to:
+  /// **'Mês'**
+  String get scheduleViewMonth;
+
+  /// Aba de visualização semanal
+  ///
+  /// In pt, this message translates to:
+  /// **'Semana'**
+  String get scheduleViewWeek;
+
+  /// Aba de visualização diária
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia'**
+  String get scheduleViewDay;
+
+  /// Nome do mês Janeiro
+  ///
+  /// In pt, this message translates to:
+  /// **'Janeiro'**
+  String get scheduleMonthJanuary;
+
+  /// Nome do mês Fevereiro
+  ///
+  /// In pt, this message translates to:
+  /// **'Fevereiro'**
+  String get scheduleMonthFebruary;
+
+  /// Nome do mês Março
+  ///
+  /// In pt, this message translates to:
+  /// **'Março'**
+  String get scheduleMonthMarch;
+
+  /// Nome do mês Abril
+  ///
+  /// In pt, this message translates to:
+  /// **'Abril'**
+  String get scheduleMonthApril;
+
+  /// Nome do mês Maio
+  ///
+  /// In pt, this message translates to:
+  /// **'Maio'**
+  String get scheduleMonthMay;
+
+  /// Nome do mês Junho
+  ///
+  /// In pt, this message translates to:
+  /// **'Junho'**
+  String get scheduleMonthJune;
+
+  /// Nome do mês Julho
+  ///
+  /// In pt, this message translates to:
+  /// **'Julho'**
+  String get scheduleMonthJuly;
+
+  /// Nome do mês Agosto
+  ///
+  /// In pt, this message translates to:
+  /// **'Agosto'**
+  String get scheduleMonthAugust;
+
+  /// Nome do mês Setembro
+  ///
+  /// In pt, this message translates to:
+  /// **'Setembro'**
+  String get scheduleMonthSeptember;
+
+  /// Nome do mês Outubro
+  ///
+  /// In pt, this message translates to:
+  /// **'Outubro'**
+  String get scheduleMonthOctober;
+
+  /// Nome do mês Novembro
+  ///
+  /// In pt, this message translates to:
+  /// **'Novembro'**
+  String get scheduleMonthNovember;
+
+  /// Nome do mês Dezembro
+  ///
+  /// In pt, this message translates to:
+  /// **'Dezembro'**
+  String get scheduleMonthDecember;
+
+  /// Abreviação de Janeiro
+  ///
+  /// In pt, this message translates to:
+  /// **'Jan'**
+  String get scheduleMonthShortJan;
+
+  /// Abreviação de Fevereiro
+  ///
+  /// In pt, this message translates to:
+  /// **'Fev'**
+  String get scheduleMonthShortFeb;
+
+  /// Abreviação de Março
+  ///
+  /// In pt, this message translates to:
+  /// **'Mar'**
+  String get scheduleMonthShortMar;
+
+  /// Abreviação de Abril
+  ///
+  /// In pt, this message translates to:
+  /// **'Abr'**
+  String get scheduleMonthShortApr;
+
+  /// Abreviação de Maio
+  ///
+  /// In pt, this message translates to:
+  /// **'Mai'**
+  String get scheduleMonthShortMay;
+
+  /// Abreviação de Junho
+  ///
+  /// In pt, this message translates to:
+  /// **'Jun'**
+  String get scheduleMonthShortJun;
+
+  /// Abreviação de Julho
+  ///
+  /// In pt, this message translates to:
+  /// **'Jul'**
+  String get scheduleMonthShortJul;
+
+  /// Abreviação de Agosto
+  ///
+  /// In pt, this message translates to:
+  /// **'Ago'**
+  String get scheduleMonthShortAug;
+
+  /// Abreviação de Setembro
+  ///
+  /// In pt, this message translates to:
+  /// **'Set'**
+  String get scheduleMonthShortSep;
+
+  /// Abreviação de Outubro
+  ///
+  /// In pt, this message translates to:
+  /// **'Out'**
+  String get scheduleMonthShortOct;
+
+  /// Abreviação de Novembro
+  ///
+  /// In pt, this message translates to:
+  /// **'Nov'**
+  String get scheduleMonthShortNov;
+
+  /// Abreviação de Dezembro
+  ///
+  /// In pt, this message translates to:
+  /// **'Dez'**
+  String get scheduleMonthShortDec;
+
+  /// Abreviação de Domingo
+  ///
+  /// In pt, this message translates to:
+  /// **'Dom'**
+  String get scheduleWeekdayShortSun;
+
+  /// Abreviação de Segunda
+  ///
+  /// In pt, this message translates to:
+  /// **'Seg'**
+  String get scheduleWeekdayShortMon;
+
+  /// Abreviação de Terça
+  ///
+  /// In pt, this message translates to:
+  /// **'Ter'**
+  String get scheduleWeekdayShortTue;
+
+  /// Abreviação de Quarta
+  ///
+  /// In pt, this message translates to:
+  /// **'Qua'**
+  String get scheduleWeekdayShortWed;
+
+  /// Abreviação de Quinta
+  ///
+  /// In pt, this message translates to:
+  /// **'Qui'**
+  String get scheduleWeekdayShortThu;
+
+  /// Abreviação de Sexta
+  ///
+  /// In pt, this message translates to:
+  /// **'Sex'**
+  String get scheduleWeekdayShortFri;
+
+  /// Abreviação de Sábado
+  ///
+  /// In pt, this message translates to:
+  /// **'Sáb'**
+  String get scheduleWeekdayShortSat;
+
+  /// Nome completo Domingo
+  ///
+  /// In pt, this message translates to:
+  /// **'Domingo'**
+  String get scheduleWeekdayFullSun;
+
+  /// Nome completo Segunda-feira
+  ///
+  /// In pt, this message translates to:
+  /// **'Segunda-feira'**
+  String get scheduleWeekdayFullMon;
+
+  /// Nome completo Terça-feira
+  ///
+  /// In pt, this message translates to:
+  /// **'Terça-feira'**
+  String get scheduleWeekdayFullTue;
+
+  /// Nome completo Quarta-feira
+  ///
+  /// In pt, this message translates to:
+  /// **'Quarta-feira'**
+  String get scheduleWeekdayFullWed;
+
+  /// Nome completo Quinta-feira
+  ///
+  /// In pt, this message translates to:
+  /// **'Quinta-feira'**
+  String get scheduleWeekdayFullThu;
+
+  /// Nome completo Sexta-feira
+  ///
+  /// In pt, this message translates to:
+  /// **'Sexta-feira'**
+  String get scheduleWeekdayFullFri;
+
+  /// Nome completo Sábado
+  ///
+  /// In pt, this message translates to:
+  /// **'Sábado'**
+  String get scheduleWeekdayFullSat;
+
+  /// Título do painel lateral de detalhes do dia no tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes do Dia'**
+  String get scheduleDayDetailsTitle;
+
+  /// Título da lista de eventos de um dia específico
+  ///
+  /// In pt, this message translates to:
+  /// **'Eventos de {date}'**
+  String scheduleEventsOfDay(String date);
+
+  /// Título da lista de eventos na visualização semanal
+  ///
+  /// In pt, this message translates to:
+  /// **'Semana ({range})'**
+  String scheduleWeekHeading(String range);
+
+  /// Título da lista de eventos na visualização diária
+  ///
+  /// In pt, this message translates to:
+  /// **'Cronograma • {date}'**
+  String scheduleDayScheduleHeading(String date);
+
+  /// Contador de eventos
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 evento} other{{count} eventos}}'**
+  String scheduleEventCount(int count);
+
+  /// Contador de eventos agendados no banner do dia
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{0 eventos agendados} =1{1 evento agendado} other{{count} eventos agendados}}'**
+  String scheduleEventsScheduledCount(int count);
+
+  /// Indicador de eventos extras na célula do calendário
+  ///
+  /// In pt, this message translates to:
+  /// **'+{count} mais'**
+  String scheduleMoreEventsCount(int count);
+
+  /// Título quando a agenda está completamente vazia
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum evento cadastrado'**
+  String get scheduleEmptyTitle;
+
+  /// Subtítulo quando a agenda está completamente vazia
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua agenda está vazia. Adicione provas, entregas e aulas ou importe seus compromissos.'**
+  String get scheduleEmptySubtitle;
+
+  /// Botão para criar evento no estado vazio
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo evento'**
+  String get scheduleEmptyNewEventAction;
+
+  /// Botão para importar agenda no estado vazio
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar Agenda'**
+  String get scheduleEmptyImportAction;
+
+  /// Título quando não há eventos no dia selecionado
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum evento neste dia'**
+  String get scheduleDayEmptyTitle;
+
+  /// Subtítulo quando não há eventos no dia selecionado
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicione um novo compromisso ou importe seu calendário acadêmico.'**
+  String get scheduleDayEmptySubtitle;
+
+  /// Título do painel lateral quando o dia não possui eventos
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia livre'**
+  String get scheduleFreeDayTitle;
+
+  /// Subtítulo do painel lateral quando o dia não possui eventos
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum evento cadastrado para esta data.'**
+  String get scheduleFreeDaySubtitle;
+
+  /// Título do formulário ao criar evento no mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Evento'**
+  String get scheduleFormCreateTitle;
+
+  /// Título do modal ao criar evento no tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Novo Evento'**
+  String get scheduleFormCreateTabletTitle;
+
+  /// Título do formulário ao editar evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Evento'**
+  String get scheduleFormEditTitle;
+
+  /// Subtítulo do formulário ao criar evento no mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicione um compromisso na sua agenda acadêmica'**
+  String get scheduleFormCreateSubtitle;
+
+  /// Subtítulo do modal ao criar evento no tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Preencha os detalhes do compromisso e vincule a uma disciplina ou pagamento.'**
+  String get scheduleFormCreateTabletSubtitle;
+
+  /// Subtítulo do formulário ao editar evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualize ou remova o compromisso cadastrado'**
+  String get scheduleFormEditSubtitle;
+
+  /// Rótulo do campo título do evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Título'**
+  String get scheduleFormTitleLabel;
+
+  /// Placeholder do campo título do evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Avaliação Final P2 — Cálculo Numérico'**
+  String get scheduleFormTitleHint;
+
+  /// Rótulo do campo descrição do evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição'**
+  String get scheduleFormDescriptionLabel;
+
+  /// Placeholder do campo descrição do evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Local, observações ou materiais necessários...'**
+  String get scheduleFormDescriptionHint;
+
+  /// Indicação de campo opcional no formulário da agenda
+  ///
+  /// In pt, this message translates to:
+  /// **'Opcional'**
+  String get scheduleFormOptionalTag;
+
+  /// Rótulo do campo de início do evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Data e hora de início'**
+  String get scheduleFormStartLabel;
+
+  /// Placeholder do campo data e hora de início
+  ///
+  /// In pt, this message translates to:
+  /// **'YYYY-MM-DDTHH:mm'**
+  String get scheduleFormStartHint;
+
+  /// Rótulo do campo de término do evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Data e hora de fim'**
+  String get scheduleFormEndLabel;
+
+  /// Placeholder do campo data e hora de fim
+  ///
+  /// In pt, this message translates to:
+  /// **'YYYY-MM-DDTHH:mm'**
+  String get scheduleFormEndHint;
+
+  /// Rótulo da seção de vínculo no mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Vincular registro'**
+  String get scheduleFormLinkSectionLabel;
+
+  /// Rótulo da seção de vínculo no tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Vincular com disciplina ou pagamento'**
+  String get scheduleFormLinkSectionTabletLabel;
+
+  /// Opção sem vínculo no formulário do evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum'**
+  String get scheduleFormLinkNone;
+
+  /// Opção para vincular o evento a uma disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplina'**
+  String get scheduleFormLinkDiscipline;
+
+  /// Opção para vincular o evento a um pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento'**
+  String get scheduleFormLinkPayment;
+
+  /// Rótulo do seletor de disciplina vinculada
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar disciplina'**
+  String get scheduleFormSelectDisciplineLabel;
+
+  /// Placeholder do seletor de disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha uma disciplina'**
+  String get scheduleFormSelectDisciplineHint;
+
+  /// Rótulo do seletor de pagamento vinculado
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar pagamento'**
+  String get scheduleFormSelectPaymentLabel;
+
+  /// Placeholder do seletor de pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha um pagamento'**
+  String get scheduleFormSelectPaymentHint;
+
+  /// Aviso quando não há disciplinas disponíveis para vínculo
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma disciplina cadastrada para vincular.'**
+  String get scheduleFormNoDisciplinesAvailable;
+
+  /// Aviso quando não há pagamentos disponíveis para vínculo
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum pagamento cadastrado para vincular.'**
+  String get scheduleFormNoPaymentsAvailable;
+
+  /// Botão cancelar no formulário do evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get scheduleFormCancelAction;
+
+  /// Botão salvar evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Evento'**
+  String get scheduleFormSaveAction;
+
+  /// Botão atualizar evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizar Evento'**
+  String get scheduleFormUpdateAction;
+
+  /// Botão excluir evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get scheduleFormDeleteAction;
+
+  /// Texto de confirmação antes de excluir evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar exclusão?'**
+  String get scheduleFormDeleteConfirmAction;
+
+  /// Feedback ao salvar novo evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Evento salvo com sucesso!'**
+  String get scheduleFeedbackAdded;
+
+  /// Feedback ao atualizar evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Evento atualizado com sucesso!'**
+  String get scheduleFeedbackUpdated;
+
+  /// Feedback ao excluir evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Evento excluído com sucesso!'**
+  String get scheduleFeedbackDeleted;
+
+  /// Erro quando não há usuário autenticado na agenda
+  ///
+  /// In pt, this message translates to:
+  /// **'Sessão expirada. Faça login novamente.'**
+  String get scheduleErrorUnauthenticated;
+
+  /// Erro ao carregar eventos da agenda
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar a agenda.'**
+  String get scheduleErrorLoadFailed;
+
+  /// Erro ao salvar evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar o evento.'**
+  String get scheduleErrorSaveFailed;
+
+  /// Erro ao atualizar evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível atualizar o evento.'**
+  String get scheduleErrorUpdateFailed;
+
+  /// Erro ao excluir evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível excluir o evento.'**
+  String get scheduleErrorDeleteFailed;
+
+  /// Erro desconhecido na agenda
+  ///
+  /// In pt, this message translates to:
+  /// **'Ocorreu um erro inesperado na agenda.'**
+  String get scheduleErrorUnknown;
 }
 
 class _AppLocalizationsDelegate
