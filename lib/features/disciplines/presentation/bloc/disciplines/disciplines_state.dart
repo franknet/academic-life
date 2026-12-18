@@ -1,95 +1,66 @@
 import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
+import 'package:academic_life/features/disciplines/domain/entities/disciplines_summary_entity.dart';
+import 'package:academic_life/features/disciplines/presentation/l10n/discipline_error_localizer.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 
+enum DisciplinesPageStatus { initial, loading, loaded, error }
+
 @immutable
-abstract class DisciplinesState extends Equatable {
-  const DisciplinesState();
-
-  @override
-  List<Object?> get props => [];
-}
-
-class DisciplinesInitialState extends DisciplinesState {
-  const DisciplinesInitialState();
-}
-
-class DisciplinesLoadingState extends DisciplinesState {
-  const DisciplinesLoadingState();
-}
-
-class DisciplinesLoadedState extends DisciplinesState {
+class DisciplinesState extends Equatable {
+  final DisciplinesPageStatus status;
   final List<DisciplineEntity> disciplines;
   final List<DisciplineEntity> filteredDisciplines;
-  final String activeFilter; // 'all', 'atencao', 'aprovadas', 'andamento'
+  final DisciplinesSummaryEntity? summary;
+  final String activeFilter;
   final String searchQuery;
-  final double weightedAverage;
-  final int activeDisciplinesCount;
-  final int approvedCount;
-  final int attentionCount;
-  final int inProgressCount;
-  final int overallProgressPercentage;
+  final DisciplineUiError? error;
+  final String? errorMessage;
 
-  const DisciplinesLoadedState({
-    required this.disciplines,
-    required this.filteredDisciplines,
+  const DisciplinesState({
+    this.status = DisciplinesPageStatus.initial,
+    this.disciplines = const [],
+    this.filteredDisciplines = const [],
+    this.summary,
     this.activeFilter = 'all',
     this.searchQuery = '',
-    this.weightedAverage = 8.4,
-    this.activeDisciplinesCount = 6,
-    this.approvedCount = 5,
-    this.attentionCount = 1,
-    this.inProgressCount = 1,
-    this.overallProgressPercentage = 84,
+    this.error,
+    this.errorMessage,
   });
 
-  DisciplinesLoadedState copyWith({
+  DisciplinesState copyWith({
+    DisciplinesPageStatus? status,
     List<DisciplineEntity>? disciplines,
     List<DisciplineEntity>? filteredDisciplines,
+    DisciplinesSummaryEntity? summary,
+    bool clearSummary = false,
     String? activeFilter,
     String? searchQuery,
-    double? weightedAverage,
-    int? activeDisciplinesCount,
-    int? approvedCount,
-    int? attentionCount,
-    int? inProgressCount,
-    int? overallProgressPercentage,
+    DisciplineUiError? error,
+    String? errorMessage,
+    bool clearError = false,
   }) {
-    return DisciplinesLoadedState(
+    return DisciplinesState(
+      status: status ?? this.status,
       disciplines: disciplines ?? this.disciplines,
       filteredDisciplines: filteredDisciplines ?? this.filteredDisciplines,
+      summary: clearSummary ? null : (summary ?? this.summary),
       activeFilter: activeFilter ?? this.activeFilter,
       searchQuery: searchQuery ?? this.searchQuery,
-      weightedAverage: weightedAverage ?? this.weightedAverage,
-      activeDisciplinesCount:
-          activeDisciplinesCount ?? this.activeDisciplinesCount,
-      approvedCount: approvedCount ?? this.approvedCount,
-      attentionCount: attentionCount ?? this.attentionCount,
-      inProgressCount: inProgressCount ?? this.inProgressCount,
-      overallProgressPercentage:
-          overallProgressPercentage ?? this.overallProgressPercentage,
+      error: clearError ? null : (error ?? this.error),
+      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
     );
   }
 
   @override
   List<Object?> get props => [
+    status,
     disciplines,
     filteredDisciplines,
+    summary,
     activeFilter,
     searchQuery,
-    weightedAverage,
-    activeDisciplinesCount,
-    approvedCount,
-    attentionCount,
-    inProgressCount,
-    overallProgressPercentage,
+    error,
+    errorMessage,
   ];
-}
-
-class DisciplinesErrorState extends DisciplinesState {
-  final String message;
-  const DisciplinesErrorState({required this.message});
-
-  @override
-  List<Object?> get props => [message];
 }

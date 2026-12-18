@@ -1,5 +1,6 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
 import 'package:academic_life/features/disciplines/domain/entities/grade_entity.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -18,30 +19,38 @@ class NewGradeBottomSheet extends StatefulWidget {
 }
 
 class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
+  static const List<String> _evaluationTypeKeys = [
+    'exam',
+    'assignment',
+    'activity',
+    'seminar',
+    'final_exam',
+  ];
+
   late final TextEditingController _titleController;
   late final TextEditingController _weightController;
   late final TextEditingController _dateController;
   late final TextEditingController _gradeController;
-  late String _selectedType;
+  String? _selectedType;
 
-  final List<String> _evaluationTypes = [
-    'Prova',
-    'Trabalho',
-    'Atividade',
-    'Seminário',
-    'Exame',
-  ];
+  bool get _isEditing => widget.initialGrade != null;
 
   @override
   void initState() {
     super.initState();
-    _titleController = TextEditingController(text: widget.initialGrade?.label ?? '');
-    _weightController = TextEditingController(
-      text: widget.initialGrade?.weight != null ? '${widget.initialGrade!.weight}%' : '30%',
+    _titleController = TextEditingController(
+      text: widget.initialGrade?.label ?? '',
     );
-    _dateController = TextEditingController(text: widget.initialGrade?.date ?? '28/10/2024');
-    _gradeController = TextEditingController(text: widget.initialGrade?.grade ?? '');
-    _selectedType = widget.initialGrade?.type ?? 'Prova';
+    _weightController = TextEditingController(
+      text: widget.initialGrade?.weight ?? '',
+    );
+    _dateController = TextEditingController(
+      text: widget.initialGrade?.date ?? '',
+    );
+    _gradeController = TextEditingController(
+      text: widget.initialGrade?.grade ?? '',
+    );
+    _selectedType = widget.initialGrade?.type;
   }
 
   @override
@@ -53,20 +62,31 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
     super.dispose();
   }
 
-  void _submit() {
-    final title = _titleController.text.trim();
-    if (title.isEmpty) return;
+  String _localizeType(AppLocalizations l10n, String key) {
+    return switch (key) {
+      'exam' => l10n.disciplineEvaluationTypeExam,
+      'assignment' => l10n.disciplineEvaluationTypeAssignment,
+      'activity' => l10n.disciplineEvaluationTypeActivity,
+      'seminar' => l10n.disciplineEvaluationTypeSeminar,
+      'final_exam' => l10n.disciplineEvaluationTypeFinalExam,
+      _ => key,
+    };
+  }
 
-    final weightClean = _weightController.text.replaceAll('%', '').trim();
-    final weight = int.tryParse(weightClean) ?? 30;
+  void _submit() {
+    final weight = _weightController.text.trim();
+    final date = _dateController.text.trim();
+    final type = _selectedType?.trim();
 
     final gradeEntity = GradeEntity(
-      code: widget.initialGrade?.code ?? 'g_${DateTime.now().millisecondsSinceEpoch}',
-      label: title,
+      code:
+          widget.initialGrade?.code ??
+          'g_${DateTime.now().millisecondsSinceEpoch}',
+      label: _titleController.text.trim(),
       grade: _gradeController.text.trim(),
-      weight: weight,
-      type: _selectedType,
-      date: _dateController.text.trim(),
+      weight: weight.isEmpty ? null : weight,
+      type: (type == null || type.isEmpty) ? null : type,
+      date: date.isEmpty ? null : date,
     );
 
     widget.onSave(gradeEntity);
@@ -76,6 +96,7 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Padding(
       padding: EdgeInsets.only(
@@ -97,7 +118,9 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                   width: 48.0,
                   height: 5.0,
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
+                    color: theme.colorScheme.outlineVariant.withValues(
+                      alpha: 0.6,
+                    ),
                     borderRadius: BorderRadius.circular(10.0),
                   ),
                 ),
@@ -110,14 +133,16 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Nova Avaliação',
+                        _isEditing
+                            ? l10n.disciplineEditGradeTitle
+                            : l10n.disciplineNewGradeTitle,
                         style: AppTextStyle.bold18.copyWith(
                           color: theme.colorScheme.onSurface,
                         ),
                       ),
                       const SizedBox(height: 2.0),
                       Text(
-                        'Insira os detalhes da prova, trabalho ou atividade',
+                        l10n.disciplineNewGradeSubtitle,
                         style: AppTextStyle.normal12.copyWith(
                           color: theme.colorScheme.outline,
                         ),
@@ -131,41 +156,45 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                 ],
               ),
               const SizedBox(height: 16.0),
-              // Title input
               Text(
-                'Título da Avaliação *',
-                style: AppTextStyle.bold12.copyWith(color: theme.colorScheme.onSurface),
+                l10n.disciplineGradeTitleLabel,
+                style: AppTextStyle.bold12.copyWith(
+                  color: theme.colorScheme.onSurface,
+                ),
               ),
               const SizedBox(height: 6.0),
               TextFormField(
                 controller: _titleController,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.edit_note),
-                  hintText: 'Ex: Prova 1 (P1), Trabalho Prático',
+                  hintText: l10n.disciplineGradeTitleHint,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.0),
                   ),
                 ),
               ),
               const SizedBox(height: 14.0),
-              // Type Chips
               Text(
-                'Tipo de Avaliação *',
-                style: AppTextStyle.bold12.copyWith(color: theme.colorScheme.onSurface),
+                l10n.disciplineGradeTypeLabel,
+                style: AppTextStyle.bold12.copyWith(
+                  color: theme.colorScheme.onSurface,
+                ),
               ),
               const SizedBox(height: 6.0),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
-                  children: _evaluationTypes.map((type) {
-                    final isSelected = type == _selectedType;
+                  children: _evaluationTypeKeys.map((typeKey) {
+                    final isSelected = typeKey == _selectedType;
                     return Padding(
                       padding: const EdgeInsets.only(right: 8.0),
                       child: ChoiceChip(
-                        label: Text(type),
+                        label: Text(_localizeType(l10n, typeKey)),
                         selected: isSelected,
                         onSelected: (selected) {
-                          if (selected) setState(() => _selectedType = type);
+                          setState(
+                            () => _selectedType = selected ? typeKey : null,
+                          );
                         },
                       ),
                     );
@@ -173,14 +202,13 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                 ),
               ),
               const SizedBox(height: 14.0),
-              // Weight and Date Grid
               Row(
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Peso / Porcentagem *',
+                        l10n.disciplineGradeWeightFieldLabel,
                         style: AppTextStyle.bold12.copyWith(
                           color: theme.colorScheme.onSurface,
                         ),
@@ -190,7 +218,7 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                         controller: _weightController,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(Icons.pie_chart_outline),
-                          hintText: 'Ex: 30% ou 3.0',
+                          hintText: l10n.disciplineGradeWeightHint,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12.0),
                           ),
@@ -203,7 +231,7 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Data da Avaliação',
+                        l10n.disciplineGradeDateLabel,
                         style: AppTextStyle.bold12.copyWith(
                           color: theme.colorScheme.onSurface,
                         ),
@@ -213,7 +241,7 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                         controller: _dateController,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(Icons.calendar_today_outlined),
-                          hintText: 'Ex: 28/10/2024',
+                          hintText: l10n.disciplineGradeDateHint,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12.0),
                           ),
@@ -224,14 +252,15 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                 ],
               ),
               const SizedBox(height: 14.0),
-              // Grade input card
               Container(
                 padding: const EdgeInsets.all(12.0),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.surfaceContainerLow,
                   borderRadius: BorderRadius.circular(14.0),
                   border: Border.all(
-                    color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
+                    color: theme.colorScheme.outlineVariant.withValues(
+                      alpha: 0.5,
+                    ),
                   ),
                 ),
                 child: Row(
@@ -241,13 +270,13 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Nota Obtida (Opcional)',
+                          l10n.disciplineGradeObtainedLabel,
                           style: AppTextStyle.bold14.copyWith(
                             color: theme.colorScheme.onSurface,
                           ),
                         ),
                         Text(
-                          'Deixe em branco se pendente',
+                          l10n.disciplineGradeObtainedHint,
                           style: AppTextStyle.normal12.copyWith(
                             color: theme.colorScheme.outline,
                           ),
@@ -258,12 +287,16 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                       width: 80.0,
                       child: TextFormField(
                         controller: _gradeController,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
                         textAlign: TextAlign.center,
                         style: AppTextStyle.bold18,
                         decoration: InputDecoration(
                           hintText: '--',
-                          contentPadding: const EdgeInsets.symmetric(vertical: 8.0),
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 8.0,
+                          ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10.0),
                           ),
@@ -274,7 +307,6 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                 ),
               ),
               const SizedBox(height: 20.0),
-              // Buttons
               Row(
                 children: [
                   OutlinedButton(
@@ -285,7 +317,10 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                       ),
                     ),
                     onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('Cancelar', style: AppTextStyle.bold14),
+                    child: Text(
+                      l10n.disciplineCancelAction,
+                      style: AppTextStyle.bold14,
+                    ),
                   ).expanded(),
                   const SizedBox(width: 12.0),
                   FilledButton.icon(
@@ -297,7 +332,10 @@ class _NewGradeBottomSheetState extends State<NewGradeBottomSheet> {
                     ),
                     onPressed: _submit,
                     icon: const Icon(Icons.check, size: 18.0),
-                    label: const Text('Salvar Nota', style: AppTextStyle.bold14),
+                    label: Text(
+                      l10n.disciplineSaveGradeAction,
+                      style: AppTextStyle.bold14,
+                    ),
                   ).expanded(),
                 ],
               ),

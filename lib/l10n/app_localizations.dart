@@ -2065,6 +2065,678 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ocorreu um erro inesperado no financeiro.'**
   String get financeErrorUnknown;
+
+  /// Botão para tentar carregar novamente as disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar novamente'**
+  String get disciplinesRetryAction;
+
+  /// Placeholder do campo de busca de disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar por disciplina ou professor...'**
+  String get disciplinesSearchHint;
+
+  /// Título quando a busca ou filtro não encontra disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma disciplina encontrada'**
+  String get disciplinesSearchEmptyTitle;
+
+  /// Subtítulo quando a busca ou filtro não encontra disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Tente mudar o filtro ou termo de busca'**
+  String get disciplinesSearchEmptySubtitle;
+
+  /// Título do estado vazio da lista de disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma disciplina cadastrada'**
+  String get disciplinesEmptyTitle;
+
+  /// Subtítulo do estado vazio da lista de disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicione suas matérias manualmente ou importe automaticamente do portal da sua universidade para acompanhar médias, faltas e provas.'**
+  String get disciplinesEmptySubtitle;
+
+  /// Botão para importar disciplinas do portal no estado vazio
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar do Portal'**
+  String get disciplinesEmptyImportAction;
+
+  /// Botão para cadastrar disciplina manualmente no estado vazio
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Disciplina'**
+  String get disciplinesEmptyAddAction;
+
+  /// Título do card de sincronização acadêmica
+  ///
+  /// In pt, this message translates to:
+  /// **'Conexão Acadêmica Ativa'**
+  String get disciplinesEmptySyncTitle;
+
+  /// Subtítulo do card de sincronização acadêmica
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronize com SIGAA, Moodle ou Blackboard'**
+  String get disciplinesEmptySyncSubtitle;
+
+  /// Filtro padrão para exibir todas as disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Todas'**
+  String get disciplinesFilterAll;
+
+  /// Filtro padrão para disciplinas em atenção
+  ///
+  /// In pt, this message translates to:
+  /// **'Em atenção'**
+  String get disciplinesFilterAttention;
+
+  /// Filtro padrão para disciplinas aprovadas
+  ///
+  /// In pt, this message translates to:
+  /// **'Aprovadas'**
+  String get disciplinesFilterApproved;
+
+  /// Filtro padrão para disciplinas em andamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Em andamento'**
+  String get disciplinesFilterInProgress;
+
+  /// Título do indicador de média ponderada semestral
+  ///
+  /// In pt, this message translates to:
+  /// **'MÉDIA PONDERADA SEMESTRAL'**
+  String get disciplinesPerformanceAverageTitle;
+
+  /// Texto exibido quando não há registros de desempenho
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem registros'**
+  String get disciplinesPerformanceNoRecords;
+
+  /// Título do card de disciplinas ativas
+  ///
+  /// In pt, this message translates to:
+  /// **'DISCIPLINAS ATIVAS'**
+  String get disciplinesPerformanceActiveTitle;
+
+  /// Subtítulo quando não há disciplinas ativas
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem disciplinas ativas'**
+  String get disciplinesPerformanceActiveEmpty;
+
+  /// Título do card de aprovações
+  ///
+  /// In pt, this message translates to:
+  /// **'APROVAÇÕES'**
+  String get disciplinesPerformanceApprovalsTitle;
+
+  /// Subtítulo quando não há avaliações ou aprovações
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma avaliação'**
+  String get disciplinesPerformanceApprovalsEmpty;
+
+  /// Rótulo de porcentagem de presença na disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Presença: {percentage}%'**
+  String disciplinesAttendanceLabel(int percentage);
+
+  /// Texto exibido quando a nota de uma avaliação ainda não foi lançada
+  ///
+  /// In pt, this message translates to:
+  /// **'Pendente'**
+  String get disciplinesGradePending;
+
+  /// Texto quando a disciplina não possui avaliações cadastradas
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem avaliações registradas'**
+  String get disciplinesNoEvaluationsRegistered;
+
+  /// Tipo padrão de avaliação quando o servidor não informa um tipo
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliação'**
+  String get disciplineGradeDefaultType;
+
+  /// Rótulo do peso de uma avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Peso: {weight}'**
+  String disciplineGradeWeightLabel(String weight);
+
+  /// Nome substituto quando uma avaliação não possui título
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliação sem nome'**
+  String get disciplineGradeUntitled;
+
+  /// Título do formulário de criação de avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova Avaliação'**
+  String get disciplineNewGradeTitle;
+
+  /// Título do formulário de edição de avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Avaliação'**
+  String get disciplineEditGradeTitle;
+
+  /// Subtítulo do formulário de avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Insira os detalhes da prova, trabalho ou atividade'**
+  String get disciplineNewGradeSubtitle;
+
+  /// Rótulo do campo de título da avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Título da Avaliação'**
+  String get disciplineGradeTitleLabel;
+
+  /// Placeholder do campo de título da avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Prova 1 (P1), Trabalho Prático'**
+  String get disciplineGradeTitleHint;
+
+  /// Rótulo da seleção de tipo de avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo de Avaliação'**
+  String get disciplineGradeTypeLabel;
+
+  /// Rótulo do campo de peso da avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Peso / Porcentagem'**
+  String get disciplineGradeWeightFieldLabel;
+
+  /// Placeholder do campo de peso da avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 30% ou 3.0'**
+  String get disciplineGradeWeightHint;
+
+  /// Rótulo do campo de data da avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Data da Avaliação'**
+  String get disciplineGradeDateLabel;
+
+  /// Placeholder do campo de data da avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 28/10/2024'**
+  String get disciplineGradeDateHint;
+
+  /// Rótulo do campo de nota obtida
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota Obtida (Opcional)'**
+  String get disciplineGradeObtainedLabel;
+
+  /// Subtítulo explicando que o campo de nota é opcional
+  ///
+  /// In pt, this message translates to:
+  /// **'Deixe em branco se pendente'**
+  String get disciplineGradeObtainedHint;
+
+  /// Botão para salvar uma avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Nota'**
+  String get disciplineSaveGradeAction;
+
+  /// Tipo de avaliação Prova
+  ///
+  /// In pt, this message translates to:
+  /// **'Prova'**
+  String get disciplineEvaluationTypeExam;
+
+  /// Tipo de avaliação Trabalho
+  ///
+  /// In pt, this message translates to:
+  /// **'Trabalho'**
+  String get disciplineEvaluationTypeAssignment;
+
+  /// Tipo de avaliação Atividade
+  ///
+  /// In pt, this message translates to:
+  /// **'Atividade'**
+  String get disciplineEvaluationTypeActivity;
+
+  /// Tipo de avaliação Seminário
+  ///
+  /// In pt, this message translates to:
+  /// **'Seminário'**
+  String get disciplineEvaluationTypeSeminar;
+
+  /// Tipo de avaliação Exame
+  ///
+  /// In pt, this message translates to:
+  /// **'Exame'**
+  String get disciplineEvaluationTypeFinalExam;
+
+  /// Título da página ao editar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Disciplina'**
+  String get disciplineEditTitle;
+
+  /// Título da página ao criar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova Disciplina'**
+  String get disciplineNewTitle;
+
+  /// Subtítulo da página ao editar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualize as informações da matéria'**
+  String get disciplineEditSubtitle;
+
+  /// Subtítulo da página ao criar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Preencha as informações da matéria'**
+  String get disciplineNewSubtitle;
+
+  /// Título do diálogo para adicionar horário semanal
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar Horário'**
+  String get disciplineAddScheduleTitle;
+
+  /// Placeholder do campo de horário semanal
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Terça: 14:00 - 16:30'**
+  String get disciplineAddScheduleHint;
+
+  /// Ação cancelar em diálogos de disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get disciplineCancelAction;
+
+  /// Ação adicionar em diálogos de disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar'**
+  String get disciplineAddAction;
+
+  /// Título do diálogo de sucesso ao atualizar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplina Atualizada'**
+  String get disciplineUpdatedDialogTitle;
+
+  /// Título do diálogo de sucesso ao salvar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplina Salva'**
+  String get disciplineSavedDialogTitle;
+
+  /// Mensagem de sucesso ao atualizar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplina atualizada com sucesso!'**
+  String get disciplineUpdatedDialogMessage;
+
+  /// Mensagem de sucesso ao salvar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplina salva com sucesso!'**
+  String get disciplineSavedDialogMessage;
+
+  /// Título do diálogo de sucesso ao excluir disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplina Excluída'**
+  String get disciplineDeletedDialogTitle;
+
+  /// Mensagem de sucesso ao excluir disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplina excluída com sucesso!'**
+  String get disciplineDeletedDialogMessage;
+
+  /// Título da seção de identificação básica da disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Identificação Básica'**
+  String get disciplineSectionBasicInfo;
+
+  /// Rótulo do campo nome da disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da Disciplina'**
+  String get disciplineNameLabel;
+
+  /// Placeholder do campo nome da disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Cálculo Diferencial e Integral I'**
+  String get disciplineNameHint;
+
+  /// Rótulo do campo código ou sigla da disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Código / Sigla'**
+  String get disciplineCodeLabel;
+
+  /// Placeholder do campo código da disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: MAT011'**
+  String get disciplineCodeHint;
+
+  /// Título da seção de informações acadêmicas
+  ///
+  /// In pt, this message translates to:
+  /// **'Informações Acadêmicas'**
+  String get disciplineSectionAcademicInfo;
+
+  /// Rótulo do campo período ou semestre
+  ///
+  /// In pt, this message translates to:
+  /// **'Período / Semestre'**
+  String get disciplineSemesterLabel;
+
+  /// Placeholder do campo período ou semestre
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 2024.2 ou 1º Semestre'**
+  String get disciplineSemesterHint;
+
+  /// Rótulo do campo sala/bloco/turma
+  ///
+  /// In pt, this message translates to:
+  /// **'Sala / Bloco / Turma'**
+  String get disciplineRoomLabel;
+
+  /// Placeholder do campo sala/bloco/turma
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Sala 304 - Bloco B'**
+  String get disciplineRoomHint;
+
+  /// Rótulo do campo nome do docente
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do Docente / Professor'**
+  String get disciplineProfessorLabel;
+
+  /// Placeholder do campo nome do docente
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Prof. Roberto Guimarães'**
+  String get disciplineProfessorHint;
+
+  /// Título da seção de carga horária e presença
+  ///
+  /// In pt, this message translates to:
+  /// **'Carga Horária & Presença'**
+  String get disciplineSectionWorkload;
+
+  /// Rótulo do campo carga horária total
+  ///
+  /// In pt, this message translates to:
+  /// **'Carga Total'**
+  String get disciplineWorkloadLabel;
+
+  /// Placeholder do campo carga horária total
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 60h'**
+  String get disciplineWorkloadHint;
+
+  /// Rótulo do campo limite de faltas
+  ///
+  /// In pt, this message translates to:
+  /// **'Limite de Faltas'**
+  String get disciplineAbsenceLimitLabel;
+
+  /// Placeholder do campo limite de faltas
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 15 faltas ou 25%'**
+  String get disciplineAbsenceLimitHint;
+
+  /// Rótulo dos horários semanais das aulas
+  ///
+  /// In pt, this message translates to:
+  /// **'Horários Semanais das Aulas'**
+  String get disciplineScheduleTimesLabel;
+
+  /// Indicação de campo opcional
+  ///
+  /// In pt, this message translates to:
+  /// **'Opcional'**
+  String get disciplineOptionalTag;
+
+  /// Descrição dos horários semanais das aulas
+  ///
+  /// In pt, this message translates to:
+  /// **'Configure os dias de encontro para receber lembretes automáticos'**
+  String get disciplineScheduleTimesHint;
+
+  /// Botão chip para adicionar horário semanal
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar horário'**
+  String get disciplineAddScheduleChip;
+
+  /// Título da seção de critérios de avaliação enviados ao servidor
+  ///
+  /// In pt, this message translates to:
+  /// **'Critérios de Avaliação'**
+  String get disciplineSectionApprovalRules;
+
+  /// Rótulo do campo média mínima
+  ///
+  /// In pt, this message translates to:
+  /// **'Média Mínima para Aprovação'**
+  String get disciplineMinimumGradeLabel;
+
+  /// Placeholder do campo média mínima
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 7.0'**
+  String get disciplineMinimumGradeHint;
+
+  /// Rótulo da seleção de sistema de avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Sistema de Avaliação'**
+  String get disciplineGradingSystemLabel;
+
+  /// Título da opção média simples
+  ///
+  /// In pt, this message translates to:
+  /// **'Média Simples'**
+  String get disciplineGradingSystemArithmeticTitle;
+
+  /// Descrição da opção média simples
+  ///
+  /// In pt, this message translates to:
+  /// **'Soma dividida pelo total'**
+  String get disciplineGradingSystemArithmeticSubtitle;
+
+  /// Título da opção média ponderada
+  ///
+  /// In pt, this message translates to:
+  /// **'Ponderada'**
+  String get disciplineGradingSystemWeightedTitle;
+
+  /// Descrição da opção média ponderada
+  ///
+  /// In pt, this message translates to:
+  /// **'Pesos atribuídos a cada prova'**
+  String get disciplineGradingSystemWeightedSubtitle;
+
+  /// Título da opção pontos cumulativos
+  ///
+  /// In pt, this message translates to:
+  /// **'Cumulativa'**
+  String get disciplineGradingSystemPointsTitle;
+
+  /// Descrição da opção pontos cumulativos
+  ///
+  /// In pt, this message translates to:
+  /// **'Acúmulo de pontos corridos'**
+  String get disciplineGradingSystemPointsSubtitle;
+
+  /// Título da seção de avaliações e notas
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliações & Notas'**
+  String get disciplineSectionEvaluations;
+
+  /// Subtítulo da seção de avaliações e notas
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicione as provas, trabalhos e notas do semestre'**
+  String get disciplineSectionEvaluationsSubtitle;
+
+  /// Título quando não há avaliações na disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma avaliação cadastrada ainda'**
+  String get disciplineEvaluationsEmptyTitle;
+
+  /// Subtítulo quando não há avaliações na disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Você poderá adicionar provas parciais, trabalhos, seminários e pesos a qualquer momento do semestre.'**
+  String get disciplineEvaluationsEmptySubtitle;
+
+  /// Botão para adicionar a primeira avaliação
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar Primeira Avaliação'**
+  String get disciplineAddFirstEvaluationAction;
+
+  /// Texto do botão excluir disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get disciplineDeleteAction;
+
+  /// Tooltip do botão excluir disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir disciplina'**
+  String get disciplineDeleteTooltip;
+
+  /// Texto do botão salvar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get disciplineSaveAction;
+
+  /// Tooltip do botão salvar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar disciplina'**
+  String get disciplineSaveTooltip;
+
+  /// Título do diálogo de confirmação ao atualizar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizar Disciplina'**
+  String get disciplineConfirmUpdateTitle;
+
+  /// Título do diálogo de confirmação ao salvar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Disciplina'**
+  String get disciplineConfirmSaveTitle;
+
+  /// Mensagem de confirmação ao atualizar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Deseja salvar as alterações desta disciplina?'**
+  String get disciplineConfirmUpdateMessage;
+
+  /// Mensagem de confirmação ao salvar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Deseja salvar esta nova disciplina?'**
+  String get disciplineConfirmSaveMessage;
+
+  /// Botão confirmar atualização de disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizar'**
+  String get disciplineUpdateAction;
+
+  /// Botão OK em diálogos de disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'OK'**
+  String get disciplineOkAction;
+
+  /// Título do diálogo de confirmação de exclusão
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir Disciplina'**
+  String get disciplineConfirmDeleteTitle;
+
+  /// Mensagem do diálogo de confirmação de exclusão
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir esta disciplina?'**
+  String get disciplineConfirmDeleteMessage;
+
+  /// Erro quando não há usuário autenticado em disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Sessão expirada. Faça login novamente.'**
+  String get disciplinesErrorUnauthenticated;
+
+  /// Erro ao carregar disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar as disciplinas.'**
+  String get disciplinesErrorLoadFailed;
+
+  /// Erro ao salvar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao salvar disciplina.'**
+  String get disciplinesErrorSaveFailed;
+
+  /// Erro ao atualizar disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao atualizar disciplina.'**
+  String get disciplinesErrorUpdateFailed;
+
+  /// Erro ao excluir disciplina
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao excluir disciplina.'**
+  String get disciplinesErrorDeleteFailed;
+
+  /// Erro desconhecido em disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Ocorreu um erro inesperado nas disciplinas.'**
+  String get disciplinesErrorUnknown;
 }
 
 class _AppLocalizationsDelegate

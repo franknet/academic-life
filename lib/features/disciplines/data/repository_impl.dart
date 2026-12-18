@@ -2,6 +2,7 @@ import 'package:academic_life/features/disciplines/data/datasources/disciplines_
 import 'package:academic_life/features/disciplines/data/datasources/disciplines_database.dart';
 import 'package:academic_life/features/disciplines/data/models/discipline_model.dart';
 import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
+import 'package:academic_life/features/disciplines/domain/entities/disciplines_summary_entity.dart';
 import 'package:academic_life/features/disciplines/domain/repository.dart';
 
 class DisciplineRepositoryImpl implements DisciplinesRepository {
@@ -22,6 +23,13 @@ class DisciplineRepositoryImpl implements DisciplinesRepository {
   Stream<List<DisciplineEntity>> getDisciplines() {
     return disciplinesDatabase.getDisciplines().map(
       (m) => m.map((model) => model.toEntity()).toList(),
+    );
+  }
+
+  @override
+  Stream<DisciplinesSummaryEntity?> watchSummary() {
+    return disciplinesDatabase.watchSummary().map(
+      (model) => model?.toEntity(),
     );
   }
 

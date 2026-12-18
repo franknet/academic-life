@@ -56,14 +56,6 @@ class DisciplineRoomChangeEvent extends DisciplineEvent {
   List<Object?> get props => [text];
 }
 
-class DisciplineColorChangeEvent extends DisciplineEvent {
-  final String color;
-  const DisciplineColorChangeEvent({required this.color});
-
-  @override
-  List<Object?> get props => [color];
-}
-
 class DisciplineWorkloadChangeEvent extends DisciplineEvent {
   final String text;
   const DisciplineWorkloadChangeEvent({required this.text});
@@ -81,11 +73,11 @@ class DisciplineAbsenceLimitChangeEvent extends DisciplineEvent {
 }
 
 class DisciplineMinimumGradeChangeEvent extends DisciplineEvent {
-  final double grade;
-  const DisciplineMinimumGradeChangeEvent({required this.grade});
+  final String text;
+  const DisciplineMinimumGradeChangeEvent({required this.text});
 
   @override
-  List<Object?> get props => [grade];
+  List<Object?> get props => [text];
 }
 
 class DisciplineGradingSystemChangeEvent extends DisciplineEvent {
@@ -113,8 +105,8 @@ class DisciplineRemoveScheduleTimeEvent extends DisciplineEvent {
 }
 
 class DisciplineAddGradeEvent extends DisciplineEvent {
-  final GradeEntity? grade;
-  const DisciplineAddGradeEvent({this.grade});
+  final GradeEntity grade;
+  const DisciplineAddGradeEvent({required this.grade});
 
   @override
   List<Object?> get props => [grade];
@@ -122,23 +114,12 @@ class DisciplineAddGradeEvent extends DisciplineEvent {
 
 class DisciplineGradeEditEvent extends DisciplineEvent {
   final int index;
-  final String? label;
-  final String? grade;
-  final String? weight;
-  final String? type;
-  final String? date;
+  final GradeEntity grade;
 
-  const DisciplineGradeEditEvent({
-    required this.index,
-    this.label,
-    this.grade,
-    this.weight,
-    this.type,
-    this.date,
-  });
+  const DisciplineGradeEditEvent({required this.index, required this.grade});
 
   @override
-  List<Object?> get props => [index, label, grade, weight, type, date];
+  List<Object?> get props => [index, grade];
 }
 
 class DisciplineGradeDeleteEvent extends DisciplineEvent {
@@ -155,4 +136,8 @@ class DisciplineSaveEvent extends DisciplineEvent {
 
 class DisciplineDeleteEvent extends DisciplineEvent {
   const DisciplineDeleteEvent();
+}
+
+class DisciplineFeedbackClearedEvent extends DisciplineEvent {
+  const DisciplineFeedbackClearedEvent();
 }

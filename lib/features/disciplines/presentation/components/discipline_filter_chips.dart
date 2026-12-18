@@ -1,77 +1,77 @@
+import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/core/utils/server_color_parser.dart';
+import 'package:academic_life/features/disciplines/domain/entities/disciplines_summary_entity.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
 class DisciplineFilterChips extends StatelessWidget {
   final String activeFilter;
-  final int totalCount;
-  final int attentionCount;
-  final int approvedCount;
-  final int inProgressCount;
+  final List<DisciplineFilterOptionEntity> serverFilters;
   final ValueChanged<String> onFilterSelected;
 
   const DisciplineFilterChips({
     super.key,
     required this.activeFilter,
-    required this.totalCount,
-    required this.attentionCount,
-    required this.approvedCount,
-    required this.inProgressCount,
+    required this.serverFilters,
     required this.onFilterSelected,
   });
 
+  List<DisciplineFilterOptionEntity> _resolveFilters(AppLocalizations l10n) {
+    if (serverFilters.isNotEmpty) return serverFilters;
+    return [
+      DisciplineFilterOptionEntity(key: 'all', label: l10n.disciplinesFilterAll),
+      DisciplineFilterOptionEntity(
+        key: 'attention',
+        label: l10n.disciplinesFilterAttention,
+      ),
+      DisciplineFilterOptionEntity(
+        key: 'approved',
+        label: l10n.disciplinesFilterApproved,
+      ),
+      DisciplineFilterOptionEntity(
+        key: 'inProgress',
+        label: l10n.disciplinesFilterInProgress,
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final filters = _resolveFilters(l10n);
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
-        children: [
-          _buildChip(
+        children: filters.asMap().entries.map((entry) {
+          final isLast = entry.key == filters.length - 1;
+          final option = entry.value;
+          return _buildChip(
             context,
-            filterKey: 'all',
-            label: 'Todas ($totalCount)',
-            isSelected: activeFilter == 'all',
-          ),
-          const SizedBox(width: 8.0),
-          _buildChip(
-            context,
-            filterKey: 'atencao',
-            label: 'Em atenção ($attentionCount)',
-            isSelected: activeFilter == 'atencao',
-            dotColor: const Color(0xFFF59E0B),
-            textColor: const Color(0xFFB45309),
-          ),
-          const SizedBox(width: 8.0),
-          _buildChip(
-            context,
-            filterKey: 'aprovadas',
-            label: 'Aprovadas ($approvedCount)',
-            isSelected: activeFilter == 'aprovadas',
-            dotColor: const Color(0xFF10B981),
-            textColor: const Color(0xFF15803D),
-          ),
-          const SizedBox(width: 8.0),
-          _buildChip(
-            context,
-            filterKey: 'andamento',
-            label: 'Em andamento ($inProgressCount)',
-            isSelected: activeFilter == 'andamento',
-            dotColor: const Color(0xFF6366F1),
-            textColor: const Color(0xFF4338CA),
-          ),
-        ],
+            option: option,
+            isSelected: activeFilter == option.key,
+          ).withPadding(EdgeInsets.only(right: isLast ? 0.0 : 8.0));
+        }).toList(),
       ),
     );
   }
 
   Widget _buildChip(
     BuildContext context, {
-    required String filterKey,
-    required String label,
+    required DisciplineFilterOptionEntity option,
     required bool isSelected,
-    Color? dotColor,
-    Color? textColor,
   }) {
-    final theme = Theme.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
+    final dotColor = parseServerHexColor(option.dotColorHex);
+    final borderColor =
+        parseServerHexColor(option.borderColorHex) ??
+        colorScheme.outlineVariant.withValues(alpha: 0.6);
+    final textColor =
+        parseServerHexColor(option.textColorHex) ?? colorScheme.onSurface;
+    final label = option.count != null
+        ? '${option.label} (${option.count})'
+        : option.label;
 
     if (isSelected) {
       return FilledButton(
@@ -83,7 +83,7 @@ class DisciplineFilterChips extends StatelessWidget {
             borderRadius: BorderRadius.circular(20.0),
           ),
         ),
-        onPressed: () => onFilterSelected(filterKey),
+        onPressed: () => onFilterSelected(option.key),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -92,7 +92,7 @@ class DisciplineFilterChips extends StatelessWidget {
                 width: 8.0,
                 height: 8.0,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: colorScheme.onPrimary,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -109,15 +109,13 @@ class DisciplineFilterChips extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
         minimumSize: Size.zero,
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        backgroundColor: theme.colorScheme.surface,
-        side: BorderSide(
-          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
-        ),
+        backgroundColor: colorScheme.surface,
+        side: BorderSide(color: borderColor),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20.0),
         ),
       ),
-      onPressed: () => onFilterSelected(filterKey),
+      onPressed: () => onFilterSelected(option.key),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -135,7 +133,7 @@ class DisciplineFilterChips extends StatelessWidget {
           Text(
             label,
             style: AppTextStyle.normal12.copyWith(
-              color: textColor ?? theme.colorScheme.onSurface,
+              color: textColor,
               fontWeight: FontWeight.w600,
             ),
           ),

@@ -5,9 +5,9 @@ import 'package:academic_life/features/disciplines/presentation/bloc/discipline/
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_event.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_selectors.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_state.dart';
-import 'package:academic_life/features/disciplines/presentation/components/discipline_color_selector.dart';
 import 'package:academic_life/features/disciplines/presentation/components/discipline_grade_item.dart';
 import 'package:academic_life/features/disciplines/presentation/components/new_grade_bottom_sheet.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,8 +32,20 @@ class _DisciplinePageState extends State<DisciplinePage> {
     _bloc.add(const DisciplineFetchEvent());
   }
 
-  void _openAddGradeSheet(BuildContext context, {GradeEntity? grade}) {
+  void _openGradeSheet(
+    BuildContext context, {
+    GradeEntity? grade,
+    int? editIndex,
+  }) {
     final screenWidth = MediaQuery.sizeOf(context).width;
+
+    void handleSave(GradeEntity saved) {
+      if (editIndex != null) {
+        _bloc.add(DisciplineGradeEditEvent(index: editIndex, grade: saved));
+      } else {
+        _bloc.add(DisciplineAddGradeEvent(grade: saved));
+      }
+    }
 
     if (screenWidth >= 700) {
       showDialog(
@@ -46,9 +58,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
             constraints: const BoxConstraints(maxWidth: 500),
             child: NewGradeBottomSheet(
               initialGrade: grade,
-              onSave: (newGrade) {
-                _bloc.add(DisciplineAddGradeEvent(grade: newGrade));
-              },
+              onSave: handleSave,
             ),
           ),
         ),
@@ -60,53 +70,50 @@ class _DisciplinePageState extends State<DisciplinePage> {
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.0)),
         ),
-        builder: (sheetContext) => NewGradeBottomSheet(
-          initialGrade: grade,
-          onSave: (newGrade) {
-            _bloc.add(DisciplineAddGradeEvent(grade: newGrade));
-          },
-        ),
+        builder: (sheetContext) =>
+            NewGradeBottomSheet(initialGrade: grade, onSave: handleSave),
       );
     }
   }
 
   void _showAddScheduleDialog(BuildContext context) {
-    final controller = TextEditingController(text: 'Quarta: 19:00 - 21:40');
+    final l10n = AppLocalizations.of(context);
+    final controller = TextEditingController();
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Adicionar Horário', style: AppTextStyle.bold16),
+        title: Text(l10n.disciplineAddScheduleTitle, style: AppTextStyle.bold16),
         content: TextField(
           controller: controller,
-          decoration: const InputDecoration(
-            hintText: 'Ex: Terça: 14:00 - 16:30',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            hintText: l10n.disciplineAddScheduleHint,
+            border: const OutlineInputBorder(),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancelar'),
+            child: Text(l10n.disciplineCancelAction),
           ),
           FilledButton(
             onPressed: () {
-              if (controller.text.trim().isNotEmpty) {
-                _bloc.add(
-                  DisciplineAddScheduleTimeEvent(time: controller.text.trim()),
-                );
+              final value = controller.text.trim();
+              if (value.isNotEmpty) {
+                _bloc.add(DisciplineAddScheduleTimeEvent(time: value));
               }
               Navigator.of(ctx).pop();
             },
-            child: const Text('Adicionar'),
+            child: Text(l10n.disciplineAddAction),
           ),
         ],
       ),
-    );
+    ).whenComplete(controller.dispose);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final screenWidth = MediaQuery.sizeOf(context).width;
     final isCompact = screenWidth < 600;
     final isTabletCockpit = screenWidth >= 900;
@@ -125,13 +132,15 @@ class _DisciplinePageState extends State<DisciplinePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                isEditing ? 'Editar Disciplina' : 'Nova Disciplina',
+                isEditing
+                    ? l10n.disciplineEditTitle
+                    : l10n.disciplineNewTitle,
                 style: AppTextStyle.bold20,
               ),
               Text(
                 isEditing
-                    ? 'Atualize as informações da matéria'
-                    : 'Preencha as informações da matéria',
+                    ? l10n.disciplineEditSubtitle
+                    : l10n.disciplineNewSubtitle,
                 style: AppTextStyle.normal12.copyWith(
                   color: theme.colorScheme.outline,
                 ),
@@ -162,7 +171,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                   ),
                   const SizedBox(width: 6.0),
                   Text(
-                    '2024.2 - Semestre Vigente',
+                    l10n.disciplinesCurrentSemester,
                     style: AppTextStyle.bold12.copyWith(
                       color: theme.colorScheme.onSurface,
                     ),
@@ -173,10 +182,13 @@ class _DisciplinePageState extends State<DisciplinePage> {
           IconButton(icon: const Icon(Icons.help_outline), onPressed: () {}),
           if (!isCompact) ...[
             if (isEditing)
-              _buildDeleteButton(context)
-                  .withPadding(const EdgeInsets.only(right: 8.0)),
-            _buildSaveButton(context, isEditing: isEditing)
-                .withPadding(const EdgeInsets.only(right: 16.0)),
+              _buildDeleteButton(
+                context,
+              ).withPadding(const EdgeInsets.only(right: 8.0)),
+            _buildSaveButton(
+              context,
+              isEditing: isEditing,
+            ).withPadding(const EdgeInsets.only(right: 16.0)),
           ],
         ],
       ),
@@ -184,25 +196,43 @@ class _DisciplinePageState extends State<DisciplinePage> {
           ? _buildCompactBottomBar(context, isEditing: isEditing)
           : null,
       body: BlocListener<DisciplineBloc, DisciplinePageState>(
+        listenWhen: (previous, current) =>
+            previous.status != current.status ||
+            previous.error != current.error ||
+            previous.errorMessage != current.errorMessage,
         listener: (context, state) {
           if (state.status == DisciplinePageStatus.success) {
             _showResultDialog(
               context,
-              title: isEditing ? 'Disciplina Atualizada' : 'Disciplina Salva',
+              title: isEditing
+                  ? l10n.disciplineUpdatedDialogTitle
+                  : l10n.disciplineSavedDialogTitle,
               message: isEditing
-                  ? 'Disciplina atualizada com sucesso!'
-                  : 'Disciplina salva com sucesso!',
+                  ? l10n.disciplineUpdatedDialogMessage
+                  : l10n.disciplineSavedDialogMessage,
             );
           } else if (state.status == DisciplinePageStatus.deleted) {
             _showResultDialog(
               context,
-              title: 'Disciplina Excluída',
-              message: 'Disciplina excluída com sucesso!',
+              title: l10n.disciplineDeletedDialogTitle,
+              message: l10n.disciplineDeletedDialogMessage,
             );
           } else if (state.status == DisciplinePageStatus.error) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Erro ao salvar disciplina')),
-            );
+            final errorText =
+                (state.errorMessage != null && state.errorMessage!.isNotEmpty)
+                ? state.errorMessage!
+                : (state.error?.localize(l10n) ??
+                      l10n.disciplinesErrorSaveFailed);
+
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(
+                  content: Text(errorText),
+                  backgroundColor: theme.colorScheme.error,
+                ),
+              );
+            _bloc.add(const DisciplineFeedbackClearedEvent());
           }
         },
         child: SingleChildScrollView(
@@ -224,7 +254,6 @@ class _DisciplinePageState extends State<DisciplinePage> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Left Column (Sections 1-4)
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -237,10 +266,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
             _buildSectionApprovalRules(context),
           ],
         ).expanded(flex: 7),
-
         const SizedBox(width: 24.0),
-
-        // Right Column (Avaliações & Notas Cockpit Panel)
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [_buildSectionEvaluations(context)],
@@ -269,6 +295,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
 
   Widget _buildSectionBasicInfo(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Card(
       elevation: 0.5,
@@ -285,11 +312,11 @@ class _DisciplinePageState extends State<DisciplinePage> {
           children: [
             _buildSectionHeader(
               icon: Icons.edit_note,
-              title: 'Identificação Básica',
+              title: l10n.disciplineSectionBasicInfo,
             ),
             const SizedBox(height: 16.0),
             Text(
-              'Nome da Disciplina *',
+              l10n.disciplineNameLabel,
               style: AppTextStyle.bold12.copyWith(
                 color: theme.colorScheme.onSurface,
               ),
@@ -301,7 +328,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                 initialValue: name,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.menu_book),
-                  hintText: 'Ex: Cálculo Diferencial e Integral I',
+                  hintText: l10n.disciplineNameHint,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.0),
                   ),
@@ -312,7 +339,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
             ),
             const SizedBox(height: 14.0),
             Text(
-              'Código / Sigla',
+              l10n.disciplineCodeLabel,
               style: AppTextStyle.bold12.copyWith(
                 color: theme.colorScheme.onSurface,
               ),
@@ -325,36 +352,13 @@ class _DisciplinePageState extends State<DisciplinePage> {
                 textCapitalization: TextCapitalization.characters,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.tag),
-                  hintText: 'Ex: MAT011',
+                  hintText: l10n.disciplineCodeHint,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.0),
                   ),
                 ),
                 onChanged: (val) =>
                     _bloc.add(DisciplineCodeChangeEvent(text: val)),
-              ),
-            ),
-            const SizedBox(height: 14.0),
-            Text(
-              'Cor de Identificação',
-              style: AppTextStyle.bold12.copyWith(
-                color: theme.colorScheme.onSurface,
-              ),
-            ),
-            const SizedBox(height: 2.0),
-            Text(
-              'Usada para destacar eventos, notas e tarefas na sua grade',
-              style: AppTextStyle.normal12.copyWith(
-                color: theme.colorScheme.outline,
-              ),
-            ),
-            const SizedBox(height: 10.0),
-            DisciplineBlocColorSelector(
-              selector: (state) => state.color,
-              builder: (context, color) => DisciplineColorSelector(
-                selectedColor: color,
-                onColorSelected: (c) =>
-                    _bloc.add(DisciplineColorChangeEvent(color: c)),
               ),
             ),
           ],
@@ -365,6 +369,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
 
   Widget _buildSectionAcademicInfo(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Card(
       elevation: 0.5,
@@ -381,7 +386,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
           children: [
             _buildSectionHeader(
               icon: Icons.account_balance,
-              title: 'Informações Acadêmicas',
+              title: l10n.disciplineSectionAcademicInfo,
             ),
             const SizedBox(height: 16.0),
             Row(
@@ -390,7 +395,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Período / Semestre',
+                      l10n.disciplineSemesterLabel,
                       style: AppTextStyle.bold12.copyWith(
                         color: theme.colorScheme.onSurface,
                       ),
@@ -402,7 +407,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                         initialValue: sem,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(Icons.date_range),
-                          hintText: 'Ex: 2024.2 ou 1º Semestre',
+                          hintText: l10n.disciplineSemesterHint,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12.0),
                           ),
@@ -418,7 +423,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Sala / Bloco / Turma',
+                      l10n.disciplineRoomLabel,
                       style: AppTextStyle.bold12.copyWith(
                         color: theme.colorScheme.onSurface,
                       ),
@@ -430,7 +435,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                         initialValue: room,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(Icons.meeting_room),
-                          hintText: 'Ex: Sala 304 - Bloco B',
+                          hintText: l10n.disciplineRoomHint,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12.0),
                           ),
@@ -445,7 +450,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
             ),
             const SizedBox(height: 14.0),
             Text(
-              'Nome do Docente / Professor',
+              l10n.disciplineProfessorLabel,
               style: AppTextStyle.bold12.copyWith(
                 color: theme.colorScheme.onSurface,
               ),
@@ -457,7 +462,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                 initialValue: teacher,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.person),
-                  hintText: 'Ex: Prof. Roberto Guimarães',
+                  hintText: l10n.disciplineProfessorHint,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.0),
                   ),
@@ -474,6 +479,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
 
   Widget _buildSectionWorkload(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Card(
       elevation: 0.5,
@@ -490,7 +496,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
           children: [
             _buildSectionHeader(
               icon: Icons.schedule,
-              title: 'Carga Horária & Presença',
+              title: l10n.disciplineSectionWorkload,
             ),
             const SizedBox(height: 16.0),
             Row(
@@ -499,7 +505,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Carga Total',
+                      l10n.disciplineWorkloadLabel,
                       style: AppTextStyle.bold12.copyWith(
                         color: theme.colorScheme.onSurface,
                       ),
@@ -511,7 +517,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                         initialValue: workload,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(Icons.timer_outlined),
-                          hintText: 'Ex: 60h',
+                          hintText: l10n.disciplineWorkloadHint,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12.0),
                           ),
@@ -527,7 +533,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Limite de Faltas',
+                      l10n.disciplineAbsenceLimitLabel,
                       style: AppTextStyle.bold12.copyWith(
                         color: theme.colorScheme.onSurface,
                       ),
@@ -539,7 +545,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                         initialValue: limit,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(Icons.event_busy),
-                          hintText: 'Ex: 15 faltas ou 25%',
+                          hintText: l10n.disciplineAbsenceLimitHint,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12.0),
                           ),
@@ -558,13 +564,13 @@ class _DisciplinePageState extends State<DisciplinePage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Horários Semanais das Aulas',
+                  l10n.disciplineScheduleTimesLabel,
                   style: AppTextStyle.bold12.copyWith(
                     color: theme.colorScheme.onSurface,
                   ),
                 ),
                 Text(
-                  'Opcional',
+                  l10n.disciplineOptionalTag,
                   style: AppTextStyle.bold12.copyWith(
                     color: theme.colorScheme.primary,
                   ),
@@ -573,7 +579,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
             ),
             const SizedBox(height: 2.0),
             Text(
-              'Configure os dias de encontro para receber lembretes automáticos',
+              l10n.disciplineScheduleTimesHint,
               style: AppTextStyle.normal12.copyWith(
                 color: theme.colorScheme.outline,
               ),
@@ -601,8 +607,8 @@ class _DisciplinePageState extends State<DisciplinePage> {
                   }),
                   ActionChip(
                     avatar: const Icon(Icons.add, size: 16.0),
-                    label: const Text(
-                      'Adicionar horário',
+                    label: Text(
+                      l10n.disciplineAddScheduleChip,
                       style: AppTextStyle.normal12,
                     ),
                     onPressed: () => _showAddScheduleDialog(context),
@@ -618,6 +624,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
 
   Widget _buildSectionApprovalRules(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Card(
       elevation: 0.5,
@@ -634,18 +641,18 @@ class _DisciplinePageState extends State<DisciplinePage> {
           children: [
             _buildSectionHeader(
               icon: Icons.calculate_outlined,
-              title: 'Regras de Aprovação',
+              title: l10n.disciplineSectionApprovalRules,
             ),
             const SizedBox(height: 16.0),
             Text(
-              'Média Mínima para Aprovação',
+              l10n.disciplineMinimumGradeLabel,
               style: AppTextStyle.bold12.copyWith(
                 color: theme.colorScheme.onSurface,
               ),
             ),
             const SizedBox(height: 6.0),
             DisciplineBlocTextSelector(
-              selector: (state) => state.minimumGrade.toString(),
+              selector: (state) => state.minimumGrade,
               builder: (context, minGrade) => TextFormField(
                 initialValue: minGrade,
                 keyboardType: const TextInputType.numberWithOptions(
@@ -653,20 +660,18 @@ class _DisciplinePageState extends State<DisciplinePage> {
                 ),
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.star_outline),
-                  hintText: 'Ex: 7.0',
+                  hintText: l10n.disciplineMinimumGradeHint,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.0),
                   ),
                 ),
-                onChanged: (val) {
-                  final grade = double.tryParse(val) ?? 7.0;
-                  _bloc.add(DisciplineMinimumGradeChangeEvent(grade: grade));
-                },
+                onChanged: (val) =>
+                    _bloc.add(DisciplineMinimumGradeChangeEvent(text: val)),
               ),
             ),
             const SizedBox(height: 14.0),
             Text(
-              'Sistema de Avaliação',
+              l10n.disciplineGradingSystemLabel,
               style: AppTextStyle.bold12.copyWith(
                 color: theme.colorScheme.onSurface,
               ),
@@ -678,25 +683,25 @@ class _DisciplinePageState extends State<DisciplinePage> {
                 children: [
                   _buildSystemOption(
                     context,
-                    key: 'arithmetic',
-                    title: 'Média Simples',
-                    subtitle: 'Soma dividida pelo total',
+                    systemKey: 'arithmetic',
+                    title: l10n.disciplineGradingSystemArithmeticTitle,
+                    subtitle: l10n.disciplineGradingSystemArithmeticSubtitle,
                     isSelected: system == 'arithmetic',
                   ).expanded(),
                   const SizedBox(width: 8.0),
                   _buildSystemOption(
                     context,
-                    key: 'weighted',
-                    title: 'Ponderada',
-                    subtitle: 'Pesos atribuídos a cada prova',
+                    systemKey: 'weighted',
+                    title: l10n.disciplineGradingSystemWeightedTitle,
+                    subtitle: l10n.disciplineGradingSystemWeightedSubtitle,
                     isSelected: system == 'weighted',
                   ).expanded(),
                   const SizedBox(width: 8.0),
                   _buildSystemOption(
                     context,
-                    key: 'points',
-                    title: 'Cumulativa',
-                    subtitle: 'Acúmulo de pontos corridos',
+                    systemKey: 'points',
+                    title: l10n.disciplineGradingSystemPointsTitle,
+                    subtitle: l10n.disciplineGradingSystemPointsSubtitle,
                     isSelected: system == 'points',
                   ).expanded(),
                 ],
@@ -710,7 +715,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
 
   Widget _buildSystemOption(
     BuildContext context, {
-    required String key,
+    required String systemKey,
     required String title,
     required String subtitle,
     required bool isSelected,
@@ -719,7 +724,8 @@ class _DisciplinePageState extends State<DisciplinePage> {
 
     return InkWell(
       borderRadius: BorderRadius.circular(12.0),
-      onTap: () => _bloc.add(DisciplineGradingSystemChangeEvent(system: key)),
+      onTap: () =>
+          _bloc.add(DisciplineGradingSystemChangeEvent(system: systemKey)),
       child: Container(
         padding: const EdgeInsets.all(10.0),
         decoration: BoxDecoration(
@@ -763,6 +769,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
 
   Widget _buildSectionEvaluations(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Card(
       elevation: 0.5,
@@ -784,14 +791,14 @@ class _DisciplinePageState extends State<DisciplinePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Avaliações & Notas',
+                      l10n.disciplineSectionEvaluations,
                       style: AppTextStyle.bold16.copyWith(
                         color: theme.colorScheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 2.0),
                     Text(
-                      'Adicione as provas, trabalhos e notas do semestre',
+                      l10n.disciplineSectionEvaluationsSubtitle,
                       style: AppTextStyle.normal12.copyWith(
                         color: theme.colorScheme.outline,
                       ),
@@ -811,7 +818,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
                       color: theme.colorScheme.primary,
                     ),
                   ),
-                  onPressed: () => _openAddGradeSheet(context),
+                  onPressed: () => _openGradeSheet(context),
                 ),
               ],
             ),
@@ -830,7 +837,6 @@ class _DisciplinePageState extends State<DisciplinePage> {
                         color: theme.colorScheme.outlineVariant.withValues(
                           alpha: 0.4,
                         ),
-                        style: BorderStyle.solid,
                       ),
                     ),
                     child: Column(
@@ -851,14 +857,14 @@ class _DisciplinePageState extends State<DisciplinePage> {
                         ),
                         const SizedBox(height: 12.0),
                         Text(
-                          'Nenhuma avaliação cadastrada ainda',
+                          l10n.disciplineEvaluationsEmptyTitle,
                           style: AppTextStyle.bold14.copyWith(
                             color: theme.colorScheme.onSurface,
                           ),
                         ),
                         const SizedBox(height: 4.0),
                         Text(
-                          'Você poderá adicionar provas parciais, trabalhos, seminários e pesos a qualquer momento do semestre.',
+                          l10n.disciplineEvaluationsEmptySubtitle,
                           style: AppTextStyle.normal12.copyWith(
                             color: theme.colorScheme.outline,
                           ),
@@ -871,10 +877,10 @@ class _DisciplinePageState extends State<DisciplinePage> {
                               borderRadius: BorderRadius.circular(12.0),
                             ),
                           ),
-                          onPressed: () => _openAddGradeSheet(context),
+                          onPressed: () => _openGradeSheet(context),
                           icon: const Icon(Icons.add, size: 18.0),
-                          label: const Text(
-                            'Adicionar Primeira Avaliação',
+                          label: Text(
+                            l10n.disciplineAddFirstEvaluationAction,
                             style: AppTextStyle.bold12,
                           ),
                         ),
@@ -893,6 +899,11 @@ class _DisciplinePageState extends State<DisciplinePage> {
                     final grade = grades[index];
                     return DisciplineGradeItem(
                       grade: grade,
+                      onTap: () => _openGradeSheet(
+                        context,
+                        grade: grade,
+                        editIndex: index,
+                      ),
                       onDelete: () => _bloc.add(
                         DisciplineGradeDeleteEvent(code: grade.code),
                       ),
@@ -926,6 +937,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
 
   Widget _buildDeleteButton(BuildContext context, {bool isCompact = false}) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     return BlocSelector<DisciplineBloc, DisciplinePageState, bool>(
       selector: (state) => state.status == DisciplinePageStatus.loading,
       builder: (context, isLoading) {
@@ -945,7 +957,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
             ),
             onPressed: onPressed,
             icon: const Icon(Icons.delete_outline, size: 20.0),
-            label: const Text('Excluir', style: AppTextStyle.bold14),
+            label: Text(l10n.disciplineDeleteAction, style: AppTextStyle.bold14),
           );
         }
 
@@ -960,7 +972,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
             ),
           ),
           icon: const Icon(Icons.delete_outline, size: 20.0),
-          tooltip: 'Excluir disciplina',
+          tooltip: l10n.disciplineDeleteTooltip,
           onPressed: onPressed,
         );
       },
@@ -973,6 +985,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
     bool isEditing = false,
   }) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     return BlocSelector<DisciplineBloc, DisciplinePageState, bool>(
       selector: (state) => state.status == DisciplinePageStatus.loading,
       builder: (context, isSaving) {
@@ -1004,7 +1017,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
             ),
             onPressed: onPressed,
             icon: icon,
-            label: const Text('Salvar', style: AppTextStyle.bold14),
+            label: Text(l10n.disciplineSaveAction, style: AppTextStyle.bold14),
           );
         }
 
@@ -1019,7 +1032,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
             ),
           ),
           icon: icon,
-          tooltip: 'Salvar disciplina',
+          tooltip: l10n.disciplineSaveTooltip,
           onPressed: onPressed,
         );
       },
@@ -1061,30 +1074,37 @@ class _DisciplinePageState extends State<DisciplinePage> {
   }
 
   void _confirmSave(BuildContext context, {required bool isEditing}) {
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(
-          isEditing ? 'Atualizar Disciplina' : 'Salvar Disciplina',
+          isEditing
+              ? l10n.disciplineConfirmUpdateTitle
+              : l10n.disciplineConfirmSaveTitle,
           style: AppTextStyle.bold16,
         ),
         content: Text(
           isEditing
-              ? 'Deseja salvar as alterações desta disciplina?'
-              : 'Deseja salvar esta nova disciplina?',
+              ? l10n.disciplineConfirmUpdateMessage
+              : l10n.disciplineConfirmSaveMessage,
           style: AppTextStyle.normal14,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancelar'),
+            child: Text(l10n.disciplineCancelAction),
           ),
           FilledButton(
             onPressed: () {
               Navigator.of(ctx).pop();
               _bloc.add(const DisciplineSaveEvent());
             },
-            child: Text(isEditing ? 'Atualizar' : 'Salvar'),
+            child: Text(
+              isEditing
+                  ? l10n.disciplineUpdateAction
+                  : l10n.disciplineSaveAction,
+            ),
           ),
         ],
       ),
@@ -1096,6 +1116,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
     required String title,
     required String message,
   }) {
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -1108,7 +1129,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
               Navigator.of(ctx).pop();
               context.pop();
             },
-            child: const Text('OK'),
+            child: Text(l10n.disciplineOkAction),
           ),
         ],
       ),
@@ -1117,18 +1138,22 @@ class _DisciplinePageState extends State<DisciplinePage> {
 
   void _confirmDelete(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Excluir Disciplina', style: AppTextStyle.bold16),
-        content: const Text(
-          'Tem certeza que deseja excluir esta disciplina?',
+        title: Text(
+          l10n.disciplineConfirmDeleteTitle,
+          style: AppTextStyle.bold16,
+        ),
+        content: Text(
+          l10n.disciplineConfirmDeleteMessage,
           style: AppTextStyle.normal14,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancelar'),
+            child: Text(l10n.disciplineCancelAction),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -1139,7 +1164,7 @@ class _DisciplinePageState extends State<DisciplinePage> {
               Navigator.of(ctx).pop();
               _bloc.add(const DisciplineDeleteEvent());
             },
-            child: const Text('Excluir'),
+            child: Text(l10n.disciplineDeleteAction),
           ),
         ],
       ),

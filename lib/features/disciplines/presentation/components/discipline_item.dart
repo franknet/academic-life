@@ -1,5 +1,7 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/core/utils/server_color_parser.dart';
 import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -7,15 +9,14 @@ class DisciplineItem extends StatelessWidget {
   final DisciplineEntity discipline;
   final VoidCallback? onTap;
 
-  const DisciplineItem({
-    super.key,
-    required this.discipline,
-    this.onTap,
-  });
+  const DisciplineItem({super.key, required this.discipline, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final hasStatusBanner =
+        (discipline.statusDescription?.isNotEmpty ?? false) ||
+        (discipline.statusLabel?.isNotEmpty ?? false);
 
     return Card(
       elevation: 0.5,
@@ -34,8 +35,10 @@ class DisciplineItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeader(context),
-              const SizedBox(height: 12.0),
-              _buildStatusBanner(context),
+              if (hasStatusBanner) ...[
+                const SizedBox(height: 12.0),
+                _buildStatusBanner(context),
+              ],
               const SizedBox(height: 12.0),
               _buildGradesProgress(context),
               if (discipline.nextEvaluation != null &&
@@ -51,23 +54,40 @@ class DisciplineItem extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
-    final theme = Theme.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
-    final gradeColor = switch (discipline.status) {
-      DisciplineStatus.attention => const Color(0xFFD97706),
-      DisciplineStatus.approved => const Color(0xFF059669),
-      DisciplineStatus.inProgress => theme.colorScheme.primary,
-    };
-
-    final gradeText = discipline.currentGrade != null
-        ? discipline.currentGrade!.toStringAsFixed(1)
-        : '--';
+    final gradeColor =
+        parseServerHexColor(discipline.gradeColorHex) ?? colorScheme.primary;
+    final gradeText =
+        (discipline.formattedGrade != null &&
+            discipline.formattedGrade!.isNotEmpty)
+        ? discipline.formattedGrade!
+        : (discipline.currentGrade != null
+              ? discipline.currentGrade.toString()
+              : '--');
+    final scaleLabel = discipline.gradeScaleLabel;
 
     final details = [
-      discipline.code,
-      if (discipline.workloadHours != null) discipline.workloadHours,
+      if (discipline.code.isNotEmpty) discipline.code,
+      if (discipline.workloadHours != null &&
+          discipline.workloadHours!.isNotEmpty)
+        discipline.workloadHours!,
       if (discipline.professor.isNotEmpty) discipline.professor,
     ].join(' • ');
+
+    final attendanceText =
+        (discipline.attendanceLabel != null &&
+            discipline.attendanceLabel!.isNotEmpty)
+        ? discipline.attendanceLabel!
+        : (discipline.attendancePercentage != null
+              ? l10n.disciplinesAttendanceLabel(
+                  discipline.attendancePercentage!,
+                )
+              : null);
+    final attendanceColor =
+        parseServerHexColor(discipline.attendanceColorHex) ??
+        colorScheme.outline;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,21 +97,21 @@ class DisciplineItem extends StatelessWidget {
           children: [
             Text(
               discipline.name,
-              style: AppTextStyle.bold16.copyWith(
-                color: theme.colorScheme.onSurface,
-              ),
+              style: AppTextStyle.bold16.copyWith(color: colorScheme.onSurface),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: 3.0),
-            Text(
-              details,
-              style: AppTextStyle.normal12.copyWith(
-                color: theme.colorScheme.outline,
+            if (details.isNotEmpty) ...[
+              const SizedBox(height: 3.0),
+              Text(
+                details,
+                style: AppTextStyle.normal12.copyWith(
+                  color: colorScheme.outline,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+            ],
           ],
         ).expanded(),
         const SizedBox(width: 12.0),
@@ -109,24 +129,21 @@ class DisciplineItem extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                Text(
-                  '/10',
-                  style: AppTextStyle.normal12.copyWith(
-                    color: theme.colorScheme.outline,
+                if (scaleLabel != null && scaleLabel.isNotEmpty)
+                  Text(
+                    scaleLabel,
+                    style: AppTextStyle.normal12.copyWith(
+                      color: colorScheme.outline,
+                    ),
                   ),
-                ),
               ],
             ),
-            if (discipline.attendancePercentage != null)
+            if (attendanceText != null && attendanceText.isNotEmpty)
               Text(
-                'Presença: ${discipline.attendancePercentage}%',
+                attendanceText,
                 style: AppTextStyle.normal12.copyWith(
                   fontSize: 10.5,
-                  color: discipline.attendancePercentage! < 75
-                      ? theme.colorScheme.error
-                      : (discipline.status == DisciplineStatus.approved
-                          ? const Color(0xFF059669)
-                          : theme.colorScheme.outline),
+                  color: attendanceColor,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -137,33 +154,28 @@ class DisciplineItem extends StatelessWidget {
   }
 
   Widget _buildStatusBanner(BuildContext context) {
-    final (bgColor, borderColor, textColor, icon) = switch (discipline.status) {
-      DisciplineStatus.attention => (
-          const Color(0xFFFEF3C7),
-          const Color(0xFFFDE68A),
-          const Color(0xFFB45309),
-          Icons.warning_amber_rounded,
-        ),
-      DisciplineStatus.approved => (
-          const Color(0xFFECFDF5),
-          const Color(0xFFA7F3D0),
-          const Color(0xFF047857),
-          Icons.verified,
-        ),
-      DisciplineStatus.inProgress => (
-          const Color(0xFFEEF2FF),
-          const Color(0xFFC7D2FE),
-          const Color(0xFF4338CA),
-          Icons.sync,
-        ),
+    final colorScheme = Theme.of(context).colorScheme;
+    final bgColor =
+        parseServerHexColor(discipline.statusBackgroundHex) ??
+        colorScheme.surfaceContainerLow;
+    final borderColor =
+        parseServerHexColor(discipline.statusBorderHex) ??
+        colorScheme.outlineVariant.withValues(alpha: 0.5);
+    final textColor =
+        parseServerHexColor(discipline.statusColorHex) ?? colorScheme.onSurface;
+
+    final icon = switch (discipline.statusIconKey) {
+      'warning' || 'attention' => Icons.warning_amber_rounded,
+      'verified' || 'approved' => Icons.verified,
+      'sync' || 'in_progress' => Icons.sync,
+      _ => Icons.info_outline,
     };
 
-    final description = discipline.statusDescription ??
-        (discipline.status == DisciplineStatus.approved
-            ? 'Aprovado por Média'
-            : (discipline.status == DisciplineStatus.attention
-                ? 'Em atenção'
-                : 'Em andamento'));
+    final description =
+        (discipline.statusDescription != null &&
+            discipline.statusDescription!.isNotEmpty)
+        ? discipline.statusDescription!
+        : (discipline.statusLabel ?? '');
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
@@ -192,28 +204,37 @@ class DisciplineItem extends StatelessWidget {
               ),
             ],
           ).expanded(),
-          Icon(Icons.chevron_right, size: 16.0, color: textColor.withValues(alpha: 0.7)),
+          Icon(
+            Icons.chevron_right,
+            size: 16.0,
+            color: textColor.withValues(alpha: 0.7),
+          ),
         ],
       ),
     );
   }
 
   Widget _buildGradesProgress(BuildContext context) {
-    final theme = Theme.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     final gradeStrings = discipline.grades.isNotEmpty
-        ? discipline.grades.map((g) {
-            final gradeDisplay = g.grade.isNotEmpty ? g.grade : 'Pendente';
-            return '${g.label}: $gradeDisplay';
-          }).join('   ')
-        : 'Sem avaliações registradas';
+        ? discipline.grades
+              .map((g) {
+                final gradeDisplay =
+                    (g.formattedGrade != null && g.formattedGrade!.isNotEmpty)
+                    ? g.formattedGrade!
+                    : (g.grade.isNotEmpty
+                          ? g.grade
+                          : l10n.disciplinesGradePending);
+                return '${g.label}: $gradeDisplay';
+              })
+              .join('   ')
+        : l10n.disciplinesNoEvaluationsRegistered;
 
-    final percent = ((discipline.currentGrade ?? 0) / 10.0).clamp(0.0, 1.0);
-    final barColor = switch (discipline.status) {
-      DisciplineStatus.attention => const Color(0xFFF59E0B),
-      DisciplineStatus.approved => const Color(0xFF10B981),
-      DisciplineStatus.inProgress => const Color(0xFF6366F1),
-    };
+    final ratio = discipline.progressRatio?.clamp(0.0, 1.0);
+    final barColor =
+        parseServerHexColor(discipline.progressColorHex) ?? colorScheme.primary;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,43 +243,42 @@ class DisciplineItem extends StatelessWidget {
           gradeStrings,
           style: AppTextStyle.normal12.copyWith(
             fontSize: 11.0,
-            color: theme.colorScheme.outline,
+            color: colorScheme.outline,
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        const SizedBox(height: 6.0),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4.0),
-          child: LinearProgressIndicator(
-            value: percent,
-            minHeight: 6.0,
-            backgroundColor: theme.colorScheme.surfaceContainerHighest,
-            color: barColor,
+        if (ratio != null) ...[
+          const SizedBox(height: 6.0),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4.0),
+            child: LinearProgressIndicator(
+              value: ratio,
+              minHeight: 6.0,
+              backgroundColor: colorScheme.surfaceContainerHighest,
+              color: barColor,
+            ),
           ),
-        ),
+        ],
       ],
     );
   }
 
   Widget _buildNextEvaluation(BuildContext context) {
-    final theme = Theme.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
+    final evaluationColor =
+        parseServerHexColor(discipline.nextEvaluationColorHex) ??
+        colorScheme.outline;
 
     return Row(
       children: [
-        Icon(
-          Icons.event,
-          size: 14.0,
-          color: discipline.status == DisciplineStatus.attention
-              ? const Color(0xFFD97706)
-              : theme.colorScheme.outline,
-        ),
+        Icon(Icons.event, size: 14.0, color: evaluationColor),
         const SizedBox(width: 4.0),
         Text(
           discipline.nextEvaluation!,
           style: AppTextStyle.normal12.copyWith(
             fontSize: 11.0,
-            color: theme.colorScheme.outline,
+            color: colorScheme.outline,
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

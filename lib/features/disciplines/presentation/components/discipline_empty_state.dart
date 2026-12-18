@@ -1,4 +1,5 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -15,6 +16,7 @@ class DisciplineEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Column(
       children: [
@@ -27,7 +29,10 @@ class DisciplineEmptyState extends StatelessWidget {
             ),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 32.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24.0,
+              vertical: 32.0,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -57,10 +62,10 @@ class DisciplineEmptyState extends StatelessWidget {
                           color: theme.colorScheme.primary,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.auto_stories,
                           size: 13.0,
-                          color: Colors.white,
+                          color: theme.colorScheme.onPrimary,
                         ),
                       ),
                     ),
@@ -68,7 +73,7 @@ class DisciplineEmptyState extends StatelessWidget {
                 ),
                 const SizedBox(height: 18.0),
                 Text(
-                  'Nenhuma disciplina cadastrada',
+                  l10n.disciplinesEmptyTitle,
                   style: AppTextStyle.bold18.copyWith(
                     color: theme.colorScheme.onSurface,
                   ),
@@ -76,7 +81,7 @@ class DisciplineEmptyState extends StatelessWidget {
                 ),
                 const SizedBox(height: 8.0),
                 Text(
-                  'Adicione suas matérias manualmente ou importe automaticamente do portal da sua universidade para acompanhar médias, faltas e provas.',
+                  l10n.disciplinesEmptySubtitle,
                   style: AppTextStyle.normal14.copyWith(
                     color: theme.colorScheme.outline,
                     height: 1.4,
@@ -95,7 +100,10 @@ class DisciplineEmptyState extends StatelessWidget {
                     ),
                     onPressed: onImportPortal,
                     icon: const Icon(Icons.cloud_download, size: 20.0),
-                    label: const Text('Importar do Portal', style: AppTextStyle.bold14),
+                    label: Text(
+                      l10n.disciplinesEmptyImportAction,
+                      style: AppTextStyle.bold14,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 10.0),
@@ -109,9 +117,13 @@ class DisciplineEmptyState extends StatelessWidget {
                       ),
                     ),
                     onPressed: onAddDiscipline,
-                    icon: Icon(Icons.add, size: 20.0, color: theme.colorScheme.primary),
+                    icon: Icon(
+                      Icons.add,
+                      size: 20.0,
+                      color: theme.colorScheme.primary,
+                    ),
                     label: Text(
-                      'Cadastrar Disciplina',
+                      l10n.disciplinesEmptyAddAction,
                       style: AppTextStyle.bold14.copyWith(
                         color: theme.colorScheme.primary,
                       ),
@@ -152,20 +164,24 @@ class DisciplineEmptyState extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Conexão Acadêmica Ativa',
+                    l10n.disciplinesEmptySyncTitle,
                     style: AppTextStyle.bold12.copyWith(
                       color: theme.colorScheme.onSurface,
                     ),
                   ),
                   Text(
-                    'Sincronize com SIGAA, Moodle ou Blackboard',
+                    l10n.disciplinesEmptySyncSubtitle,
                     style: AppTextStyle.normal12.copyWith(
                       color: theme.colorScheme.outline,
                     ),
                   ),
                 ],
               ).expanded(),
-              Icon(Icons.chevron_right, size: 20.0, color: theme.colorScheme.outline),
+              Icon(
+                Icons.chevron_right,
+                size: 20.0,
+                color: theme.colorScheme.outline,
+              ),
             ],
           ),
         ),

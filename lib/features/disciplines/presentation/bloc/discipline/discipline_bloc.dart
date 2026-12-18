@@ -1,24 +1,22 @@
-import 'dart:developer';
-
 import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
+import 'package:academic_life/features/disciplines/domain/entities/discipline_exception.dart';
 import 'package:academic_life/features/disciplines/domain/entities/grade_entity.dart';
 import 'package:academic_life/features/disciplines/domain/usecases/add_discipline_use_case.dart';
 import 'package:academic_life/features/disciplines/domain/usecases/delete_discipline_use_case.dart';
-import 'package:academic_life/features/disciplines/domain/usecases/get_disciplines_use_case.dart';
 import 'package:academic_life/features/disciplines/domain/usecases/update_discipline_use_case.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_event.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_state.dart';
+import 'package:academic_life/features/disciplines/presentation/l10n/discipline_error_localizer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
-  final GetDisciplinesUseCase getDisciplinesUseCase;
   final AddDisciplineUseCase addDisciplineUseCase;
   final UpdateDisciplineUseCase updateDisciplineUseCase;
   final DeleteDisciplineUseCase deleteDisciplineUseCase;
   final String? _editingId;
+  final String _editingUserId;
 
   DisciplineBloc({
-    required this.getDisciplinesUseCase,
     required this.addDisciplineUseCase,
     required this.updateDisciplineUseCase,
     required this.deleteDisciplineUseCase,
@@ -28,6 +26,7 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
            : (initialDiscipline?.code.isNotEmpty == true
                  ? initialDiscipline!.code
                  : null),
+       _editingUserId = initialDiscipline?.userId ?? '',
        super(
          initialDiscipline != null
              ? DisciplinePageState(
@@ -37,11 +36,10 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
                  teacherName: initialDiscipline.professor,
                  semester: initialDiscipline.semester,
                  room: initialDiscipline.room ?? '',
-                 color: initialDiscipline.color ?? 'indigo',
-                 workloadHours: initialDiscipline.workloadHours ?? '60h',
-                 absenceLimit: '15 faltas ou 25%',
-                 minimumGrade: initialDiscipline.minimumGrade,
-                 gradingSystem: initialDiscipline.gradingSystem,
+                 workloadHours: initialDiscipline.workloadHours ?? '',
+                 absenceLimit: initialDiscipline.absenceLimit ?? '',
+                 minimumGrade: initialDiscipline.minimumGrade ?? '',
+                 gradingSystem: initialDiscipline.gradingSystem ?? '',
                  scheduleTimes: initialDiscipline.scheduleTimes,
                  grades: initialDiscipline.grades,
                )
@@ -59,7 +57,6 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     on<DisciplineTeacherNameChangeEvent>(_onTeacherNameChangedEvent);
     on<DisciplineSemesterChangeEvent>(_onSemesterChangedEvent);
     on<DisciplineRoomChangeEvent>(_onRoomChangedEvent);
-    on<DisciplineColorChangeEvent>(_onColorChangedEvent);
     on<DisciplineWorkloadChangeEvent>(_onWorkloadChangedEvent);
     on<DisciplineAbsenceLimitChangeEvent>(_onAbsenceLimitChangedEvent);
     on<DisciplineMinimumGradeChangeEvent>(_onMinimumGradeChangedEvent);
@@ -71,13 +68,14 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     on<DisciplineGradeEditEvent>(_onEditGradeEvent);
     on<DisciplineSaveEvent>(_onSaveEvent);
     on<DisciplineDeleteEvent>(_onDeleteEvent);
+    on<DisciplineFeedbackClearedEvent>(_onFeedbackClearedEvent);
   }
 
   void _onFetchEvent(
     DisciplineFetchEvent event,
     Emitter<DisciplinePageState> emit,
   ) {
-    emit(state.copyWith(status: DisciplinePageStatus.loaded));
+    emit(state.copyWith(status: DisciplinePageStatus.loaded, clearError: true));
   }
 
   void _onDisciplineNameChangedEvent(
@@ -132,15 +130,6 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     emit(state.copyWith(status: DisciplinePageStatus.update, room: event.text));
   }
 
-  void _onColorChangedEvent(
-    DisciplineColorChangeEvent event,
-    Emitter<DisciplinePageState> emit,
-  ) {
-    emit(
-      state.copyWith(status: DisciplinePageStatus.update, color: event.color),
-    );
-  }
-
   void _onWorkloadChangedEvent(
     DisciplineWorkloadChangeEvent event,
     Emitter<DisciplinePageState> emit,
@@ -172,7 +161,7 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     emit(
       state.copyWith(
         status: DisciplinePageStatus.update,
-        minimumGrade: event.grade,
+        minimumGrade: event.text,
       ),
     );
   }
@@ -205,6 +194,10 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     DisciplineRemoveScheduleTimeEvent event,
     Emitter<DisciplinePageState> emit,
   ) {
+    if (event.index < 0 || event.index >= state.scheduleTimes.length) {
+      emit(state.copyWith(status: state.status));
+      return;
+    }
     final updated = List<String>.from(state.scheduleTimes)
       ..removeAt(event.index);
     emit(
@@ -219,19 +212,10 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     DisciplineAddGradeEvent event,
     Emitter<DisciplinePageState> emit,
   ) {
-    final newGrade =
-        event.grade ??
-        GradeEntity(
-          code: 'g_${DateTime.now().millisecondsSinceEpoch}',
-          label: 'Prova ${state.grades.length + 1}',
-          type: 'Prova',
-          weight: 30,
-        );
-
     emit(
       state.copyWith(
         status: DisciplinePageStatus.update,
-        grades: [...state.grades, newGrade],
+        grades: [...state.grades, event.grade],
       ),
     );
   }
@@ -255,19 +239,13 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     DisciplineGradeEditEvent event,
     Emitter<DisciplinePageState> emit,
   ) {
-    if (event.index < 0 || event.index >= state.grades.length) return;
-
-    final target = state.grades[event.index];
-    final updated = target.copyWith(
-      label: event.label,
-      grade: event.grade,
-      weight: event.weight != null ? int.tryParse(event.weight!) : null,
-      type: event.type,
-      date: event.date,
-    );
+    if (event.index < 0 || event.index >= state.grades.length) {
+      emit(state.copyWith(status: state.status));
+      return;
+    }
 
     final updatedList = List<GradeEntity>.from(state.grades);
-    updatedList[event.index] = updated;
+    updatedList[event.index] = event.grade;
 
     emit(
       state.copyWith(status: DisciplinePageStatus.update, grades: updatedList),
@@ -278,44 +256,55 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
     DisciplineSaveEvent event,
     Emitter<DisciplinePageState> emit,
   ) async {
-    final name = state.disciplineName.trim();
-    if (name.isEmpty) {
-      emit(state.copyWith(status: DisciplinePageStatus.error));
-      return;
-    }
-
-    emit(state.copyWith(status: DisciplinePageStatus.loading));
+    emit(state.copyWith(status: DisciplinePageStatus.loading, clearError: true));
 
     try {
+      final workload = state.workloadHours.trim();
+      final room = state.room.trim();
+      final absenceLimit = state.absenceLimit.trim();
+      final minimumGrade = state.minimumGrade.trim();
+      final gradingSystem = state.gradingSystem.trim();
+
       final discipline = DisciplineEntity(
-        name: name,
+        id: _editingId,
+        userId: _editingUserId,
+        name: state.disciplineName.trim(),
         code: state.disciplineCode.trim(),
         professor: state.teacherName.trim(),
         semester: state.semester.trim(),
-        room: state.room.trim().isEmpty ? null : state.room.trim(),
-        color: state.color,
-        workloadHours: state.workloadHours.trim().isEmpty
-            ? null
-            : state.workloadHours.trim(),
-        minimumGrade: state.minimumGrade,
-        gradingSystem: state.gradingSystem,
+        room: room.isEmpty ? null : room,
+        workloadHours: workload.isEmpty ? null : workload,
+        absenceLimit: absenceLimit.isEmpty ? null : absenceLimit,
+        minimumGrade: minimumGrade.isEmpty ? null : minimumGrade,
+        gradingSystem: gradingSystem.isEmpty ? null : gradingSystem,
         scheduleTimes: state.scheduleTimes,
         grades: state.grades,
       );
 
       if (_editingId != null && _editingId.isNotEmpty) {
-        await updateDisciplineUseCase(discipline.copyWith(id: _editingId));
+        await updateDisciplineUseCase(discipline);
       } else {
         await addDisciplineUseCase(discipline);
       }
       emit(state.copyWith(status: DisciplinePageStatus.success));
-    } catch (error, stackTrace) {
-      log(
-        error.toString(),
-        name: 'DisciplineBloc: _onSaveEvent',
-        stackTrace: stackTrace,
+    } on DisciplineException catch (e) {
+      emit(
+        state.copyWith(
+          status: DisciplinePageStatus.error,
+          error: DisciplineUiError.fromException(e.type),
+          errorMessage: e.message,
+        ),
       );
-      emit(state.copyWith(status: DisciplinePageStatus.error));
+    } catch (e) {
+      emit(
+        state.copyWith(
+          status: DisciplinePageStatus.error,
+          error: _editingId != null && _editingId.isNotEmpty
+              ? DisciplineUiError.updateFailed
+              : DisciplineUiError.saveFailed,
+          errorMessage: e.toString(),
+        ),
+      );
     }
   }
 
@@ -325,22 +314,43 @@ class DisciplineBloc extends Bloc<DisciplineEvent, DisciplinePageState> {
   ) async {
     final id = _editingId;
     if (id == null || id.isEmpty) {
-      emit(state.copyWith(status: DisciplinePageStatus.error));
+      emit(
+        state.copyWith(
+          status: DisciplinePageStatus.error,
+          error: DisciplineUiError.deleteFailed,
+        ),
+      );
       return;
     }
 
-    emit(state.copyWith(status: DisciplinePageStatus.loading));
+    emit(state.copyWith(status: DisciplinePageStatus.loading, clearError: true));
 
     try {
       await deleteDisciplineUseCase(id);
       emit(state.copyWith(status: DisciplinePageStatus.deleted));
-    } catch (error, stackTrace) {
-      log(
-        error.toString(),
-        name: 'DisciplineBloc: _onDeleteEvent',
-        stackTrace: stackTrace,
+    } on DisciplineException catch (e) {
+      emit(
+        state.copyWith(
+          status: DisciplinePageStatus.error,
+          error: DisciplineUiError.fromException(e.type),
+          errorMessage: e.message,
+        ),
       );
-      emit(state.copyWith(status: DisciplinePageStatus.error));
+    } catch (e) {
+      emit(
+        state.copyWith(
+          status: DisciplinePageStatus.error,
+          error: DisciplineUiError.deleteFailed,
+          errorMessage: e.toString(),
+        ),
+      );
     }
+  }
+
+  void _onFeedbackClearedEvent(
+    DisciplineFeedbackClearedEvent event,
+    Emitter<DisciplinePageState> emit,
+  ) {
+    emit(state.copyWith(status: DisciplinePageStatus.loaded, clearError: true));
   }
 }

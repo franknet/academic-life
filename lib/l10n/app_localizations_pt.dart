@@ -1105,4 +1105,364 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get financeErrorUnknown => 'Ocorreu um erro inesperado no financeiro.';
+
+  @override
+  String get disciplinesRetryAction => 'Tentar novamente';
+
+  @override
+  String get disciplinesSearchHint => 'Buscar por disciplina ou professor...';
+
+  @override
+  String get disciplinesSearchEmptyTitle => 'Nenhuma disciplina encontrada';
+
+  @override
+  String get disciplinesSearchEmptySubtitle =>
+      'Tente mudar o filtro ou termo de busca';
+
+  @override
+  String get disciplinesEmptyTitle => 'Nenhuma disciplina cadastrada';
+
+  @override
+  String get disciplinesEmptySubtitle =>
+      'Adicione suas matérias manualmente ou importe automaticamente do portal da sua universidade para acompanhar médias, faltas e provas.';
+
+  @override
+  String get disciplinesEmptyImportAction => 'Importar do Portal';
+
+  @override
+  String get disciplinesEmptyAddAction => 'Cadastrar Disciplina';
+
+  @override
+  String get disciplinesEmptySyncTitle => 'Conexão Acadêmica Ativa';
+
+  @override
+  String get disciplinesEmptySyncSubtitle =>
+      'Sincronize com SIGAA, Moodle ou Blackboard';
+
+  @override
+  String get disciplinesFilterAll => 'Todas';
+
+  @override
+  String get disciplinesFilterAttention => 'Em atenção';
+
+  @override
+  String get disciplinesFilterApproved => 'Aprovadas';
+
+  @override
+  String get disciplinesFilterInProgress => 'Em andamento';
+
+  @override
+  String get disciplinesPerformanceAverageTitle => 'MÉDIA PONDERADA SEMESTRAL';
+
+  @override
+  String get disciplinesPerformanceNoRecords => 'Sem registros';
+
+  @override
+  String get disciplinesPerformanceActiveTitle => 'DISCIPLINAS ATIVAS';
+
+  @override
+  String get disciplinesPerformanceActiveEmpty => 'Sem disciplinas ativas';
+
+  @override
+  String get disciplinesPerformanceApprovalsTitle => 'APROVAÇÕES';
+
+  @override
+  String get disciplinesPerformanceApprovalsEmpty => 'Nenhuma avaliação';
+
+  @override
+  String disciplinesAttendanceLabel(int percentage) {
+    return 'Presença: $percentage%';
+  }
+
+  @override
+  String get disciplinesGradePending => 'Pendente';
+
+  @override
+  String get disciplinesNoEvaluationsRegistered => 'Sem avaliações registradas';
+
+  @override
+  String get disciplineGradeDefaultType => 'Avaliação';
+
+  @override
+  String disciplineGradeWeightLabel(String weight) {
+    return 'Peso: $weight';
+  }
+
+  @override
+  String get disciplineGradeUntitled => 'Avaliação sem nome';
+
+  @override
+  String get disciplineNewGradeTitle => 'Nova Avaliação';
+
+  @override
+  String get disciplineEditGradeTitle => 'Editar Avaliação';
+
+  @override
+  String get disciplineNewGradeSubtitle =>
+      'Insira os detalhes da prova, trabalho ou atividade';
+
+  @override
+  String get disciplineGradeTitleLabel => 'Título da Avaliação';
+
+  @override
+  String get disciplineGradeTitleHint => 'Ex: Prova 1 (P1), Trabalho Prático';
+
+  @override
+  String get disciplineGradeTypeLabel => 'Tipo de Avaliação';
+
+  @override
+  String get disciplineGradeWeightFieldLabel => 'Peso / Porcentagem';
+
+  @override
+  String get disciplineGradeWeightHint => 'Ex: 30% ou 3.0';
+
+  @override
+  String get disciplineGradeDateLabel => 'Data da Avaliação';
+
+  @override
+  String get disciplineGradeDateHint => 'Ex: 28/10/2024';
+
+  @override
+  String get disciplineGradeObtainedLabel => 'Nota Obtida (Opcional)';
+
+  @override
+  String get disciplineGradeObtainedHint => 'Deixe em branco se pendente';
+
+  @override
+  String get disciplineSaveGradeAction => 'Salvar Nota';
+
+  @override
+  String get disciplineEvaluationTypeExam => 'Prova';
+
+  @override
+  String get disciplineEvaluationTypeAssignment => 'Trabalho';
+
+  @override
+  String get disciplineEvaluationTypeActivity => 'Atividade';
+
+  @override
+  String get disciplineEvaluationTypeSeminar => 'Seminário';
+
+  @override
+  String get disciplineEvaluationTypeFinalExam => 'Exame';
+
+  @override
+  String get disciplineEditTitle => 'Editar Disciplina';
+
+  @override
+  String get disciplineNewTitle => 'Nova Disciplina';
+
+  @override
+  String get disciplineEditSubtitle => 'Atualize as informações da matéria';
+
+  @override
+  String get disciplineNewSubtitle => 'Preencha as informações da matéria';
+
+  @override
+  String get disciplineAddScheduleTitle => 'Adicionar Horário';
+
+  @override
+  String get disciplineAddScheduleHint => 'Ex: Terça: 14:00 - 16:30';
+
+  @override
+  String get disciplineCancelAction => 'Cancelar';
+
+  @override
+  String get disciplineAddAction => 'Adicionar';
+
+  @override
+  String get disciplineUpdatedDialogTitle => 'Disciplina Atualizada';
+
+  @override
+  String get disciplineSavedDialogTitle => 'Disciplina Salva';
+
+  @override
+  String get disciplineUpdatedDialogMessage =>
+      'Disciplina atualizada com sucesso!';
+
+  @override
+  String get disciplineSavedDialogMessage => 'Disciplina salva com sucesso!';
+
+  @override
+  String get disciplineDeletedDialogTitle => 'Disciplina Excluída';
+
+  @override
+  String get disciplineDeletedDialogMessage =>
+      'Disciplina excluída com sucesso!';
+
+  @override
+  String get disciplineSectionBasicInfo => 'Identificação Básica';
+
+  @override
+  String get disciplineNameLabel => 'Nome da Disciplina';
+
+  @override
+  String get disciplineNameHint => 'Ex: Cálculo Diferencial e Integral I';
+
+  @override
+  String get disciplineCodeLabel => 'Código / Sigla';
+
+  @override
+  String get disciplineCodeHint => 'Ex: MAT011';
+
+  @override
+  String get disciplineSectionAcademicInfo => 'Informações Acadêmicas';
+
+  @override
+  String get disciplineSemesterLabel => 'Período / Semestre';
+
+  @override
+  String get disciplineSemesterHint => 'Ex: 2024.2 ou 1º Semestre';
+
+  @override
+  String get disciplineRoomLabel => 'Sala / Bloco / Turma';
+
+  @override
+  String get disciplineRoomHint => 'Ex: Sala 304 - Bloco B';
+
+  @override
+  String get disciplineProfessorLabel => 'Nome do Docente / Professor';
+
+  @override
+  String get disciplineProfessorHint => 'Ex: Prof. Roberto Guimarães';
+
+  @override
+  String get disciplineSectionWorkload => 'Carga Horária & Presença';
+
+  @override
+  String get disciplineWorkloadLabel => 'Carga Total';
+
+  @override
+  String get disciplineWorkloadHint => 'Ex: 60h';
+
+  @override
+  String get disciplineAbsenceLimitLabel => 'Limite de Faltas';
+
+  @override
+  String get disciplineAbsenceLimitHint => 'Ex: 15 faltas ou 25%';
+
+  @override
+  String get disciplineScheduleTimesLabel => 'Horários Semanais das Aulas';
+
+  @override
+  String get disciplineOptionalTag => 'Opcional';
+
+  @override
+  String get disciplineScheduleTimesHint =>
+      'Configure os dias de encontro para receber lembretes automáticos';
+
+  @override
+  String get disciplineAddScheduleChip => 'Adicionar horário';
+
+  @override
+  String get disciplineSectionApprovalRules => 'Critérios de Avaliação';
+
+  @override
+  String get disciplineMinimumGradeLabel => 'Média Mínima para Aprovação';
+
+  @override
+  String get disciplineMinimumGradeHint => 'Ex: 7.0';
+
+  @override
+  String get disciplineGradingSystemLabel => 'Sistema de Avaliação';
+
+  @override
+  String get disciplineGradingSystemArithmeticTitle => 'Média Simples';
+
+  @override
+  String get disciplineGradingSystemArithmeticSubtitle =>
+      'Soma dividida pelo total';
+
+  @override
+  String get disciplineGradingSystemWeightedTitle => 'Ponderada';
+
+  @override
+  String get disciplineGradingSystemWeightedSubtitle =>
+      'Pesos atribuídos a cada prova';
+
+  @override
+  String get disciplineGradingSystemPointsTitle => 'Cumulativa';
+
+  @override
+  String get disciplineGradingSystemPointsSubtitle =>
+      'Acúmulo de pontos corridos';
+
+  @override
+  String get disciplineSectionEvaluations => 'Avaliações & Notas';
+
+  @override
+  String get disciplineSectionEvaluationsSubtitle =>
+      'Adicione as provas, trabalhos e notas do semestre';
+
+  @override
+  String get disciplineEvaluationsEmptyTitle =>
+      'Nenhuma avaliação cadastrada ainda';
+
+  @override
+  String get disciplineEvaluationsEmptySubtitle =>
+      'Você poderá adicionar provas parciais, trabalhos, seminários e pesos a qualquer momento do semestre.';
+
+  @override
+  String get disciplineAddFirstEvaluationAction =>
+      'Adicionar Primeira Avaliação';
+
+  @override
+  String get disciplineDeleteAction => 'Excluir';
+
+  @override
+  String get disciplineDeleteTooltip => 'Excluir disciplina';
+
+  @override
+  String get disciplineSaveAction => 'Salvar';
+
+  @override
+  String get disciplineSaveTooltip => 'Salvar disciplina';
+
+  @override
+  String get disciplineConfirmUpdateTitle => 'Atualizar Disciplina';
+
+  @override
+  String get disciplineConfirmSaveTitle => 'Salvar Disciplina';
+
+  @override
+  String get disciplineConfirmUpdateMessage =>
+      'Deseja salvar as alterações desta disciplina?';
+
+  @override
+  String get disciplineConfirmSaveMessage =>
+      'Deseja salvar esta nova disciplina?';
+
+  @override
+  String get disciplineUpdateAction => 'Atualizar';
+
+  @override
+  String get disciplineOkAction => 'OK';
+
+  @override
+  String get disciplineConfirmDeleteTitle => 'Excluir Disciplina';
+
+  @override
+  String get disciplineConfirmDeleteMessage =>
+      'Tem certeza que deseja excluir esta disciplina?';
+
+  @override
+  String get disciplinesErrorUnauthenticated =>
+      'Sessão expirada. Faça login novamente.';
+
+  @override
+  String get disciplinesErrorLoadFailed =>
+      'Não foi possível carregar as disciplinas.';
+
+  @override
+  String get disciplinesErrorSaveFailed => 'Erro ao salvar disciplina.';
+
+  @override
+  String get disciplinesErrorUpdateFailed => 'Erro ao atualizar disciplina.';
+
+  @override
+  String get disciplinesErrorDeleteFailed => 'Erro ao excluir disciplina.';
+
+  @override
+  String get disciplinesErrorUnknown =>
+      'Ocorreu um erro inesperado nas disciplinas.';
 }

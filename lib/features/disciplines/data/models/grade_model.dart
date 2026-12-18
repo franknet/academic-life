@@ -4,29 +4,47 @@ class GradeModel {
   final String id;
   final String name;
   final String? grade;
-  final int? weight;
+  final String? weight;
   final String? type;
   final String? date;
 
-  GradeModel({
+  // Server-computed display & styling fields
+  final String? typeLabel;
+  final String? typeColorHex;
+  final String? typeBackgroundHex;
+  final String? formattedWeight;
+  final String? formattedGrade;
+  final String? gradeColorHex;
+
+  const GradeModel({
     required this.id,
     required this.name,
     this.grade,
     this.weight,
     this.type,
     this.date,
+    this.typeLabel,
+    this.typeColorHex,
+    this.typeBackgroundHex,
+    this.formattedWeight,
+    this.formattedGrade,
+    this.gradeColorHex,
   });
 
   factory GradeModel.fromJson(Map<String, dynamic> json) {
     return GradeModel(
-      id: json['id'] as String? ?? '',
-      name: (json['name'] ?? json['label'] ?? '') as String,
+      id: json['id']?.toString() ?? '',
+      name: (json['name'] ?? json['label'] ?? '').toString(),
       grade: json['grade']?.toString(),
-      weight: json['weight'] != null
-          ? int.tryParse(json['weight'].toString())
-          : null,
-      type: json['type'] as String?,
-      date: json['date'] as String?,
+      weight: json['weight']?.toString(),
+      type: json['type']?.toString(),
+      date: json['date']?.toString(),
+      typeLabel: json['typeLabel']?.toString(),
+      typeColorHex: json['typeColorHex']?.toString(),
+      typeBackgroundHex: json['typeBackgroundHex']?.toString(),
+      formattedWeight: json['formattedWeight']?.toString(),
+      formattedGrade: json['formattedGrade']?.toString(),
+      gradeColorHex: json['gradeColorHex']?.toString(),
     );
   }
 
@@ -38,6 +56,12 @@ class GradeModel {
       weight: entity.weight,
       type: entity.type,
       date: entity.date,
+      typeLabel: entity.typeLabel,
+      typeColorHex: entity.typeColorHex,
+      typeBackgroundHex: entity.typeBackgroundHex,
+      formattedWeight: entity.formattedWeight,
+      formattedGrade: entity.formattedGrade,
+      gradeColorHex: entity.gradeColorHex,
     );
   }
 
@@ -49,6 +73,12 @@ class GradeModel {
       weight: weight,
       type: type,
       date: date,
+      typeLabel: typeLabel,
+      typeColorHex: typeColorHex,
+      typeBackgroundHex: typeBackgroundHex,
+      formattedWeight: formattedWeight,
+      formattedGrade: formattedGrade,
+      gradeColorHex: gradeColorHex,
     );
   }
 

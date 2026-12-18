@@ -1698,5 +1698,463 @@
   "financeErrorUnknown": "Ocorreu um erro inesperado no financeiro.",
   "@financeErrorUnknown": {
     "description": "Erro desconhecido no financeiro"
+  },
+  "disciplinesRetryAction": "Tentar novamente",
+  "@disciplinesRetryAction": {
+    "description": "Botão para tentar carregar novamente as disciplinas"
+  },
+  "disciplinesSearchHint": "Buscar por disciplina ou professor...",
+  "@disciplinesSearchHint": {
+    "description": "Placeholder do campo de busca de disciplinas"
+  },
+  "disciplinesSearchEmptyTitle": "Nenhuma disciplina encontrada",
+  "@disciplinesSearchEmptyTitle": {
+    "description": "Título quando a busca ou filtro não encontra disciplinas"
+  },
+  "disciplinesSearchEmptySubtitle": "Tente mudar o filtro ou termo de busca",
+  "@disciplinesSearchEmptySubtitle": {
+    "description": "Subtítulo quando a busca ou filtro não encontra disciplinas"
+  },
+  "disciplinesEmptyTitle": "Nenhuma disciplina cadastrada",
+  "@disciplinesEmptyTitle": {
+    "description": "Título do estado vazio da lista de disciplinas"
+  },
+  "disciplinesEmptySubtitle": "Adicione suas matérias manualmente ou importe automaticamente do portal da sua universidade para acompanhar médias, faltas e provas.",
+  "@disciplinesEmptySubtitle": {
+    "description": "Subtítulo do estado vazio da lista de disciplinas"
+  },
+  "disciplinesEmptyImportAction": "Importar do Portal",
+  "@disciplinesEmptyImportAction": {
+    "description": "Botão para importar disciplinas do portal no estado vazio"
+  },
+  "disciplinesEmptyAddAction": "Cadastrar Disciplina",
+  "@disciplinesEmptyAddAction": {
+    "description": "Botão para cadastrar disciplina manualmente no estado vazio"
+  },
+  "disciplinesEmptySyncTitle": "Conexão Acadêmica Ativa",
+  "@disciplinesEmptySyncTitle": {
+    "description": "Título do card de sincronização acadêmica"
+  },
+  "disciplinesEmptySyncSubtitle": "Sincronize com SIGAA, Moodle ou Blackboard",
+  "@disciplinesEmptySyncSubtitle": {
+    "description": "Subtítulo do card de sincronização acadêmica"
+  },
+  "disciplinesFilterAll": "Todas",
+  "@disciplinesFilterAll": {
+    "description": "Filtro padrão para exibir todas as disciplinas"
+  },
+  "disciplinesFilterAttention": "Em atenção",
+  "@disciplinesFilterAttention": {
+    "description": "Filtro padrão para disciplinas em atenção"
+  },
+  "disciplinesFilterApproved": "Aprovadas",
+  "@disciplinesFilterApproved": {
+    "description": "Filtro padrão para disciplinas aprovadas"
+  },
+  "disciplinesFilterInProgress": "Em andamento",
+  "@disciplinesFilterInProgress": {
+    "description": "Filtro padrão para disciplinas em andamento"
+  },
+  "disciplinesPerformanceAverageTitle": "MÉDIA PONDERADA SEMESTRAL",
+  "@disciplinesPerformanceAverageTitle": {
+    "description": "Título do indicador de média ponderada semestral"
+  },
+  "disciplinesPerformanceNoRecords": "Sem registros",
+  "@disciplinesPerformanceNoRecords": {
+    "description": "Texto exibido quando não há registros de desempenho"
+  },
+  "disciplinesPerformanceActiveTitle": "DISCIPLINAS ATIVAS",
+  "@disciplinesPerformanceActiveTitle": {
+    "description": "Título do card de disciplinas ativas"
+  },
+  "disciplinesPerformanceActiveEmpty": "Sem disciplinas ativas",
+  "@disciplinesPerformanceActiveEmpty": {
+    "description": "Subtítulo quando não há disciplinas ativas"
+  },
+  "disciplinesPerformanceApprovalsTitle": "APROVAÇÕES",
+  "@disciplinesPerformanceApprovalsTitle": {
+    "description": "Título do card de aprovações"
+  },
+  "disciplinesPerformanceApprovalsEmpty": "Nenhuma avaliação",
+  "@disciplinesPerformanceApprovalsEmpty": {
+    "description": "Subtítulo quando não há avaliações ou aprovações"
+  },
+  "disciplinesAttendanceLabel": "Presença: {percentage}%",
+  "@disciplinesAttendanceLabel": {
+    "description": "Rótulo de porcentagem de presença na disciplina",
+    "placeholders": {
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
+  "disciplinesGradePending": "Pendente",
+  "@disciplinesGradePending": {
+    "description": "Texto exibido quando a nota de uma avaliação ainda não foi lançada"
+  },
+  "disciplinesNoEvaluationsRegistered": "Sem avaliações registradas",
+  "@disciplinesNoEvaluationsRegistered": {
+    "description": "Texto quando a disciplina não possui avaliações cadastradas"
+  },
+  "disciplineGradeDefaultType": "Avaliação",
+  "@disciplineGradeDefaultType": {
+    "description": "Tipo padrão de avaliação quando o servidor não informa um tipo"
+  },
+  "disciplineGradeWeightLabel": "Peso: {weight}",
+  "@disciplineGradeWeightLabel": {
+    "description": "Rótulo do peso de uma avaliação",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "disciplineGradeUntitled": "Avaliação sem nome",
+  "@disciplineGradeUntitled": {
+    "description": "Nome substituto quando uma avaliação não possui título"
+  },
+  "disciplineNewGradeTitle": "Nova Avaliação",
+  "@disciplineNewGradeTitle": {
+    "description": "Título do formulário de criação de avaliação"
+  },
+  "disciplineEditGradeTitle": "Editar Avaliação",
+  "@disciplineEditGradeTitle": {
+    "description": "Título do formulário de edição de avaliação"
+  },
+  "disciplineNewGradeSubtitle": "Insira os detalhes da prova, trabalho ou atividade",
+  "@disciplineNewGradeSubtitle": {
+    "description": "Subtítulo do formulário de avaliação"
+  },
+  "disciplineGradeTitleLabel": "Título da Avaliação",
+  "@disciplineGradeTitleLabel": {
+    "description": "Rótulo do campo de título da avaliação"
+  },
+  "disciplineGradeTitleHint": "Ex: Prova 1 (P1), Trabalho Prático",
+  "@disciplineGradeTitleHint": {
+    "description": "Placeholder do campo de título da avaliação"
+  },
+  "disciplineGradeTypeLabel": "Tipo de Avaliação",
+  "@disciplineGradeTypeLabel": {
+    "description": "Rótulo da seleção de tipo de avaliação"
+  },
+  "disciplineGradeWeightFieldLabel": "Peso / Porcentagem",
+  "@disciplineGradeWeightFieldLabel": {
+    "description": "Rótulo do campo de peso da avaliação"
+  },
+  "disciplineGradeWeightHint": "Ex: 30% ou 3.0",
+  "@disciplineGradeWeightHint": {
+    "description": "Placeholder do campo de peso da avaliação"
+  },
+  "disciplineGradeDateLabel": "Data da Avaliação",
+  "@disciplineGradeDateLabel": {
+    "description": "Rótulo do campo de data da avaliação"
+  },
+  "disciplineGradeDateHint": "Ex: 28/10/2024",
+  "@disciplineGradeDateHint": {
+    "description": "Placeholder do campo de data da avaliação"
+  },
+  "disciplineGradeObtainedLabel": "Nota Obtida (Opcional)",
+  "@disciplineGradeObtainedLabel": {
+    "description": "Rótulo do campo de nota obtida"
+  },
+  "disciplineGradeObtainedHint": "Deixe em branco se pendente",
+  "@disciplineGradeObtainedHint": {
+    "description": "Subtítulo explicando que o campo de nota é opcional"
+  },
+  "disciplineSaveGradeAction": "Salvar Nota",
+  "@disciplineSaveGradeAction": {
+    "description": "Botão para salvar uma avaliação"
+  },
+  "disciplineEvaluationTypeExam": "Prova",
+  "@disciplineEvaluationTypeExam": {
+    "description": "Tipo de avaliação Prova"
+  },
+  "disciplineEvaluationTypeAssignment": "Trabalho",
+  "@disciplineEvaluationTypeAssignment": {
+    "description": "Tipo de avaliação Trabalho"
+  },
+  "disciplineEvaluationTypeActivity": "Atividade",
+  "@disciplineEvaluationTypeActivity": {
+    "description": "Tipo de avaliação Atividade"
+  },
+  "disciplineEvaluationTypeSeminar": "Seminário",
+  "@disciplineEvaluationTypeSeminar": {
+    "description": "Tipo de avaliação Seminário"
+  },
+  "disciplineEvaluationTypeFinalExam": "Exame",
+  "@disciplineEvaluationTypeFinalExam": {
+    "description": "Tipo de avaliação Exame"
+  },
+  "disciplineEditTitle": "Editar Disciplina",
+  "@disciplineEditTitle": {
+    "description": "Título da página ao editar disciplina"
+  },
+  "disciplineNewTitle": "Nova Disciplina",
+  "@disciplineNewTitle": {
+    "description": "Título da página ao criar disciplina"
+  },
+  "disciplineEditSubtitle": "Atualize as informações da matéria",
+  "@disciplineEditSubtitle": {
+    "description": "Subtítulo da página ao editar disciplina"
+  },
+  "disciplineNewSubtitle": "Preencha as informações da matéria",
+  "@disciplineNewSubtitle": {
+    "description": "Subtítulo da página ao criar disciplina"
+  },
+  "disciplineAddScheduleTitle": "Adicionar Horário",
+  "@disciplineAddScheduleTitle": {
+    "description": "Título do diálogo para adicionar horário semanal"
+  },
+  "disciplineAddScheduleHint": "Ex: Terça: 14:00 - 16:30",
+  "@disciplineAddScheduleHint": {
+    "description": "Placeholder do campo de horário semanal"
+  },
+  "disciplineCancelAction": "Cancelar",
+  "@disciplineCancelAction": {
+    "description": "Ação cancelar em diálogos de disciplina"
+  },
+  "disciplineAddAction": "Adicionar",
+  "@disciplineAddAction": {
+    "description": "Ação adicionar em diálogos de disciplina"
+  },
+  "disciplineUpdatedDialogTitle": "Disciplina Atualizada",
+  "@disciplineUpdatedDialogTitle": {
+    "description": "Título do diálogo de sucesso ao atualizar disciplina"
+  },
+  "disciplineSavedDialogTitle": "Disciplina Salva",
+  "@disciplineSavedDialogTitle": {
+    "description": "Título do diálogo de sucesso ao salvar disciplina"
+  },
+  "disciplineUpdatedDialogMessage": "Disciplina atualizada com sucesso!",
+  "@disciplineUpdatedDialogMessage": {
+    "description": "Mensagem de sucesso ao atualizar disciplina"
+  },
+  "disciplineSavedDialogMessage": "Disciplina salva com sucesso!",
+  "@disciplineSavedDialogMessage": {
+    "description": "Mensagem de sucesso ao salvar disciplina"
+  },
+  "disciplineDeletedDialogTitle": "Disciplina Excluída",
+  "@disciplineDeletedDialogTitle": {
+    "description": "Título do diálogo de sucesso ao excluir disciplina"
+  },
+  "disciplineDeletedDialogMessage": "Disciplina excluída com sucesso!",
+  "@disciplineDeletedDialogMessage": {
+    "description": "Mensagem de sucesso ao excluir disciplina"
+  },
+  "disciplineSectionBasicInfo": "Identificação Básica",
+  "@disciplineSectionBasicInfo": {
+    "description": "Título da seção de identificação básica da disciplina"
+  },
+  "disciplineNameLabel": "Nome da Disciplina",
+  "@disciplineNameLabel": {
+    "description": "Rótulo do campo nome da disciplina"
+  },
+  "disciplineNameHint": "Ex: Cálculo Diferencial e Integral I",
+  "@disciplineNameHint": {
+    "description": "Placeholder do campo nome da disciplina"
+  },
+  "disciplineCodeLabel": "Código / Sigla",
+  "@disciplineCodeLabel": {
+    "description": "Rótulo do campo código ou sigla da disciplina"
+  },
+  "disciplineCodeHint": "Ex: MAT011",
+  "@disciplineCodeHint": {
+    "description": "Placeholder do campo código da disciplina"
+  },
+  "disciplineSectionAcademicInfo": "Informações Acadêmicas",
+  "@disciplineSectionAcademicInfo": {
+    "description": "Título da seção de informações acadêmicas"
+  },
+  "disciplineSemesterLabel": "Período / Semestre",
+  "@disciplineSemesterLabel": {
+    "description": "Rótulo do campo período ou semestre"
+  },
+  "disciplineSemesterHint": "Ex: 2024.2 ou 1º Semestre",
+  "@disciplineSemesterHint": {
+    "description": "Placeholder do campo período ou semestre"
+  },
+  "disciplineRoomLabel": "Sala / Bloco / Turma",
+  "@disciplineRoomLabel": {
+    "description": "Rótulo do campo sala/bloco/turma"
+  },
+  "disciplineRoomHint": "Ex: Sala 304 - Bloco B",
+  "@disciplineRoomHint": {
+    "description": "Placeholder do campo sala/bloco/turma"
+  },
+  "disciplineProfessorLabel": "Nome do Docente / Professor",
+  "@disciplineProfessorLabel": {
+    "description": "Rótulo do campo nome do docente"
+  },
+  "disciplineProfessorHint": "Ex: Prof. Roberto Guimarães",
+  "@disciplineProfessorHint": {
+    "description": "Placeholder do campo nome do docente"
+  },
+  "disciplineSectionWorkload": "Carga Horária & Presença",
+  "@disciplineSectionWorkload": {
+    "description": "Título da seção de carga horária e presença"
+  },
+  "disciplineWorkloadLabel": "Carga Total",
+  "@disciplineWorkloadLabel": {
+    "description": "Rótulo do campo carga horária total"
+  },
+  "disciplineWorkloadHint": "Ex: 60h",
+  "@disciplineWorkloadHint": {
+    "description": "Placeholder do campo carga horária total"
+  },
+  "disciplineAbsenceLimitLabel": "Limite de Faltas",
+  "@disciplineAbsenceLimitLabel": {
+    "description": "Rótulo do campo limite de faltas"
+  },
+  "disciplineAbsenceLimitHint": "Ex: 15 faltas ou 25%",
+  "@disciplineAbsenceLimitHint": {
+    "description": "Placeholder do campo limite de faltas"
+  },
+  "disciplineScheduleTimesLabel": "Horários Semanais das Aulas",
+  "@disciplineScheduleTimesLabel": {
+    "description": "Rótulo dos horários semanais das aulas"
+  },
+  "disciplineOptionalTag": "Opcional",
+  "@disciplineOptionalTag": {
+    "description": "Indicação de campo opcional"
+  },
+  "disciplineScheduleTimesHint": "Configure os dias de encontro para receber lembretes automáticos",
+  "@disciplineScheduleTimesHint": {
+    "description": "Descrição dos horários semanais das aulas"
+  },
+  "disciplineAddScheduleChip": "Adicionar horário",
+  "@disciplineAddScheduleChip": {
+    "description": "Botão chip para adicionar horário semanal"
+  },
+  "disciplineSectionApprovalRules": "Critérios de Avaliação",
+  "@disciplineSectionApprovalRules": {
+    "description": "Título da seção de critérios de avaliação enviados ao servidor"
+  },
+  "disciplineMinimumGradeLabel": "Média Mínima para Aprovação",
+  "@disciplineMinimumGradeLabel": {
+    "description": "Rótulo do campo média mínima"
+  },
+  "disciplineMinimumGradeHint": "Ex: 7.0",
+  "@disciplineMinimumGradeHint": {
+    "description": "Placeholder do campo média mínima"
+  },
+  "disciplineGradingSystemLabel": "Sistema de Avaliação",
+  "@disciplineGradingSystemLabel": {
+    "description": "Rótulo da seleção de sistema de avaliação"
+  },
+  "disciplineGradingSystemArithmeticTitle": "Média Simples",
+  "@disciplineGradingSystemArithmeticTitle": {
+    "description": "Título da opção média simples"
+  },
+  "disciplineGradingSystemArithmeticSubtitle": "Soma dividida pelo total",
+  "@disciplineGradingSystemArithmeticSubtitle": {
+    "description": "Descrição da opção média simples"
+  },
+  "disciplineGradingSystemWeightedTitle": "Ponderada",
+  "@disciplineGradingSystemWeightedTitle": {
+    "description": "Título da opção média ponderada"
+  },
+  "disciplineGradingSystemWeightedSubtitle": "Pesos atribuídos a cada prova",
+  "@disciplineGradingSystemWeightedSubtitle": {
+    "description": "Descrição da opção média ponderada"
+  },
+  "disciplineGradingSystemPointsTitle": "Cumulativa",
+  "@disciplineGradingSystemPointsTitle": {
+    "description": "Título da opção pontos cumulativos"
+  },
+  "disciplineGradingSystemPointsSubtitle": "Acúmulo de pontos corridos",
+  "@disciplineGradingSystemPointsSubtitle": {
+    "description": "Descrição da opção pontos cumulativos"
+  },
+  "disciplineSectionEvaluations": "Avaliações & Notas",
+  "@disciplineSectionEvaluations": {
+    "description": "Título da seção de avaliações e notas"
+  },
+  "disciplineSectionEvaluationsSubtitle": "Adicione as provas, trabalhos e notas do semestre",
+  "@disciplineSectionEvaluationsSubtitle": {
+    "description": "Subtítulo da seção de avaliações e notas"
+  },
+  "disciplineEvaluationsEmptyTitle": "Nenhuma avaliação cadastrada ainda",
+  "@disciplineEvaluationsEmptyTitle": {
+    "description": "Título quando não há avaliações na disciplina"
+  },
+  "disciplineEvaluationsEmptySubtitle": "Você poderá adicionar provas parciais, trabalhos, seminários e pesos a qualquer momento do semestre.",
+  "@disciplineEvaluationsEmptySubtitle": {
+    "description": "Subtítulo quando não há avaliações na disciplina"
+  },
+  "disciplineAddFirstEvaluationAction": "Adicionar Primeira Avaliação",
+  "@disciplineAddFirstEvaluationAction": {
+    "description": "Botão para adicionar a primeira avaliação"
+  },
+  "disciplineDeleteAction": "Excluir",
+  "@disciplineDeleteAction": {
+    "description": "Texto do botão excluir disciplina"
+  },
+  "disciplineDeleteTooltip": "Excluir disciplina",
+  "@disciplineDeleteTooltip": {
+    "description": "Tooltip do botão excluir disciplina"
+  },
+  "disciplineSaveAction": "Salvar",
+  "@disciplineSaveAction": {
+    "description": "Texto do botão salvar disciplina"
+  },
+  "disciplineSaveTooltip": "Salvar disciplina",
+  "@disciplineSaveTooltip": {
+    "description": "Tooltip do botão salvar disciplina"
+  },
+  "disciplineConfirmUpdateTitle": "Atualizar Disciplina",
+  "@disciplineConfirmUpdateTitle": {
+    "description": "Título do diálogo de confirmação ao atualizar disciplina"
+  },
+  "disciplineConfirmSaveTitle": "Salvar Disciplina",
+  "@disciplineConfirmSaveTitle": {
+    "description": "Título do diálogo de confirmação ao salvar disciplina"
+  },
+  "disciplineConfirmUpdateMessage": "Deseja salvar as alterações desta disciplina?",
+  "@disciplineConfirmUpdateMessage": {
+    "description": "Mensagem de confirmação ao atualizar disciplina"
+  },
+  "disciplineConfirmSaveMessage": "Deseja salvar esta nova disciplina?",
+  "@disciplineConfirmSaveMessage": {
+    "description": "Mensagem de confirmação ao salvar disciplina"
+  },
+  "disciplineUpdateAction": "Atualizar",
+  "@disciplineUpdateAction": {
+    "description": "Botão confirmar atualização de disciplina"
+  },
+  "disciplineOkAction": "OK",
+  "@disciplineOkAction": {
+    "description": "Botão OK em diálogos de disciplina"
+  },
+  "disciplineConfirmDeleteTitle": "Excluir Disciplina",
+  "@disciplineConfirmDeleteTitle": {
+    "description": "Título do diálogo de confirmação de exclusão"
+  },
+  "disciplineConfirmDeleteMessage": "Tem certeza que deseja excluir esta disciplina?",
+  "@disciplineConfirmDeleteMessage": {
+    "description": "Mensagem do diálogo de confirmação de exclusão"
+  },
+  "disciplinesErrorUnauthenticated": "Sessão expirada. Faça login novamente.",
+  "@disciplinesErrorUnauthenticated": {
+    "description": "Erro quando não há usuário autenticado em disciplinas"
+  },
+  "disciplinesErrorLoadFailed": "Não foi possível carregar as disciplinas.",
+  "@disciplinesErrorLoadFailed": {
+    "description": "Erro ao carregar disciplinas"
+  },
+  "disciplinesErrorSaveFailed": "Erro ao salvar disciplina.",
+  "@disciplinesErrorSaveFailed": {
+    "description": "Erro ao salvar disciplina"
+  },
+  "disciplinesErrorUpdateFailed": "Erro ao atualizar disciplina.",
+  "@disciplinesErrorUpdateFailed": {
+    "description": "Erro ao atualizar disciplina"
+  },
+  "disciplinesErrorDeleteFailed": "Erro ao excluir disciplina.",
+  "@disciplinesErrorDeleteFailed": {
+    "description": "Erro ao excluir disciplina"
+  },
+  "disciplinesErrorUnknown": "Ocorreu um erro inesperado nas disciplinas.",
+  "@disciplinesErrorUnknown": {
+    "description": "Erro desconhecido em disciplinas"
   }
 }

@@ -7,8 +7,6 @@ typedef DisciplineBlocTextSelector =
     BlocSelector<DisciplineBloc, DisciplinePageState, String>;
 typedef DisciplineBlocGradesSelector =
     BlocSelector<DisciplineBloc, DisciplinePageState, List<GradeEntity>>;
-typedef DisciplineBlocColorSelector =
-    BlocSelector<DisciplineBloc, DisciplinePageState, String>;
 typedef DisciplineBlocSystemSelector =
     BlocSelector<DisciplineBloc, DisciplinePageState, String>;
 typedef DisciplineBlocTimesSelector =

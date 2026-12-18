@@ -1,21 +1,30 @@
-import 'dart:developer';
+import 'dart:async';
 
 import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
-import 'package:academic_life/features/disciplines/domain/usecases/add_discipline_use_case.dart';
+import 'package:academic_life/features/disciplines/domain/entities/discipline_exception.dart';
+import 'package:academic_life/features/disciplines/domain/entities/disciplines_summary_entity.dart';
 import 'package:academic_life/features/disciplines/domain/usecases/get_disciplines_use_case.dart';
+import 'package:academic_life/features/disciplines/domain/usecases/watch_disciplines_summary_use_case.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_event.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_state.dart';
+import 'package:academic_life/features/disciplines/presentation/l10n/discipline_error_localizer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DisciplinesBloc extends Bloc<DisciplinesEvent, DisciplinesState> {
   final GetDisciplinesUseCase getDisciplinesUseCase;
-  final AddDisciplineUseCase addDisciplineUseCase;
+  final WatchDisciplinesSummaryUseCase watchDisciplinesSummaryUseCase;
+
+  StreamSubscription<List<DisciplineEntity>>? _disciplinesSub;
+  StreamSubscription<DisciplinesSummaryEntity?>? _summarySub;
 
   DisciplinesBloc({
     required this.getDisciplinesUseCase,
-    required this.addDisciplineUseCase,
-  }) : super(const DisciplinesInitialState()) {
+    required this.watchDisciplinesSummaryUseCase,
+  }) : super(const DisciplinesState()) {
     on<DisciplinesFetchEvent>(_onFetchDisciplines);
+    on<DisciplinesDataUpdatedEvent>(_onDisciplinesUpdated);
+    on<DisciplinesSummaryUpdatedEvent>(_onSummaryUpdated);
+    on<DisciplinesStreamErrorEvent>(_onStreamError);
     on<DisciplinesFilterChangedEvent>(_onFilterChanged);
     on<DisciplinesSearchChangedEvent>(_onSearchChanged);
   }
@@ -24,20 +33,83 @@ class DisciplinesBloc extends Bloc<DisciplinesEvent, DisciplinesState> {
     DisciplinesFetchEvent event,
     Emitter<DisciplinesState> emit,
   ) async {
-    emit(const DisciplinesLoadingState());
-    await emit.forEach<List<DisciplineEntity>>(
-      getDisciplinesUseCase(),
-      onData: (disciplines) => _buildLoadedState(disciplines, 'all', ''),
-      onError: (error, stackTrace) {
-        log(
-          error.toString(),
-          name: 'DisciplinesBloc: _onFetchDisciplines',
-          stackTrace: stackTrace,
-        );
-        return DisciplinesErrorState(
-          message: 'Erro ao carregar disciplinas: $error',
-        );
+    emit(
+      state.copyWith(
+        status: DisciplinesPageStatus.loading,
+        clearError: true,
+      ),
+    );
+
+    await _disciplinesSub?.cancel();
+    await _summarySub?.cancel();
+
+    _disciplinesSub = getDisciplinesUseCase().listen(
+      (disciplines) => add(DisciplinesDataUpdatedEvent(disciplines)),
+      onError: (Object error) {
+        if (error is DisciplineException) {
+          add(
+            DisciplinesStreamErrorEvent(
+              DisciplineUiError.fromException(error.type),
+              message: error.message,
+            ),
+          );
+        } else {
+          add(
+            DisciplinesStreamErrorEvent(
+              DisciplineUiError.loadFailed,
+              message: error.toString(),
+            ),
+          );
+        }
       },
+    );
+
+    _summarySub = watchDisciplinesSummaryUseCase().listen(
+      (summary) => add(DisciplinesSummaryUpdatedEvent(summary)),
+      onError: (_) {},
+    );
+  }
+
+  void _onDisciplinesUpdated(
+    DisciplinesDataUpdatedEvent event,
+    Emitter<DisciplinesState> emit,
+  ) {
+    final filtered = _applyViewFilter(
+      event.disciplines,
+      state.activeFilter,
+      state.searchQuery,
+    );
+    emit(
+      state.copyWith(
+        status: DisciplinesPageStatus.loaded,
+        disciplines: event.disciplines,
+        filteredDisciplines: filtered,
+        clearError: true,
+      ),
+    );
+  }
+
+  void _onSummaryUpdated(
+    DisciplinesSummaryUpdatedEvent event,
+    Emitter<DisciplinesState> emit,
+  ) {
+    if (event.summary == null) {
+      emit(state.copyWith(clearSummary: true));
+      return;
+    }
+    emit(state.copyWith(summary: event.summary));
+  }
+
+  void _onStreamError(
+    DisciplinesStreamErrorEvent event,
+    Emitter<DisciplinesState> emit,
+  ) {
+    emit(
+      state.copyWith(
+        status: DisciplinesPageStatus.error,
+        error: event.error,
+        errorMessage: event.message,
+      ),
     );
   }
 
@@ -45,88 +117,63 @@ class DisciplinesBloc extends Bloc<DisciplinesEvent, DisciplinesState> {
     DisciplinesFilterChangedEvent event,
     Emitter<DisciplinesState> emit,
   ) {
-    if (state is DisciplinesLoadedState) {
-      final current = state as DisciplinesLoadedState;
-      emit(
-        _buildLoadedState(
-          current.disciplines,
-          event.filter,
-          current.searchQuery,
-        ),
-      );
-    }
+    final filtered = _applyViewFilter(
+      state.disciplines,
+      event.filter,
+      state.searchQuery,
+    );
+    emit(
+      state.copyWith(
+        activeFilter: event.filter,
+        filteredDisciplines: filtered,
+      ),
+    );
   }
 
   void _onSearchChanged(
     DisciplinesSearchChangedEvent event,
     Emitter<DisciplinesState> emit,
   ) {
-    if (state is DisciplinesLoadedState) {
-      final current = state as DisciplinesLoadedState;
-      emit(
-        _buildLoadedState(
-          current.disciplines,
-          current.activeFilter,
-          event.query,
-        ),
-      );
-    }
+    final filtered = _applyViewFilter(
+      state.disciplines,
+      state.activeFilter,
+      event.query,
+    );
+    emit(
+      state.copyWith(
+        searchQuery: event.query,
+        filteredDisciplines: filtered,
+      ),
+    );
   }
 
-  DisciplinesLoadedState _buildLoadedState(
+  List<DisciplineEntity> _applyViewFilter(
     List<DisciplineEntity> disciplines,
     String filter,
     String query,
   ) {
     final lowerQuery = query.toLowerCase().trim();
+    return disciplines.where((item) {
+      final matchesFilter = filter == 'all' || (item.status ?? '') == filter;
+      if (!matchesFilter) return false;
+      if (lowerQuery.isEmpty) return true;
 
-    final filtered = disciplines.where((item) {
-      final matchesFilter = switch (filter) {
-        'atencao' => item.status == DisciplineStatus.attention,
-        'aprovadas' => item.status == DisciplineStatus.approved,
-        'andamento' => item.status == DisciplineStatus.inProgress,
-        _ => true,
-      };
+      final searchable = [
+        item.name,
+        item.code,
+        item.professor,
+        item.statusDescription ?? '',
+        item.statusLabel ?? '',
+      ].join(' ').toLowerCase();
 
-      final matchesQuery =
-          lowerQuery.isEmpty ||
-          item.name.toLowerCase().contains(lowerQuery) ||
-          item.code.toLowerCase().contains(lowerQuery) ||
-          item.professor.toLowerCase().contains(lowerQuery);
-
-      return matchesFilter && matchesQuery;
+      return searchable.contains(lowerQuery);
     }).toList();
+  }
 
-    int approved = 0;
-    int attention = 0;
-    int inProgress = 0;
-    double sumGrades = 0.0;
-    int gradedCount = 0;
-
-    for (final d in disciplines) {
-      if (d.status == DisciplineStatus.approved) approved++;
-      if (d.status == DisciplineStatus.attention) attention++;
-      if (d.status == DisciplineStatus.inProgress) inProgress++;
-      if (d.currentGrade != null) {
-        sumGrades += d.currentGrade!;
-        gradedCount++;
-      }
-    }
-
-    final average = gradedCount > 0 ? (sumGrades / gradedCount) : 0.0;
-    final progress = (average * 10).round().clamp(0, 100);
-
-    return DisciplinesLoadedState(
-      disciplines: disciplines,
-      filteredDisciplines: filtered,
-      activeFilter: filter,
-      searchQuery: query,
-      weightedAverage: double.parse(average.toStringAsFixed(1)),
-      activeDisciplinesCount: disciplines.length,
-      approvedCount: approved,
-      attentionCount: attention,
-      inProgressCount: inProgress,
-      overallProgressPercentage: progress,
-    );
+  @override
+  Future<void> close() async {
+    await _disciplinesSub?.cancel();
+    await _summarySub?.cancel();
+    return super.close();
   }
 }

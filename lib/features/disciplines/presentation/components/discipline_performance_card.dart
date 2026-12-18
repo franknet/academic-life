@@ -1,22 +1,17 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/core/utils/server_color_parser.dart';
+import 'package:academic_life/features/disciplines/domain/entities/disciplines_summary_entity.dart';
+import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 
 class DisciplinePerformanceCard extends StatelessWidget {
-  final double average;
-  final int activeCount;
-  final int approvedCount;
-  final int attentionCount;
-  final int progressPercentage;
+  final DisciplinesSummaryEntity? summary;
   final bool isEmpty;
 
   const DisciplinePerformanceCard({
     super.key,
-    required this.average,
-    required this.activeCount,
-    required this.approvedCount,
-    required this.attentionCount,
-    required this.progressPercentage,
+    required this.summary,
     this.isEmpty = false,
   });
 
@@ -75,7 +70,22 @@ class DisciplinePerformanceCard extends StatelessWidget {
   }
 
   Widget _buildHeroTop(BuildContext context) {
-    final theme = Theme.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
+
+    final averageValue =
+        (!isEmpty &&
+            summary?.averageLabel != null &&
+            summary!.averageLabel!.isNotEmpty)
+        ? summary!.averageLabel!
+        : '--';
+    final scaleLabel = summary?.averageScaleLabel;
+    final trendLabel = summary?.trendLabel;
+    final trendBg =
+        parseServerHexColor(summary?.trendBackgroundHex) ??
+        colorScheme.surfaceContainer;
+    final trendFg =
+        parseServerHexColor(summary?.trendColorHex) ?? colorScheme.onSurface;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -84,9 +94,9 @@ class DisciplinePerformanceCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'MÉDIA PONDERADA SEMESTRAL',
+              l10n.disciplinesPerformanceAverageTitle,
               style: AppTextStyle.bold12.copyWith(
-                color: theme.colorScheme.outline,
+                color: colorScheme.outline,
                 letterSpacing: 0.5,
               ),
             ),
@@ -96,47 +106,43 @@ class DisciplinePerformanceCard extends StatelessWidget {
               textBaseline: TextBaseline.alphabetic,
               children: [
                 Text(
-                  isEmpty ? '--' : average.toStringAsFixed(1),
+                  averageValue,
                   style: AppTextStyle.bold24.copyWith(
                     fontSize: 32.0,
-                    color: theme.colorScheme.onSurface,
+                    color: colorScheme.onSurface,
                   ),
                 ),
-                const SizedBox(width: 4.0),
-                Text(
-                  '/ 10.0',
-                  style: AppTextStyle.normal14.copyWith(
-                    color: theme.colorScheme.outline,
+                if (scaleLabel != null && scaleLabel.isNotEmpty) ...[
+                  const SizedBox(width: 4.0),
+                  Text(
+                    scaleLabel,
+                    style: AppTextStyle.normal14.copyWith(
+                      color: colorScheme.outline,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
             const SizedBox(height: 6.0),
-            if (!isEmpty)
+            if (!isEmpty && trendLabel != null && trendLabel.isNotEmpty)
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 8.0,
                   vertical: 4.0,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.12),
+                  color: trendBg,
                   borderRadius: BorderRadius.circular(6.0),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
-                      Icons.trending_up,
-                      size: 16.0,
-                      color: Color(0xFF059669),
-                    ),
+                    Icon(Icons.trending_up, size: 16.0, color: trendFg),
                     const SizedBox(width: 4.0),
                     Flexible(
                       child: Text(
-                        '+0.6 vs 2024.1 (+7.7%)',
-                        style: AppTextStyle.bold12.copyWith(
-                          color: const Color(0xFF059669),
-                        ),
+                        trendLabel,
+                        style: AppTextStyle.bold12.copyWith(color: trendFg),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -144,11 +150,11 @@ class DisciplinePerformanceCard extends StatelessWidget {
                   ],
                 ),
               )
-            else
+            else if (isEmpty)
               Text(
-                'Sem registros',
+                l10n.disciplinesPerformanceNoRecords,
                 style: AppTextStyle.normal12.copyWith(
-                  color: theme.colorScheme.outline,
+                  color: colorScheme.outline,
                 ),
               ),
           ],
@@ -159,8 +165,15 @@ class DisciplinePerformanceCard extends StatelessWidget {
   }
 
   Widget _buildCircularIndicator(BuildContext context) {
-    final theme = Theme.of(context);
-    final displayPercent = isEmpty ? 0 : progressPercentage;
+    final colorScheme = Theme.of(context).colorScheme;
+    final ratio = isEmpty
+        ? 0.0
+        : (summary?.progressRatio ?? 0.0).clamp(0.0, 1.0);
+    final label = isEmpty ? '0%' : (summary?.progressLabel ?? '--');
+    final progressColor = isEmpty
+        ? colorScheme.outline
+        : (parseServerHexColor(summary?.progressColorHex) ??
+              colorScheme.primary);
 
     return SizedBox(
       width: 50.0,
@@ -169,18 +182,14 @@ class DisciplinePerformanceCard extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           CircularProgressIndicator(
-            value: displayPercent / 100.0,
+            value: ratio,
             strokeWidth: 4.0,
-            backgroundColor: theme.colorScheme.surfaceContainerHighest,
-            color: isEmpty
-                ? theme.colorScheme.outline
-                : const Color(0xFF059669),
+            backgroundColor: colorScheme.surfaceContainerHighest,
+            color: progressColor,
           ),
           Text(
-            '$displayPercent%',
-            style: AppTextStyle.bold14.copyWith(
-              color: theme.colorScheme.onSurface,
-            ),
+            label,
+            style: AppTextStyle.bold14.copyWith(color: colorScheme.onSurface),
           ).centered(),
         ],
       ),
@@ -188,40 +197,66 @@ class DisciplinePerformanceCard extends StatelessWidget {
   }
 
   Widget _buildSubMetrics(BuildContext context) {
-    final theme = Theme.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
+
+    final activeValue =
+        (!isEmpty &&
+            summary?.activeDisciplinesValue != null &&
+            summary!.activeDisciplinesValue!.isNotEmpty)
+        ? summary!.activeDisciplinesValue!
+        : '--';
+    final activeSubtitle =
+        (!isEmpty &&
+            summary?.activeDisciplinesSubtitle != null &&
+            summary!.activeDisciplinesSubtitle!.isNotEmpty)
+        ? summary!.activeDisciplinesSubtitle!
+        : (isEmpty ? l10n.disciplinesPerformanceActiveEmpty : '');
+    final activeSubtitleColor = isEmpty
+        ? colorScheme.outline
+        : (parseServerHexColor(summary?.activeDisciplinesSubtitleColorHex) ??
+              colorScheme.onSurfaceVariant);
+
+    final approvalsValue =
+        (!isEmpty &&
+            summary?.approvalsValue != null &&
+            summary!.approvalsValue!.isNotEmpty)
+        ? summary!.approvalsValue!
+        : '--';
+    final approvalsSubtitle =
+        (!isEmpty &&
+            summary?.approvalsSubtitle != null &&
+            summary!.approvalsSubtitle!.isNotEmpty)
+        ? summary!.approvalsSubtitle!
+        : (isEmpty ? l10n.disciplinesPerformanceApprovalsEmpty : '');
+    final approvalsSubtitleColor = isEmpty
+        ? colorScheme.outline
+        : (parseServerHexColor(summary?.approvalsSubtitleColorHex) ??
+              colorScheme.onSurfaceVariant);
+    final approvalsIconColor =
+        parseServerHexColor(summary?.approvalsIconColorHex) ??
+        colorScheme.primary;
 
     return Row(
       children: [
         _buildMetricBox(
           context,
-          title: 'DISCIPLINAS ATIVAS',
-          value: isEmpty ? '0 Matrículas' : '$activeCount Matrículas',
-          subtitle: isEmpty
-              ? 'Sem disciplinas ativas'
-              : 'Frequência 100% regular',
-          subtitleColor: isEmpty
-              ? theme.colorScheme.outline
-              : const Color(0xFF059669),
+          title: l10n.disciplinesPerformanceActiveTitle,
+          value: activeValue,
+          subtitle: activeSubtitle,
+          subtitleColor: activeSubtitleColor,
           icon: Icons.auto_stories,
-          iconColor: theme.colorScheme.primary,
+          iconColor: colorScheme.primary,
         ).expanded(),
         const SizedBox(width: 12.0),
         _buildMetricBox(
           context,
-          title: 'APROVAÇÕES',
-          value: isEmpty
-              ? '0 de 0'
-              : '$approvedCount de $activeCount Aprovadas',
-          subtitle: isEmpty
-              ? 'Nenhuma avaliação'
-              : '${((approvedCount / (activeCount > 0 ? activeCount : 1)) * 100).toStringAsFixed(1)}% • $attentionCount em atenção',
-          subtitleColor: isEmpty
-              ? theme.colorScheme.outline
-              : (attentionCount > 0
-                    ? const Color(0xFFD97706)
-                    : const Color(0xFF059669)),
+          title: l10n.disciplinesPerformanceApprovalsTitle,
+          value: approvalsValue,
+          subtitle: approvalsSubtitle,
+          subtitleColor: approvalsSubtitleColor,
           icon: Icons.verified,
-          iconColor: const Color(0xFFD97706),
+          iconColor: approvalsIconColor,
         ).expanded(),
       ],
     );
@@ -277,16 +312,18 @@ class DisciplinePerformanceCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          const SizedBox(height: 2.0),
-          Text(
-            subtitle,
-            style: AppTextStyle.normal12.copyWith(
-              fontSize: 11.0,
-              color: subtitleColor,
+          if (subtitle.isNotEmpty) ...[
+            const SizedBox(height: 2.0),
+            Text(
+              subtitle,
+              style: AppTextStyle.normal12.copyWith(
+                fontSize: 11.0,
+                color: subtitleColor,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+          ],
         ],
       ),
     );
