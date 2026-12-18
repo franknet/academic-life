@@ -10,8 +10,11 @@ import 'package:academic_life/features/disciplines/presentation/bloc/discipline/
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_bloc.dart';
 import 'package:academic_life/features/disciplines/presentation/pages/discipline_page.dart';
 import 'package:academic_life/features/disciplines/presentation/pages/disciplines_page.dart';
+import 'package:academic_life/features/finance/domain/entities/payment_entity.dart';
 import 'package:academic_life/features/finance/presentation/bloc/finance/finance_bloc.dart';
+import 'package:academic_life/features/finance/presentation/bloc/payment_detail/finance_payment_detail_bloc.dart';
 import 'package:academic_life/features/finance/presentation/pages/finance_page.dart';
+import 'package:academic_life/features/finance/presentation/pages/finance_payment_detail_page.dart';
 import 'package:academic_life/features/home/presentation/bloc/home/home_bloc.dart';
 import 'package:academic_life/features/home/presentation/pages/home_page.dart';
 import 'package:academic_life/features/profile/presentation/bloc/profile/profile_bloc.dart';
@@ -30,6 +33,7 @@ class MainNavigation {
   static const String subscription = '/subscription';
   static const String profile = '/profile';
   static const String finance = '/finance';
+  static const String financePaymentDetail = '/finance/payment';
   static const String home = '/';
 }
 
@@ -104,6 +108,19 @@ GoRouter get mainRouter {
           create: (context) => di.get<FinanceBloc>(),
           child: const FinancePage(),
         ),
+      ),
+      GoRoute(
+        path: MainNavigation.financePaymentDetail,
+        builder: (context, state) {
+          final payment = state.extra as PaymentEntity;
+          return BlocProvider(
+            create: (context) =>
+                di.getWithParam<FinancePaymentDetailBloc, PaymentEntity>(
+                  payment,
+                ),
+            child: const FinancePaymentDetailPage(isTablet: false),
+          );
+        },
       ),
     ],
   );

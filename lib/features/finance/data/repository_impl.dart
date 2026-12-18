@@ -17,6 +17,11 @@ class FinanceRepositoryImpl implements FinanceRepository {
   }
 
   @override
+  Stream<PaymentEntity?> watchPayment(String id) {
+    return financeDatabase.watchPayment(id).map((model) => model?.toEntity());
+  }
+
+  @override
   Stream<FinanceSummaryEntity?> watchSummary() {
     return financeDatabase.watchSummary().map((model) => model?.toEntity());
   }

@@ -1,20 +1,24 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
+import 'package:academic_life/di/dependecies_manager.dart';
 import 'package:academic_life/features/finance/domain/entities/payment_entity.dart';
 import 'package:academic_life/features/finance/presentation/bloc/finance/finance_bloc.dart';
 import 'package:academic_life/features/finance/presentation/bloc/finance/finance_event.dart';
 import 'package:academic_life/features/finance/presentation/bloc/finance/finance_state.dart';
+import 'package:academic_life/features/finance/presentation/bloc/payment_detail/finance_payment_detail_bloc.dart';
 import 'package:academic_life/features/finance/presentation/components/finance_empty_state.dart';
 import 'package:academic_life/features/finance/presentation/components/finance_filter_bar.dart';
 import 'package:academic_life/features/finance/presentation/components/finance_kpi_grid.dart';
 import 'package:academic_life/features/finance/presentation/components/finance_payment_card.dart';
-import 'package:academic_life/features/finance/presentation/components/finance_payment_detail_page.dart';
 import 'package:academic_life/features/finance/presentation/components/finance_payment_form_dialog.dart';
 import 'package:academic_life/features/finance/presentation/components/finance_payments_table.dart';
 import 'package:academic_life/features/finance/presentation/l10n/finance_error_localizer.dart';
+import 'package:academic_life/features/finance/presentation/pages/finance_payment_detail_page.dart';
 import 'package:academic_life/l10n/app_localizations.dart';
+import 'package:academic_life/main_navigation.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class FinancePage extends StatefulWidget {
   const FinancePage({super.key});
@@ -61,10 +65,7 @@ class _FinancePageState extends State<FinancePage> {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              SnackBar(
-                content: Text(text),
-                backgroundColor: colorScheme.error,
-              ),
+              SnackBar(content: Text(text), backgroundColor: colorScheme.error),
             );
           context.read<FinanceBloc>().add(const FinanceFeedbackClearedEvent());
         } else if (feedback != null) {
@@ -524,7 +525,12 @@ class _FinancePageState extends State<FinancePage> {
   }
 
   void _openNewPayment(BuildContext context, {required bool isTablet}) {
-    FinancePaymentFormDialog.show(context, isTablet: isTablet);
+    final bloc = context.read<FinanceBloc>();
+    FinancePaymentFormDialog.show(
+      context,
+      isTablet: isTablet,
+      onSubmit: (payment) => bloc.add(FinancePaymentAddedEvent(payment)),
+    );
   }
 
   void _openPaymentDetail(
@@ -532,10 +538,18 @@ class _FinancePageState extends State<FinancePage> {
     PaymentEntity payment, {
     required bool isTablet,
   }) {
-    FinancePaymentDetailPage.show(
-      context,
-      payment: payment,
-      isTablet: isTablet,
-    );
+    if (isTablet) {
+      showDialog<void>(
+        context: context,
+        builder: (_) => BlocProvider(
+          create: (_) => DependenciesManager.instance
+              .getWithParam<FinancePaymentDetailBloc, PaymentEntity>(payment),
+          child: const FinancePaymentDetailPage(isTablet: true),
+        ),
+      );
+      return;
+    }
+
+    context.push(MainNavigation.financePaymentDetail, extra: payment);
   }
 }

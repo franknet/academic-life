@@ -4,8 +4,6 @@ import 'package:academic_life/features/finance/domain/entities/finance_exception
 import 'package:academic_life/features/finance/domain/entities/finance_summary_entity.dart';
 import 'package:academic_life/features/finance/domain/entities/payment_entity.dart';
 import 'package:academic_life/features/finance/domain/usecases/add_payment_use_case.dart';
-import 'package:academic_life/features/finance/domain/usecases/delete_payment_use_case.dart';
-import 'package:academic_life/features/finance/domain/usecases/update_payment_use_case.dart';
 import 'package:academic_life/features/finance/domain/usecases/watch_finance_summary_use_case.dart';
 import 'package:academic_life/features/finance/domain/usecases/watch_payments_use_case.dart';
 import 'package:academic_life/features/finance/presentation/bloc/finance/finance_event.dart';
@@ -17,8 +15,6 @@ class FinanceBloc extends Bloc<FinanceEvent, FinanceState> {
   final WatchPaymentsUseCase watchPaymentsUseCase;
   final WatchFinanceSummaryUseCase watchFinanceSummaryUseCase;
   final AddPaymentUseCase addPaymentUseCase;
-  final UpdatePaymentUseCase updatePaymentUseCase;
-  final DeletePaymentUseCase deletePaymentUseCase;
 
   StreamSubscription<List<PaymentEntity>>? _paymentsSub;
   StreamSubscription<FinanceSummaryEntity?>? _summarySub;
@@ -27,8 +23,6 @@ class FinanceBloc extends Bloc<FinanceEvent, FinanceState> {
     required this.watchPaymentsUseCase,
     required this.watchFinanceSummaryUseCase,
     required this.addPaymentUseCase,
-    required this.updatePaymentUseCase,
-    required this.deletePaymentUseCase,
   }) : super(const FinanceState()) {
     on<FinanceInitializedEvent>(_onInitialized);
     on<FinancePaymentsUpdatedEvent>(_onPaymentsUpdated);
@@ -37,8 +31,6 @@ class FinanceBloc extends Bloc<FinanceEvent, FinanceState> {
     on<FinanceSearchChangedEvent>(_onSearchChanged);
     on<FinanceFilterChangedEvent>(_onFilterChanged);
     on<FinancePaymentAddedEvent>(_onPaymentAdded);
-    on<FinancePaymentUpdatedEvent>(_onPaymentUpdated);
-    on<FinancePaymentDeletedEvent>(_onPaymentDeleted);
     on<FinanceFeedbackClearedEvent>(_onFeedbackCleared);
   }
 
@@ -196,84 +188,6 @@ class FinanceBloc extends Bloc<FinanceEvent, FinanceState> {
         state.copyWith(
           status: FinancePageStatus.loaded,
           error: FinanceUiError.saveFailed,
-          errorMessage: e.toString(),
-        ),
-      );
-    }
-  }
-
-  Future<void> _onPaymentUpdated(
-    FinancePaymentUpdatedEvent event,
-    Emitter<FinanceState> emit,
-  ) async {
-    emit(
-      state.copyWith(
-        status: FinancePageStatus.submitting,
-        clearError: true,
-        clearFeedback: true,
-      ),
-    );
-
-    try {
-      await updatePaymentUseCase(event.payment);
-      emit(
-        state.copyWith(
-          status: FinancePageStatus.loaded,
-          feedback: FinanceUiFeedback.updated,
-        ),
-      );
-    } on FinanceException catch (e) {
-      emit(
-        state.copyWith(
-          status: FinancePageStatus.loaded,
-          error: FinanceUiError.fromException(e.type),
-          errorMessage: e.message,
-        ),
-      );
-    } catch (e) {
-      emit(
-        state.copyWith(
-          status: FinancePageStatus.loaded,
-          error: FinanceUiError.updateFailed,
-          errorMessage: e.toString(),
-        ),
-      );
-    }
-  }
-
-  Future<void> _onPaymentDeleted(
-    FinancePaymentDeletedEvent event,
-    Emitter<FinanceState> emit,
-  ) async {
-    emit(
-      state.copyWith(
-        status: FinancePageStatus.submitting,
-        clearError: true,
-        clearFeedback: true,
-      ),
-    );
-
-    try {
-      await deletePaymentUseCase(event.id);
-      emit(
-        state.copyWith(
-          status: FinancePageStatus.loaded,
-          feedback: FinanceUiFeedback.deleted,
-        ),
-      );
-    } on FinanceException catch (e) {
-      emit(
-        state.copyWith(
-          status: FinancePageStatus.loaded,
-          error: FinanceUiError.fromException(e.type),
-          errorMessage: e.message,
-        ),
-      );
-    } catch (e) {
-      emit(
-        state.copyWith(
-          status: FinancePageStatus.loaded,
-          error: FinanceUiError.deleteFailed,
           errorMessage: e.toString(),
         ),
       );

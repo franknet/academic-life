@@ -5,8 +5,6 @@ import 'package:academic_life/features/finance/domain/entities/finance_summary_e
 import 'package:academic_life/features/finance/domain/entities/payment_entity.dart';
 import 'package:academic_life/features/finance/domain/repository.dart';
 import 'package:academic_life/features/finance/domain/usecases/add_payment_use_case.dart';
-import 'package:academic_life/features/finance/domain/usecases/delete_payment_use_case.dart';
-import 'package:academic_life/features/finance/domain/usecases/update_payment_use_case.dart';
 import 'package:academic_life/features/finance/domain/usecases/watch_finance_summary_use_case.dart';
 import 'package:academic_life/features/finance/domain/usecases/watch_payments_use_case.dart';
 import 'package:academic_life/features/finance/presentation/bloc/finance/finance_bloc.dart';
@@ -18,16 +16,19 @@ import 'package:flutter_test/flutter_test.dart';
 class _FakeFinanceRepository implements FinanceRepository {
   final StreamController<List<PaymentEntity>> paymentsController =
       StreamController<List<PaymentEntity>>.broadcast();
+  final StreamController<PaymentEntity?> paymentController =
+      StreamController<PaymentEntity?>.broadcast();
   final StreamController<FinanceSummaryEntity?> summaryController =
       StreamController<FinanceSummaryEntity?>.broadcast();
 
   final List<PaymentEntity> addedPayments = [];
-  final List<PaymentEntity> updatedPayments = [];
-  final List<String> deletedIds = [];
   String? serverErrorOnAdd;
 
   @override
   Stream<List<PaymentEntity>> watchPayments() => paymentsController.stream;
+
+  @override
+  Stream<PaymentEntity?> watchPayment(String id) => paymentController.stream;
 
   @override
   Stream<FinanceSummaryEntity?> watchSummary() => summaryController.stream;
@@ -44,17 +45,14 @@ class _FakeFinanceRepository implements FinanceRepository {
   }
 
   @override
-  Future<void> updatePayment(PaymentEntity payment) async {
-    updatedPayments.add(payment);
-  }
+  Future<void> updatePayment(PaymentEntity payment) async {}
 
   @override
-  Future<void> deletePayment(String id) async {
-    deletedIds.add(id);
-  }
+  Future<void> deletePayment(String id) async {}
 
   Future<void> dispose() async {
     await paymentsController.close();
+    await paymentController.close();
     await summaryController.close();
   }
 }
@@ -64,8 +62,6 @@ FinanceBloc _buildBloc(_FakeFinanceRepository repo) {
     watchPaymentsUseCase: WatchPaymentsUseCase(repository: repo),
     watchFinanceSummaryUseCase: WatchFinanceSummaryUseCase(repository: repo),
     addPaymentUseCase: AddPaymentUseCase(repository: repo),
-    updatePaymentUseCase: UpdatePaymentUseCase(repository: repo),
-    deletePaymentUseCase: DeletePaymentUseCase(repository: repo),
   );
 }
 
@@ -130,7 +126,7 @@ void main() {
     expect(bloc.state.filteredPayments.map((e) => e.id).toList(), ['2']);
   });
 
-  test('forwards raw add/update/delete payloads directly to backend repository', () async {
+  test('forwards raw add payload directly to backend repository', () async {
     bloc.add(const FinanceInitializedEvent());
     await Future<void>.delayed(Duration.zero);
 
@@ -147,24 +143,6 @@ void main() {
 
     expect(repo.addedPayments, [rawPayment]);
     expect(bloc.state.feedback, FinanceUiFeedback.added);
-
-    const edited = PaymentEntity(
-      id: 'p-1',
-      userId: 'uid-1',
-      type: 'TX',
-      dueDate: '2026-11-10',
-      documentValue: '15,00',
-      status: 'OK',
-    );
-    bloc.add(const FinancePaymentUpdatedEvent(edited));
-    await Future<void>.delayed(Duration.zero);
-    expect(repo.updatedPayments, [edited]);
-    expect(bloc.state.feedback, FinanceUiFeedback.updated);
-
-    bloc.add(const FinancePaymentDeletedEvent('p-1'));
-    await Future<void>.delayed(Duration.zero);
-    expect(repo.deletedIds, ['p-1']);
-    expect(bloc.state.feedback, FinanceUiFeedback.deleted);
   });
 
   test('propagates server validation/save error messages from backend', () async {

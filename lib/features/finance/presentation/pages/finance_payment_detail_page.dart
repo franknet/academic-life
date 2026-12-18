@@ -1,7 +1,9 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
 import 'package:academic_life/features/finance/domain/entities/payment_entity.dart';
-import 'package:academic_life/features/finance/presentation/bloc/finance/finance_bloc.dart';
-import 'package:academic_life/features/finance/presentation/bloc/finance/finance_state.dart';
+import 'package:academic_life/features/finance/presentation/bloc/payment_detail/finance_payment_detail_bloc.dart';
+import 'package:academic_life/features/finance/presentation/bloc/payment_detail/finance_payment_detail_event.dart';
+import 'package:academic_life/features/finance/presentation/bloc/payment_detail/finance_payment_detail_selectors.dart';
+import 'package:academic_life/features/finance/presentation/bloc/payment_detail/finance_payment_detail_state.dart';
 import 'package:academic_life/features/finance/presentation/components/finance_payment_form_dialog.dart';
 import 'package:academic_life/features/finance/presentation/utils/server_color_parser.dart';
 import 'package:academic_life/l10n/app_localizations.dart';
@@ -9,55 +11,37 @@ import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class FinancePaymentDetailPage extends StatelessWidget {
-  final PaymentEntity initialPayment;
+class FinancePaymentDetailPage extends StatefulWidget {
   final bool isTablet;
 
-  const FinancePaymentDetailPage({
-    super.key,
-    required this.initialPayment,
-    required this.isTablet,
-  });
+  const FinancePaymentDetailPage({super.key, required this.isTablet});
 
-  static Future<void> show(
-    BuildContext context, {
-    required PaymentEntity payment,
-    required bool isTablet,
-  }) {
-    final bloc = context.read<FinanceBloc>();
+  @override
+  State<FinancePaymentDetailPage> createState() =>
+      _FinancePaymentDetailPageState();
+}
 
-    if (isTablet) {
-      return showDialog<void>(
-        context: context,
-        builder: (_) => BlocProvider.value(
-          value: bloc,
-          child: FinancePaymentDetailPage(
-            initialPayment: payment,
-            isTablet: true,
-          ),
-        ),
-      );
-    }
+class _FinancePaymentDetailPageState extends State<FinancePaymentDetailPage> {
+  bool _hasPopped = false;
 
-    return Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => BlocProvider.value(
-          value: bloc,
-          child: FinancePaymentDetailPage(
-            initialPayment: payment,
-            isTablet: false,
-          ),
-        ),
-      ),
+  @override
+  void initState() {
+    super.initState();
+    context.read<FinancePaymentDetailBloc>().add(
+      const FinancePaymentDetailInitializedEvent(),
     );
   }
 
-  PaymentEntity? _resolveCurrentPayment(FinanceState state) {
-    if (initialPayment.id == null) return initialPayment;
-    for (final item in state.payments) {
-      if (item.id == initialPayment.id) return item;
-    }
-    return null;
+  void _openEditDialog(BuildContext context, PaymentEntity payment) {
+    final bloc = context.read<FinancePaymentDetailBloc>();
+    FinancePaymentFormDialog.show(
+      context,
+      initialPayment: payment,
+      isTablet: widget.isTablet,
+      onSubmit: (updated) =>
+          bloc.add(FinancePaymentDetailUpdatedEvent(updated)),
+      onDelete: () => bloc.add(const FinancePaymentDetailDeletedEvent()),
+    );
   }
 
   @override
@@ -65,125 +49,167 @@ class FinancePaymentDetailPage extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context);
 
-    return BlocBuilder<FinanceBloc, FinanceState>(
-      builder: (context, state) {
-        final payment = _resolveCurrentPayment(state) ?? initialPayment;
+    return BlocListener<FinancePaymentDetailBloc, FinancePaymentDetailState>(
+      listenWhen: (previous, current) =>
+          previous.error != current.error ||
+          previous.errorMessage != current.errorMessage ||
+          previous.feedback != current.feedback ||
+          previous.status != current.status,
+      listener: (context, state) {
+        final error = state.error;
+        final feedback = state.feedback;
 
-        if (isTablet) {
-          return Dialog(
+        if (error != null) {
+          final text =
+              (state.errorMessage != null && state.errorMessage!.isNotEmpty)
+              ? state.errorMessage!
+              : error.localize(l10n);
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(content: Text(text), backgroundColor: colorScheme.error),
+            );
+          context.read<FinancePaymentDetailBloc>().add(
+            const FinancePaymentDetailFeedbackClearedEvent(),
+          );
+        } else if (feedback != null) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(feedback.localize(l10n)),
+                backgroundColor: colorScheme.tertiary,
+              ),
+            );
+          context.read<FinancePaymentDetailBloc>().add(
+            const FinancePaymentDetailFeedbackClearedEvent(),
+          );
+        }
+
+        if (state.status == FinancePaymentDetailStatus.deleted && !_hasPopped) {
+          _hasPopped = true;
+          Navigator.of(context).pop();
+        }
+      },
+      child: FinancePaymentDetailPaymentSelector(
+        selector: (state) => state.payment,
+        builder: (context, payment) {
+          if (widget.isTablet) {
+            return Dialog(
+              backgroundColor: colorScheme.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16.0),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: 640.0,
+                  maxHeight: 740.0,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        24.0,
+                        18.0,
+                        16.0,
+                        14.0,
+                      ),
+                      child: Row(
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.financeTitle.toUpperCase(),
+                                style: AppTextStyle.bold12.copyWith(
+                                  fontSize: 11.0,
+                                  color: colorScheme.primary,
+                                ),
+                              ),
+                              Text(
+                                l10n.financeDetailTitle,
+                                style: AppTextStyle.bold20.copyWith(
+                                  color: colorScheme.onSurface,
+                                ),
+                              ),
+                            ],
+                          ).expanded(),
+                          OutlinedButton.icon(
+                            onPressed: () => _openEditDialog(context, payment),
+                            icon: const Icon(Icons.edit, size: 16.0),
+                            label: Text(
+                              l10n.financeEditAction,
+                              style: AppTextStyle.bold12,
+                            ),
+                          ),
+                          const SizedBox(width: 8.0),
+                          IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: () => Navigator.of(context).pop(),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Divider(
+                      height: 1.0,
+                      color: colorScheme.outlineVariant.withValues(alpha: 0.5),
+                    ),
+                    Flexible(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.all(24.0),
+                        child: _buildBody(context, payment),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+
+          return Scaffold(
             backgroundColor: colorScheme.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16.0),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 640.0, maxHeight: 740.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
+            appBar: AppBar(
+              backgroundColor: colorScheme.surfaceContainerLowest,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24.0, 18.0, 16.0, 14.0),
-                    child: Row(
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.financeTitle.toUpperCase(),
-                              style: AppTextStyle.bold12.copyWith(
-                                fontSize: 11.0,
-                                color: colorScheme.primary,
-                              ),
-                            ),
-                            Text(
-                              l10n.financeDetailTitle,
-                              style: AppTextStyle.bold20.copyWith(
-                                color: colorScheme.onSurface,
-                              ),
-                            ),
-                          ],
-                        ).expanded(),
-                        OutlinedButton.icon(
-                          onPressed: () => FinancePaymentFormDialog.show(
-                            context,
-                            initialPayment: payment,
-                            isTablet: true,
-                          ),
-                          icon: const Icon(Icons.edit, size: 16.0),
-                          label: Text(
-                            l10n.financeEditAction,
-                            style: AppTextStyle.bold12,
-                          ),
-                        ),
-                        const SizedBox(width: 8.0),
-                        IconButton(
-                          icon: const Icon(Icons.close),
-                          onPressed: () => Navigator.of(context).pop(),
-                        ),
-                      ],
+                  Text(
+                    l10n.financeTitle.toUpperCase(),
+                    style: AppTextStyle.bold12.copyWith(
+                      fontSize: 11.0,
+                      color: colorScheme.primary,
                     ),
                   ),
-                  Divider(
-                    height: 1.0,
-                    color: colorScheme.outlineVariant.withValues(alpha: 0.5),
-                  ),
-                  Flexible(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(24.0),
-                      child: _buildBody(context, payment),
+                  Text(
+                    l10n.financeDetailTitle,
+                    style: AppTextStyle.bold16.copyWith(
+                      color: colorScheme.onSurface,
                     ),
                   ),
                 ],
               ),
-            ),
-          );
-        }
-
-        return Scaffold(
-          backgroundColor: colorScheme.surface,
-          appBar: AppBar(
-            backgroundColor: colorScheme.surfaceContainerLowest,
-            surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.financeTitle.toUpperCase(),
-                  style: AppTextStyle.bold12.copyWith(
-                    fontSize: 11.0,
-                    color: colorScheme.primary,
+              actions: [
+                TextButton.icon(
+                  onPressed: () => _openEditDialog(context, payment),
+                  icon: const Icon(Icons.edit, size: 18.0),
+                  label: Text(
+                    l10n.financeEditAction,
+                    style: AppTextStyle.bold14,
                   ),
-                ),
-                Text(
-                  l10n.financeDetailTitle,
-                  style: AppTextStyle.bold16.copyWith(
-                    color: colorScheme.onSurface,
-                  ),
-                ),
+                ).withPadding(const EdgeInsets.only(right: 8.0)),
               ],
             ),
-            actions: [
-              TextButton.icon(
-                onPressed: () => FinancePaymentFormDialog.show(
-                  context,
-                  initialPayment: payment,
-                  isTablet: false,
-                ),
-                icon: const Icon(Icons.edit, size: 18.0),
-                label: Text(
-                  l10n.financeEditAction,
-                  style: AppTextStyle.bold14,
-                ),
-              ).withPadding(const EdgeInsets.only(right: 8.0)),
-            ],
-          ),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(16.0),
-            child: _buildBody(context, payment).safeArea(),
-          ),
-        );
-      },
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16.0),
+              child: _buildBody(context, payment).safeArea(),
+            ),
+          );
+        },
+      ),
     );
   }
 

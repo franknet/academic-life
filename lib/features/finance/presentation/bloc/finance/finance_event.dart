@@ -69,24 +69,6 @@ class FinancePaymentAddedEvent extends FinanceEvent {
   List<Object?> get props => [payment];
 }
 
-class FinancePaymentUpdatedEvent extends FinanceEvent {
-  final PaymentEntity payment;
-
-  const FinancePaymentUpdatedEvent(this.payment);
-
-  @override
-  List<Object?> get props => [payment];
-}
-
-class FinancePaymentDeletedEvent extends FinanceEvent {
-  final String id;
-
-  const FinancePaymentDeletedEvent(this.id);
-
-  @override
-  List<Object?> get props => [id];
-}
-
 class FinanceFeedbackClearedEvent extends FinanceEvent {
   const FinanceFeedbackClearedEvent();
 }

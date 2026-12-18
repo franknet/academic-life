@@ -4,6 +4,8 @@ import 'package:academic_life/features/finance/domain/entities/payment_entity.da
 abstract class FinanceRepository {
   Stream<List<PaymentEntity>> watchPayments();
 
+  Stream<PaymentEntity?> watchPayment(String id);
+
   Stream<FinanceSummaryEntity?> watchSummary();
 
   Future<void> addPayment(PaymentEntity payment);

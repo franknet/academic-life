@@ -48,6 +48,21 @@ class FinanceDatabase {
     });
   }
 
+  Stream<PaymentModel?> watchPayment(String id) {
+    final user = authDataSource.currentUser;
+    if (user == null || user.id.isEmpty || id.isEmpty) {
+      return Stream.error(
+        const FinanceException(FinanceErrorType.unauthenticated),
+      );
+    }
+
+    return _paymentsCollection(user.id).doc(id).snapshots().map((snapshot) {
+      final data = snapshot.data();
+      if (!snapshot.exists || data == null) return null;
+      return PaymentModel.fromJson({...data, 'id': snapshot.id});
+    });
+  }
+
   Stream<FinanceSummaryModel?> watchSummary() {
     final user = authDataSource.currentUser;
     if (user == null || user.id.isEmpty) {

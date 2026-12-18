@@ -1,39 +1,39 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
 import 'package:academic_life/features/finance/domain/entities/payment_additional_field_entity.dart';
 import 'package:academic_life/features/finance/domain/entities/payment_entity.dart';
-import 'package:academic_life/features/finance/presentation/bloc/finance/finance_bloc.dart';
-import 'package:academic_life/features/finance/presentation/bloc/finance/finance_event.dart';
 import 'package:academic_life/l10n/app_localizations.dart';
 import 'package:academic_life/ui/styles/text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class FinancePaymentFormDialog extends StatefulWidget {
   final PaymentEntity? initialPayment;
   final bool isTablet;
+  final ValueChanged<PaymentEntity> onSubmit;
+  final VoidCallback? onDelete;
 
   const FinancePaymentFormDialog({
     super.key,
     this.initialPayment,
     required this.isTablet,
+    required this.onSubmit,
+    this.onDelete,
   });
 
   static Future<void> show(
     BuildContext context, {
     PaymentEntity? initialPayment,
     required bool isTablet,
+    required ValueChanged<PaymentEntity> onSubmit,
+    VoidCallback? onDelete,
   }) {
-    final bloc = context.read<FinanceBloc>();
-
     if (isTablet) {
       return showDialog<void>(
         context: context,
-        builder: (_) => BlocProvider.value(
-          value: bloc,
-          child: FinancePaymentFormDialog(
-            initialPayment: initialPayment,
-            isTablet: true,
-          ),
+        builder: (_) => FinancePaymentFormDialog(
+          initialPayment: initialPayment,
+          isTablet: true,
+          onSubmit: onSubmit,
+          onDelete: onDelete,
         ),
       );
     }
@@ -41,12 +41,11 @@ class FinancePaymentFormDialog extends StatefulWidget {
     return Navigator.of(context).push<void>(
       MaterialPageRoute(
         fullscreenDialog: true,
-        builder: (_) => BlocProvider.value(
-          value: bloc,
-          child: FinancePaymentFormDialog(
-            initialPayment: initialPayment,
-            isTablet: false,
-          ),
+        builder: (_) => FinancePaymentFormDialog(
+          initialPayment: initialPayment,
+          isTablet: false,
+          onSubmit: onSubmit,
+          onDelete: onDelete,
         ),
       ),
     );
@@ -470,7 +469,7 @@ class _FinancePaymentFormDialogState extends State<FinancePaymentFormDialog> {
       ),
       child: Row(
         children: [
-          if (_isEditing)
+          if (_isEditing && widget.onDelete != null)
             SizedBox(
               height: 46.0,
               child: FilledButton.icon(
@@ -748,14 +747,15 @@ class _FinancePaymentFormDialogState extends State<FinancePaymentFormDialog> {
 
   void _handleDelete() {
     final id = widget.initialPayment?.id;
-    if (id == null || id.isEmpty) return;
+    final onDelete = widget.onDelete;
+    if (id == null || id.isEmpty || onDelete == null) return;
 
     if (!_confirmDelete) {
       setState(() => _confirmDelete = true);
       return;
     }
 
-    context.read<FinanceBloc>().add(FinancePaymentDeletedEvent(id));
+    onDelete();
     Navigator.of(context).pop();
   }
 
@@ -791,11 +791,7 @@ class _FinancePaymentFormDialogState extends State<FinancePaymentFormDialog> {
       additionalFields: fields,
     );
 
-    if (_isEditing) {
-      context.read<FinanceBloc>().add(FinancePaymentUpdatedEvent(payload));
-    } else {
-      context.read<FinanceBloc>().add(FinancePaymentAddedEvent(payload));
-    }
+    widget.onSubmit(payload);
     Navigator.of(context).pop();
   }
 }
