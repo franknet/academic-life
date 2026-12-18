@@ -2502,5 +2502,195 @@
   "scheduleErrorUnknown": "Ocorreu um erro inesperado na agenda.",
   "@scheduleErrorUnknown": {
     "description": "Erro desconhecido na agenda"
+  },
+  "dashboardTitle": "Início",
+  "@dashboardTitle": {
+    "description": "Título principal da página inicial/dashboard"
+  },
+  "dashboardGreetingNamed": "Olá, {name}! 👋",
+  "@dashboardGreetingNamed": {
+    "description": "Saudação personalizada com o nome do estudante",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardGreetingGeneric": "Olá! 👋",
+  "@dashboardGreetingGeneric": {
+    "description": "Saudação padrão quando o nome do usuário não está disponível"
+  },
+  "dashboardGreetingEmptySubtitle": "Bem-vindo ao Academic Life. Comece configurando seu semestre letivo.",
+  "@dashboardGreetingEmptySubtitle": {
+    "description": "Subtítulo exibido no dashboard quando não há dados cadastrados"
+  },
+  "dashboardSemesterCaption": "Semestre Corrente",
+  "@dashboardSemesterCaption": {
+    "description": "Legenda do seletor de semestre no cabeçalho do dashboard"
+  },
+  "dashboardRetryAction": "Tentar novamente",
+  "@dashboardRetryAction": {
+    "description": "Botão para tentar carregar novamente o dashboard"
+  },
+  "dashboardWeightedAverageTitle": "Média Geral Ponderada",
+  "@dashboardWeightedAverageTitle": {
+    "description": "Título do card principal de média geral ponderada"
+  },
+  "dashboardWeightedAverageSubtitle": "Coeficiente Acumulado (CR)",
+  "@dashboardWeightedAverageSubtitle": {
+    "description": "Subtítulo do card de média geral ponderada"
+  },
+  "dashboardNoDataBadge": "Sem dados",
+  "@dashboardNoDataBadge": {
+    "description": "Badge exibido quando ainda não existem dados acadêmicos"
+  },
+  "dashboardNoConsolidatedData": "Sem dados consolidados",
+  "@dashboardNoConsolidatedData": {
+    "description": "Rótulo exibido abaixo do indicador quando não há notas consolidadas"
+  },
+  "dashboardEmptyPerformanceSubtitle": "Nenhuma nota registrada ainda. Cadastre suas disciplinas para acompanhar sua média ponderada e aprovação.",
+  "@dashboardEmptyPerformanceSubtitle": {
+    "description": "Descrição exibida no card de desempenho quando não há disciplinas"
+  },
+  "dashboardImportPortalAction": "Importar do Portal",
+  "@dashboardImportPortalAction": {
+    "description": "Botão para importar dados do portal acadêmico"
+  },
+  "dashboardAddDisciplineAction": "Cadastrar Disciplina",
+  "@dashboardAddDisciplineAction": {
+    "description": "Botão para ir ao cadastro de disciplinas"
+  },
+  "dashboardInsightPrefix": "Orientação Inteligente",
+  "@dashboardInsightPrefix": {
+    "description": "Prefixo do banner de orientação do servidor no card de desempenho"
+  },
+  "dashboardActiveDisciplinesTitle": "Disciplinas Ativas",
+  "@dashboardActiveDisciplinesTitle": {
+    "description": "Título do card de disciplinas ativas"
+  },
+  "dashboardActiveDisciplinesEmptyValue": "0 Matrículas",
+  "@dashboardActiveDisciplinesEmptyValue": {
+    "description": "Valor exibido quando não há disciplinas ativas"
+  },
+  "dashboardActiveDisciplinesEmptySubtitle": "Nenhuma cadastrada",
+  "@dashboardActiveDisciplinesEmptySubtitle": {
+    "description": "Subtítulo quando não há disciplinas ativas"
+  },
+  "dashboardViewDisciplinesAction": "Ver disciplinas",
+  "@dashboardViewDisciplinesAction": {
+    "description": "Link para navegar à aba de disciplinas"
+  },
+  "dashboardApprovalRateTitle": "Taxa de Aprovação",
+  "@dashboardApprovalRateTitle": {
+    "description": "Título do card de taxa de aprovação"
+  },
+  "dashboardApprovalRateEmptySubtitle": "Aguardando dados",
+  "@dashboardApprovalRateEmptySubtitle": {
+    "description": "Subtítulo do card de aprovação quando ainda não há notas"
+  },
+  "dashboardGradeEvolutionTitle": "Evolução de Notas",
+  "@dashboardGradeEvolutionTitle": {
+    "description": "Título do card do gráfico de evolução de notas"
+  },
+  "dashboardGradeEvolutionSubtitle": "Trajetória avaliativa do semestre",
+  "@dashboardGradeEvolutionSubtitle": {
+    "description": "Subtítulo padrão do gráfico de evolução de notas"
+  },
+  "dashboardGradeEvolutionEmptyTitle": "Histórico em branco",
+  "@dashboardGradeEvolutionEmptyTitle": {
+    "description": "Título do gráfico quando não há notas lançadas"
+  },
+  "dashboardGradeEvolutionEmptySubtitle": "Seu gráfico de evolução aparecerá aqui após o lançamento das primeiras notas.",
+  "@dashboardGradeEvolutionEmptySubtitle": {
+    "description": "Subtítulo explicativo quando o gráfico de notas está vazio"
+  },
+  "dashboardGradeEvolutionFullAnalysisAction": "Análise completa",
+  "@dashboardGradeEvolutionFullAnalysisAction": {
+    "description": "Ação de rodapé do card de evolução de notas"
+  },
+  "dashboardUpcomingEventsTitle": "Próximos Compromissos",
+  "@dashboardUpcomingEventsTitle": {
+    "description": "Título da seção de próximos compromissos"
+  },
+  "dashboardViewFullScheduleAction": "Ver agenda",
+  "@dashboardViewFullScheduleAction": {
+    "description": "Link para abrir a agenda quando não há contador"
+  },
+  "dashboardViewFullScheduleWithCount": "Ver agenda completa ({count})",
+  "@dashboardViewFullScheduleWithCount": {
+    "description": "Link para abrir a agenda com total de compromissos",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardUpcomingEmptyTitle": "Nenhum compromisso agendado",
+  "@dashboardUpcomingEmptyTitle": {
+    "description": "Título quando não há próximos compromissos"
+  },
+  "dashboardUpcomingEmptySubtitle": "Mantenha o controle de provas, entregas de trabalhos e aulas extras em uma única linha do tempo.",
+  "@dashboardUpcomingEmptySubtitle": {
+    "description": "Subtítulo quando não há próximos compromissos"
+  },
+  "dashboardAddEventAction": "Adicionar evento",
+  "@dashboardAddEventAction": {
+    "description": "Botão para abrir a agenda e adicionar evento"
+  },
+  "dashboardNextPaymentTitle": "Próxima Mensalidade",
+  "@dashboardNextPaymentTitle": {
+    "description": "Título do card de próxima mensalidade"
+  },
+  "dashboardFinanceSummaryTitle": "Resumo Financeiro",
+  "@dashboardFinanceSummaryTitle": {
+    "description": "Título do card financeiro quando não há mensalidade"
+  },
+  "dashboardFinanceRegularBadge": "Regular",
+  "@dashboardFinanceRegularBadge": {
+    "description": "Badge padrão quando não há pendências financeiras"
+  },
+  "dashboardCopyPixBoletoAction": "Copiar Código Pix / Boleto",
+  "@dashboardCopyPixBoletoAction": {
+    "description": "Botão para copiar o código Pix ou linha digitável do boleto"
+  },
+  "dashboardPixBoletoCopiedFeedback": "Código de pagamento copiado para a área de transferência.",
+  "@dashboardPixBoletoCopiedFeedback": {
+    "description": "Confirmação após copiar código Pix/Boleto"
+  },
+  "dashboardViewFinanceHistoryAction": "Histórico financeiro detalhado",
+  "@dashboardViewFinanceHistoryAction": {
+    "description": "Link para abrir a aba financeira"
+  },
+  "dashboardFinanceEmptyTitle": "Nenhuma mensalidade cadastrada",
+  "@dashboardFinanceEmptyTitle": {
+    "description": "Título do card financeiro quando não há lançamentos"
+  },
+  "dashboardFinanceEmptySubtitle": "Monitore boletos, parcelas semestrais e comprovantes de pagamento sem surpresas.",
+  "@dashboardFinanceEmptySubtitle": {
+    "description": "Subtítulo do card financeiro quando não há lançamentos"
+  },
+  "dashboardRegisterPaymentAction": "Registrar pagamento",
+  "@dashboardRegisterPaymentAction": {
+    "description": "Botão para navegar ao financeiro e registrar pagamento"
+  },
+  "dashboardFirstUseTipTitle": "Dica de primeiro uso",
+  "@dashboardFirstUseTipTitle": {
+    "description": "Título da dica exibida quando o dashboard está sem dados"
+  },
+  "dashboardFirstUseTipSubtitle": "Você pode sincronizar seu portal acadêmico automaticamente com suas credenciais institucionais para importar turmas, horários e histórico.",
+  "@dashboardFirstUseTipSubtitle": {
+    "description": "Conteúdo da dica de primeiro uso do dashboard"
+  },
+  "dashboardErrorUnauthenticated": "Sessão expirada. Faça login novamente.",
+  "@dashboardErrorUnauthenticated": {
+    "description": "Erro quando não há usuário autenticado no dashboard"
+  },
+  "dashboardErrorLoadFailed": "Não foi possível carregar o painel inicial.",
+  "@dashboardErrorLoadFailed": {
+    "description": "Erro ao carregar dados do dashboard"
+  },
+  "dashboardErrorUnknown": "Ocorreu um erro inesperado no painel inicial.",
+  "@dashboardErrorUnknown": {
+    "description": "Erro desconhecido no dashboard"
   }
 }

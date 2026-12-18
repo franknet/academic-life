@@ -1816,4 +1816,155 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get scheduleErrorUnknown => 'Ocorreu um erro inesperado na agenda.';
+
+  @override
+  String get dashboardTitle => 'Início';
+
+  @override
+  String dashboardGreetingNamed(String name) {
+    return 'Olá, $name! 👋';
+  }
+
+  @override
+  String get dashboardGreetingGeneric => 'Olá! 👋';
+
+  @override
+  String get dashboardGreetingEmptySubtitle =>
+      'Bem-vindo ao Academic Life. Comece configurando seu semestre letivo.';
+
+  @override
+  String get dashboardSemesterCaption => 'Semestre Corrente';
+
+  @override
+  String get dashboardRetryAction => 'Tentar novamente';
+
+  @override
+  String get dashboardWeightedAverageTitle => 'Média Geral Ponderada';
+
+  @override
+  String get dashboardWeightedAverageSubtitle => 'Coeficiente Acumulado (CR)';
+
+  @override
+  String get dashboardNoDataBadge => 'Sem dados';
+
+  @override
+  String get dashboardNoConsolidatedData => 'Sem dados consolidados';
+
+  @override
+  String get dashboardEmptyPerformanceSubtitle =>
+      'Nenhuma nota registrada ainda. Cadastre suas disciplinas para acompanhar sua média ponderada e aprovação.';
+
+  @override
+  String get dashboardImportPortalAction => 'Importar do Portal';
+
+  @override
+  String get dashboardAddDisciplineAction => 'Cadastrar Disciplina';
+
+  @override
+  String get dashboardInsightPrefix => 'Orientação Inteligente';
+
+  @override
+  String get dashboardActiveDisciplinesTitle => 'Disciplinas Ativas';
+
+  @override
+  String get dashboardActiveDisciplinesEmptyValue => '0 Matrículas';
+
+  @override
+  String get dashboardActiveDisciplinesEmptySubtitle => 'Nenhuma cadastrada';
+
+  @override
+  String get dashboardViewDisciplinesAction => 'Ver disciplinas';
+
+  @override
+  String get dashboardApprovalRateTitle => 'Taxa de Aprovação';
+
+  @override
+  String get dashboardApprovalRateEmptySubtitle => 'Aguardando dados';
+
+  @override
+  String get dashboardGradeEvolutionTitle => 'Evolução de Notas';
+
+  @override
+  String get dashboardGradeEvolutionSubtitle =>
+      'Trajetória avaliativa do semestre';
+
+  @override
+  String get dashboardGradeEvolutionEmptyTitle => 'Histórico em branco';
+
+  @override
+  String get dashboardGradeEvolutionEmptySubtitle =>
+      'Seu gráfico de evolução aparecerá aqui após o lançamento das primeiras notas.';
+
+  @override
+  String get dashboardGradeEvolutionFullAnalysisAction => 'Análise completa';
+
+  @override
+  String get dashboardUpcomingEventsTitle => 'Próximos Compromissos';
+
+  @override
+  String get dashboardViewFullScheduleAction => 'Ver agenda';
+
+  @override
+  String dashboardViewFullScheduleWithCount(int count) {
+    return 'Ver agenda completa ($count)';
+  }
+
+  @override
+  String get dashboardUpcomingEmptyTitle => 'Nenhum compromisso agendado';
+
+  @override
+  String get dashboardUpcomingEmptySubtitle =>
+      'Mantenha o controle de provas, entregas de trabalhos e aulas extras em uma única linha do tempo.';
+
+  @override
+  String get dashboardAddEventAction => 'Adicionar evento';
+
+  @override
+  String get dashboardNextPaymentTitle => 'Próxima Mensalidade';
+
+  @override
+  String get dashboardFinanceSummaryTitle => 'Resumo Financeiro';
+
+  @override
+  String get dashboardFinanceRegularBadge => 'Regular';
+
+  @override
+  String get dashboardCopyPixBoletoAction => 'Copiar Código Pix / Boleto';
+
+  @override
+  String get dashboardPixBoletoCopiedFeedback =>
+      'Código de pagamento copiado para a área de transferência.';
+
+  @override
+  String get dashboardViewFinanceHistoryAction =>
+      'Histórico financeiro detalhado';
+
+  @override
+  String get dashboardFinanceEmptyTitle => 'Nenhuma mensalidade cadastrada';
+
+  @override
+  String get dashboardFinanceEmptySubtitle =>
+      'Monitore boletos, parcelas semestrais e comprovantes de pagamento sem surpresas.';
+
+  @override
+  String get dashboardRegisterPaymentAction => 'Registrar pagamento';
+
+  @override
+  String get dashboardFirstUseTipTitle => 'Dica de primeiro uso';
+
+  @override
+  String get dashboardFirstUseTipSubtitle =>
+      'Você pode sincronizar seu portal acadêmico automaticamente com suas credenciais institucionais para importar turmas, horários e histórico.';
+
+  @override
+  String get dashboardErrorUnauthenticated =>
+      'Sessão expirada. Faça login novamente.';
+
+  @override
+  String get dashboardErrorLoadFailed =>
+      'Não foi possível carregar o painel inicial.';
+
+  @override
+  String get dashboardErrorUnknown =>
+      'Ocorreu um erro inesperado no painel inicial.';
 }

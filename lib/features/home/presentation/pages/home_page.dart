@@ -1,5 +1,7 @@
 import 'package:academic_life/core/extensions/widget_extensions.dart';
 import 'package:academic_life/di/dependecies_manager.dart';
+import 'package:academic_life/features/dashboard/presentation/bloc/dashboard/dashboard_bloc.dart';
+import 'package:academic_life/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_bloc.dart';
 import 'package:academic_life/features/disciplines/presentation/pages/disciplines_page.dart';
 import 'package:academic_life/features/finance/presentation/bloc/finance/finance_bloc.dart';
@@ -11,7 +13,6 @@ import 'package:academic_life/features/home/presentation/bloc/home/home_selector
 import 'package:academic_life/features/home/presentation/components/home_bottom_nav_bar.dart';
 import 'package:academic_life/features/home/presentation/components/home_nav_destination.dart';
 import 'package:academic_life/features/home/presentation/components/home_navigation_rail.dart';
-import 'package:academic_life/features/home/presentation/components/home_placeholder_view.dart';
 import 'package:academic_life/features/home/presentation/components/home_sidebar.dart';
 import 'package:academic_life/features/profile/presentation/bloc/profile/profile_bloc.dart';
 import 'package:academic_life/features/profile/presentation/pages/profile_page.dart';
@@ -36,7 +37,14 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     context.read<HomeBloc>().add(const HomeInitializedEvent());
     _pages = [
-      const _HomeTabPlaceholder(tab: HomeTab.dashboard),
+      BlocProvider(
+        create: (_) => DependenciesManager.instance.get<DashboardBloc>(),
+        child: DashboardPage(
+          onNavigateToDisciplines: () => _onTabSelected(HomeTab.disciplines),
+          onNavigateToSchedule: () => _onTabSelected(HomeTab.schedule),
+          onNavigateToFinance: () => _onTabSelected(HomeTab.finance),
+        ),
+      ),
       BlocProvider(
         create: (_) => DependenciesManager.instance.get<DisciplinesBloc>(),
         child: const DisciplinesPage(),
@@ -124,38 +132,5 @@ class _HomePageState extends State<HomePage> {
         );
       },
     );
-  }
-}
-
-class _HomeTabPlaceholder extends StatelessWidget {
-  final HomeTab tab;
-
-  const _HomeTabPlaceholder({required this.tab});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return switch (tab) {
-      HomeTab.dashboard => HomePlaceholderView(
-        icon: Icons.dashboard_outlined,
-        title: l10n.homeNavDashboard,
-      ),
-      HomeTab.disciplines => HomePlaceholderView(
-        icon: Icons.menu_book_outlined,
-        title: l10n.homeNavDisciplines,
-      ),
-      HomeTab.schedule => HomePlaceholderView(
-        icon: Icons.calendar_month_outlined,
-        title: l10n.homeNavSchedule,
-      ),
-      HomeTab.finance => HomePlaceholderView(
-        icon: Icons.account_balance_wallet_outlined,
-        title: l10n.homeNavFinance,
-      ),
-      HomeTab.profile => HomePlaceholderView(
-        icon: Icons.person_2_rounded,
-        title: l10n.homeNavProfile,
-      ),
-    };
   }
 }

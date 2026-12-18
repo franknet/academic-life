@@ -1799,4 +1799,152 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleErrorUnknown => 'An unexpected schedule error occurred.';
+
+  @override
+  String get dashboardTitle => 'Home';
+
+  @override
+  String dashboardGreetingNamed(String name) {
+    return 'Hello, $name! 👋';
+  }
+
+  @override
+  String get dashboardGreetingGeneric => 'Hello! 👋';
+
+  @override
+  String get dashboardGreetingEmptySubtitle =>
+      'Welcome to Academic Life. Start by setting up your term.';
+
+  @override
+  String get dashboardSemesterCaption => 'Current Term';
+
+  @override
+  String get dashboardRetryAction => 'Try again';
+
+  @override
+  String get dashboardWeightedAverageTitle => 'Weighted Overall Average';
+
+  @override
+  String get dashboardWeightedAverageSubtitle =>
+      'Cumulative Grade Point Average (GPA)';
+
+  @override
+  String get dashboardNoDataBadge => 'No data';
+
+  @override
+  String get dashboardNoConsolidatedData => 'No consolidated data';
+
+  @override
+  String get dashboardEmptyPerformanceSubtitle =>
+      'No grades recorded yet. Register your courses to track your weighted average and approvals.';
+
+  @override
+  String get dashboardImportPortalAction => 'Import from Portal';
+
+  @override
+  String get dashboardAddDisciplineAction => 'Register Discipline';
+
+  @override
+  String get dashboardInsightPrefix => 'Smart Guidance';
+
+  @override
+  String get dashboardActiveDisciplinesTitle => 'Active Disciplines';
+
+  @override
+  String get dashboardActiveDisciplinesEmptyValue => '0 Enrollments';
+
+  @override
+  String get dashboardActiveDisciplinesEmptySubtitle => 'None registered';
+
+  @override
+  String get dashboardViewDisciplinesAction => 'View disciplines';
+
+  @override
+  String get dashboardApprovalRateTitle => 'Approval Rate';
+
+  @override
+  String get dashboardApprovalRateEmptySubtitle => 'Awaiting data';
+
+  @override
+  String get dashboardGradeEvolutionTitle => 'Grade Evolution';
+
+  @override
+  String get dashboardGradeEvolutionSubtitle => 'Term assessment trajectory';
+
+  @override
+  String get dashboardGradeEvolutionEmptyTitle => 'Blank history';
+
+  @override
+  String get dashboardGradeEvolutionEmptySubtitle =>
+      'Your evolution chart will appear here after your first grades are recorded.';
+
+  @override
+  String get dashboardGradeEvolutionFullAnalysisAction => 'Full analysis';
+
+  @override
+  String get dashboardUpcomingEventsTitle => 'Upcoming Commitments';
+
+  @override
+  String get dashboardViewFullScheduleAction => 'View schedule';
+
+  @override
+  String dashboardViewFullScheduleWithCount(int count) {
+    return 'View full schedule ($count)';
+  }
+
+  @override
+  String get dashboardUpcomingEmptyTitle => 'No upcoming commitments';
+
+  @override
+  String get dashboardUpcomingEmptySubtitle =>
+      'Keep track of exams, project submissions, and extra classes in a single timeline.';
+
+  @override
+  String get dashboardAddEventAction => 'Add event';
+
+  @override
+  String get dashboardNextPaymentTitle => 'Next Tuition';
+
+  @override
+  String get dashboardFinanceSummaryTitle => 'Financial Summary';
+
+  @override
+  String get dashboardFinanceRegularBadge => 'Regular';
+
+  @override
+  String get dashboardCopyPixBoletoAction => 'Copy Pix / Boleto Code';
+
+  @override
+  String get dashboardPixBoletoCopiedFeedback =>
+      'Payment code copied to clipboard.';
+
+  @override
+  String get dashboardViewFinanceHistoryAction => 'Detailed financial history';
+
+  @override
+  String get dashboardFinanceEmptyTitle => 'No tuition registered';
+
+  @override
+  String get dashboardFinanceEmptySubtitle =>
+      'Monitor bills, term installments, and payment receipts without surprises.';
+
+  @override
+  String get dashboardRegisterPaymentAction => 'Register payment';
+
+  @override
+  String get dashboardFirstUseTipTitle => 'First-use tip';
+
+  @override
+  String get dashboardFirstUseTipSubtitle =>
+      'You can sync your academic portal automatically with your institutional credentials to import classes, schedules, and transcript.';
+
+  @override
+  String get dashboardErrorUnauthenticated =>
+      'Session expired. Please sign in again.';
+
+  @override
+  String get dashboardErrorLoadFailed => 'Could not load dashboard.';
+
+  @override
+  String get dashboardErrorUnknown => 'An unexpected dashboard error occurred.';
 }

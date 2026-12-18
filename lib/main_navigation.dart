@@ -5,6 +5,8 @@ import 'package:academic_life/features/auth/presentation/bloc/register/register_
 import 'package:academic_life/features/auth/presentation/pages/login_page.dart';
 import 'package:academic_life/features/auth/presentation/pages/recover_password_page.dart';
 import 'package:academic_life/features/auth/presentation/pages/register_page.dart';
+import 'package:academic_life/features/dashboard/presentation/bloc/dashboard/dashboard_bloc.dart';
+import 'package:academic_life/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:academic_life/features/disciplines/domain/entities/discipline_entity.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/discipline/discipline_bloc.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_bloc.dart';
@@ -41,6 +43,7 @@ class MainNavigation {
   static const String financePaymentDetail = '/finance/payment';
   static const String schedule = '/schedule';
   static const String scheduleEvent = '/schedule/event';
+  static const String dashboard = '/dashboard';
   static const String home = '/';
 }
 
@@ -68,6 +71,13 @@ GoRouter get mainRouter {
         builder: (context, state) => BlocProvider(
           create: (context) => di.get<RecoverPasswordBloc>(),
           child: const RecoverPasswordPage(),
+        ),
+      ),
+      GoRoute(
+        path: MainNavigation.dashboard,
+        builder: (context, state) => BlocProvider(
+          create: (context) => di.get<DashboardBloc>(),
+          child: const DashboardPage(),
         ),
       ),
       GoRoute(

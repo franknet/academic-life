@@ -1,5 +1,6 @@
 import 'package:academic_life/core/networking/http_client.dart';
 import 'package:academic_life/di/auth_di.dart';
+import 'package:academic_life/di/dashboard_di.dart';
 import 'package:academic_life/di/disciplines_di.dart';
 import 'package:academic_life/di/finance_di.dart';
 import 'package:academic_life/di/home_di.dart';
@@ -42,5 +43,8 @@ class DependenciesManager {
 
     // Schedule Feature
     ScheduleDI.register(_getIt);
+
+    // Dashboard Feature
+    DashboardDI.register(_getIt);
   }
 }

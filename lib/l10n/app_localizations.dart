@@ -3361,6 +3361,276 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ocorreu um erro inesperado na agenda.'**
   String get scheduleErrorUnknown;
+
+  /// Título principal da página inicial/dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Início'**
+  String get dashboardTitle;
+
+  /// Saudação personalizada com o nome do estudante
+  ///
+  /// In pt, this message translates to:
+  /// **'Olá, {name}! 👋'**
+  String dashboardGreetingNamed(String name);
+
+  /// Saudação padrão quando o nome do usuário não está disponível
+  ///
+  /// In pt, this message translates to:
+  /// **'Olá! 👋'**
+  String get dashboardGreetingGeneric;
+
+  /// Subtítulo exibido no dashboard quando não há dados cadastrados
+  ///
+  /// In pt, this message translates to:
+  /// **'Bem-vindo ao Academic Life. Comece configurando seu semestre letivo.'**
+  String get dashboardGreetingEmptySubtitle;
+
+  /// Legenda do seletor de semestre no cabeçalho do dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Semestre Corrente'**
+  String get dashboardSemesterCaption;
+
+  /// Botão para tentar carregar novamente o dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar novamente'**
+  String get dashboardRetryAction;
+
+  /// Título do card principal de média geral ponderada
+  ///
+  /// In pt, this message translates to:
+  /// **'Média Geral Ponderada'**
+  String get dashboardWeightedAverageTitle;
+
+  /// Subtítulo do card de média geral ponderada
+  ///
+  /// In pt, this message translates to:
+  /// **'Coeficiente Acumulado (CR)'**
+  String get dashboardWeightedAverageSubtitle;
+
+  /// Badge exibido quando ainda não existem dados acadêmicos
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem dados'**
+  String get dashboardNoDataBadge;
+
+  /// Rótulo exibido abaixo do indicador quando não há notas consolidadas
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem dados consolidados'**
+  String get dashboardNoConsolidatedData;
+
+  /// Descrição exibida no card de desempenho quando não há disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma nota registrada ainda. Cadastre suas disciplinas para acompanhar sua média ponderada e aprovação.'**
+  String get dashboardEmptyPerformanceSubtitle;
+
+  /// Botão para importar dados do portal acadêmico
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar do Portal'**
+  String get dashboardImportPortalAction;
+
+  /// Botão para ir ao cadastro de disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Disciplina'**
+  String get dashboardAddDisciplineAction;
+
+  /// Prefixo do banner de orientação do servidor no card de desempenho
+  ///
+  /// In pt, this message translates to:
+  /// **'Orientação Inteligente'**
+  String get dashboardInsightPrefix;
+
+  /// Título do card de disciplinas ativas
+  ///
+  /// In pt, this message translates to:
+  /// **'Disciplinas Ativas'**
+  String get dashboardActiveDisciplinesTitle;
+
+  /// Valor exibido quando não há disciplinas ativas
+  ///
+  /// In pt, this message translates to:
+  /// **'0 Matrículas'**
+  String get dashboardActiveDisciplinesEmptyValue;
+
+  /// Subtítulo quando não há disciplinas ativas
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma cadastrada'**
+  String get dashboardActiveDisciplinesEmptySubtitle;
+
+  /// Link para navegar à aba de disciplinas
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver disciplinas'**
+  String get dashboardViewDisciplinesAction;
+
+  /// Título do card de taxa de aprovação
+  ///
+  /// In pt, this message translates to:
+  /// **'Taxa de Aprovação'**
+  String get dashboardApprovalRateTitle;
+
+  /// Subtítulo do card de aprovação quando ainda não há notas
+  ///
+  /// In pt, this message translates to:
+  /// **'Aguardando dados'**
+  String get dashboardApprovalRateEmptySubtitle;
+
+  /// Título do card do gráfico de evolução de notas
+  ///
+  /// In pt, this message translates to:
+  /// **'Evolução de Notas'**
+  String get dashboardGradeEvolutionTitle;
+
+  /// Subtítulo padrão do gráfico de evolução de notas
+  ///
+  /// In pt, this message translates to:
+  /// **'Trajetória avaliativa do semestre'**
+  String get dashboardGradeEvolutionSubtitle;
+
+  /// Título do gráfico quando não há notas lançadas
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico em branco'**
+  String get dashboardGradeEvolutionEmptyTitle;
+
+  /// Subtítulo explicativo quando o gráfico de notas está vazio
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu gráfico de evolução aparecerá aqui após o lançamento das primeiras notas.'**
+  String get dashboardGradeEvolutionEmptySubtitle;
+
+  /// Ação de rodapé do card de evolução de notas
+  ///
+  /// In pt, this message translates to:
+  /// **'Análise completa'**
+  String get dashboardGradeEvolutionFullAnalysisAction;
+
+  /// Título da seção de próximos compromissos
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximos Compromissos'**
+  String get dashboardUpcomingEventsTitle;
+
+  /// Link para abrir a agenda quando não há contador
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver agenda'**
+  String get dashboardViewFullScheduleAction;
+
+  /// Link para abrir a agenda com total de compromissos
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver agenda completa ({count})'**
+  String dashboardViewFullScheduleWithCount(int count);
+
+  /// Título quando não há próximos compromissos
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum compromisso agendado'**
+  String get dashboardUpcomingEmptyTitle;
+
+  /// Subtítulo quando não há próximos compromissos
+  ///
+  /// In pt, this message translates to:
+  /// **'Mantenha o controle de provas, entregas de trabalhos e aulas extras em uma única linha do tempo.'**
+  String get dashboardUpcomingEmptySubtitle;
+
+  /// Botão para abrir a agenda e adicionar evento
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar evento'**
+  String get dashboardAddEventAction;
+
+  /// Título do card de próxima mensalidade
+  ///
+  /// In pt, this message translates to:
+  /// **'Próxima Mensalidade'**
+  String get dashboardNextPaymentTitle;
+
+  /// Título do card financeiro quando não há mensalidade
+  ///
+  /// In pt, this message translates to:
+  /// **'Resumo Financeiro'**
+  String get dashboardFinanceSummaryTitle;
+
+  /// Badge padrão quando não há pendências financeiras
+  ///
+  /// In pt, this message translates to:
+  /// **'Regular'**
+  String get dashboardFinanceRegularBadge;
+
+  /// Botão para copiar o código Pix ou linha digitável do boleto
+  ///
+  /// In pt, this message translates to:
+  /// **'Copiar Código Pix / Boleto'**
+  String get dashboardCopyPixBoletoAction;
+
+  /// Confirmação após copiar código Pix/Boleto
+  ///
+  /// In pt, this message translates to:
+  /// **'Código de pagamento copiado para a área de transferência.'**
+  String get dashboardPixBoletoCopiedFeedback;
+
+  /// Link para abrir a aba financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico financeiro detalhado'**
+  String get dashboardViewFinanceHistoryAction;
+
+  /// Título do card financeiro quando não há lançamentos
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma mensalidade cadastrada'**
+  String get dashboardFinanceEmptyTitle;
+
+  /// Subtítulo do card financeiro quando não há lançamentos
+  ///
+  /// In pt, this message translates to:
+  /// **'Monitore boletos, parcelas semestrais e comprovantes de pagamento sem surpresas.'**
+  String get dashboardFinanceEmptySubtitle;
+
+  /// Botão para navegar ao financeiro e registrar pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Registrar pagamento'**
+  String get dashboardRegisterPaymentAction;
+
+  /// Título da dica exibida quando o dashboard está sem dados
+  ///
+  /// In pt, this message translates to:
+  /// **'Dica de primeiro uso'**
+  String get dashboardFirstUseTipTitle;
+
+  /// Conteúdo da dica de primeiro uso do dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Você pode sincronizar seu portal acadêmico automaticamente com suas credenciais institucionais para importar turmas, horários e histórico.'**
+  String get dashboardFirstUseTipSubtitle;
+
+  /// Erro quando não há usuário autenticado no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Sessão expirada. Faça login novamente.'**
+  String get dashboardErrorUnauthenticated;
+
+  /// Erro ao carregar dados do dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar o painel inicial.'**
+  String get dashboardErrorLoadFailed;
+
+  /// Erro desconhecido no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Ocorreu um erro inesperado no painel inicial.'**
+  String get dashboardErrorUnknown;
 }
 
 class _AppLocalizationsDelegate
