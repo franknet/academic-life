@@ -792,4 +792,304 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileErrorUnknown => 'An unexpected profile error occurred.';
+
+  @override
+  String get financeTitle => 'Finance';
+
+  @override
+  String get financeMobileSubtitle => 'Track your payments and bills';
+
+  @override
+  String get financeTabletSubtitle =>
+      'Track payments, adjustments, and bill statuses.';
+
+  @override
+  String get financeImportAction => 'Import';
+
+  @override
+  String get financeNewAction => 'New';
+
+  @override
+  String get financeImportTooltip => 'Import payments';
+
+  @override
+  String get financeAddTooltip => 'Add payment';
+
+  @override
+  String get financeKpiTotalPaidTitle => 'Total Paid';
+
+  @override
+  String get financeKpiTotalOpenTitle => 'Open Balance';
+
+  @override
+  String get financeKpiNextDueTitle => 'Next Due Date';
+
+  @override
+  String get financeKpiBillsTitle => 'Bills';
+
+  @override
+  String get financeKpiEmptySubtitle => 'No records';
+
+  @override
+  String get financeKpiEmptyBillsSubtitle => 'No bills';
+
+  @override
+  String get financeKpiEmptyDueSubtitle => 'No due dates';
+
+  @override
+  String get financeSearchHint =>
+      'Search by installment, type, plan, or date...';
+
+  @override
+  String get financeFilterAll => 'All';
+
+  @override
+  String get financeFilterPaid => 'Paid';
+
+  @override
+  String get financeFilterOpen => 'Open';
+
+  @override
+  String get financeFilterCd => 'CD';
+
+  @override
+  String get financeFilterTx => 'TX';
+
+  @override
+  String get financeListTitle => 'Payments List';
+
+  @override
+  String get financeHistoryTitle => 'Payment History';
+
+  @override
+  String financeRecordsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get financeNoFilterResults =>
+      'No payments found for the selected filters.';
+
+  @override
+  String get financeColSeq => 'Seq';
+
+  @override
+  String get financeColInstallment => 'Inst';
+
+  @override
+  String get financeColType => 'Type';
+
+  @override
+  String get financeColPlan => 'Payment Plan';
+
+  @override
+  String get financeColDueDate => 'Due Date';
+
+  @override
+  String get financeColDocValue => 'Doc Value';
+
+  @override
+  String get financeColPaidDate => 'Paid Date';
+
+  @override
+  String get financeColPaidValue => 'Paid Value';
+
+  @override
+  String get financeColStatus => 'Status';
+
+  @override
+  String financeDuePrefix(String date) {
+    return 'Due: $date';
+  }
+
+  @override
+  String financeSeqPlanFormat(String seq, String plan) {
+    return 'Seq $seq • Plan $plan';
+  }
+
+  @override
+  String get financeDetailTitle => 'Payment Details';
+
+  @override
+  String get financeDetailDocValueLabel => 'Document Value';
+
+  @override
+  String financeDetailDueOn(String date) {
+    return 'Due on $date';
+  }
+
+  @override
+  String get financeDetailSectionTitle => 'Entry Details';
+
+  @override
+  String get financeDetailSectionSubtitle => 'Full installment record';
+
+  @override
+  String get financeDetailSeq => 'Sequence (SEQ)';
+
+  @override
+  String get financeDetailInstallment => 'Installment (PARC)';
+
+  @override
+  String get financeDetailType => 'Type';
+
+  @override
+  String get financeDetailPlan => 'Payment Plan';
+
+  @override
+  String get financeDetailDueDate => 'Due Date';
+
+  @override
+  String get financeDetailVariation => 'Change vs. previous';
+
+  @override
+  String get financeDetailPaidDate => 'Payment Date';
+
+  @override
+  String get financeDetailPaidValue => 'Paid Value';
+
+  @override
+  String get financeDetailRefund => 'Refund';
+
+  @override
+  String get financeDetailNotes => 'Notes (OBS)';
+
+  @override
+  String get financeDetailAdditionalFields => 'Additional Fields';
+
+  @override
+  String get financeEditAction => 'Edit';
+
+  @override
+  String get financeEmptyTitle => 'No payments registered';
+
+  @override
+  String get financeEmptyDescription =>
+      'Add your bills and fees manually or import them automatically from your university portal to track due dates and financial status.';
+
+  @override
+  String get financeEmptyImportCta => 'Import from Portal';
+
+  @override
+  String get financeEmptyAddCta => 'Add Payment';
+
+  @override
+  String get financeNewPaymentTitle => 'New Payment';
+
+  @override
+  String get financeNewPaymentSubtitle => 'Register a bill, tuition, or fee';
+
+  @override
+  String get financeEditPaymentTitle => 'Edit Payment';
+
+  @override
+  String get financeEditPaymentSubtitle =>
+      'Update details or delete this entry';
+
+  @override
+  String get financeFormMainDataSection => 'Main Details';
+
+  @override
+  String get financeFormTypeLabel => 'Type';
+
+  @override
+  String get financeFormTypeCd => 'CD — Tuition';
+
+  @override
+  String get financeFormTypeTx => 'TX — Fee';
+
+  @override
+  String get financeFormTypeOther => 'Other';
+
+  @override
+  String get financeFormStatusLabel => 'Status';
+
+  @override
+  String get financeFormStatusOpen => 'Open (*DEVE)';
+
+  @override
+  String get financeFormStatusPaid => 'Paid (OK)';
+
+  @override
+  String get financeFormDocValueLabel => 'Document value';
+
+  @override
+  String get financeFormDueDateLabel => 'Due date';
+
+  @override
+  String get financeFormPaidValueLabel => 'Paid value';
+
+  @override
+  String get financeFormPaidDateLabel => 'Payment date';
+
+  @override
+  String get financeFormOptionalTag => 'Optional';
+
+  @override
+  String get financeFormAdditionalSection => 'Additional Fields';
+
+  @override
+  String get financeFormAdditionalSubtitle =>
+      'Add extra details such as installment or plan';
+
+  @override
+  String get financeFormFieldNameHint => 'Field name';
+
+  @override
+  String get financeFormFieldValueHint => 'Value';
+
+  @override
+  String get financeFormAddFieldAction => 'Add field';
+
+  @override
+  String get financeFormRemoveFieldTooltip => 'Remove field';
+
+  @override
+  String get financeFormCancelAction => 'Cancel';
+
+  @override
+  String get financeFormSaveAction => 'Save';
+
+  @override
+  String get financeFormUpdateAction => 'Update';
+
+  @override
+  String get financeFormDeleteAction => 'Delete';
+
+  @override
+  String get financeFormDeleteConfirmAction => 'Confirm delete?';
+
+  @override
+  String get financeFeedbackAdded => 'Payment registered successfully!';
+
+  @override
+  String get financeFeedbackUpdated => 'Payment updated successfully!';
+
+  @override
+  String get financeFeedbackDeleted => 'Payment deleted successfully!';
+
+  @override
+  String get financeErrorUnauthenticated =>
+      'Session expired. Please sign in again.';
+
+  @override
+  String get financeErrorLoadFailed => 'Could not load financial data.';
+
+  @override
+  String get financeErrorSaveFailed => 'Could not save payment.';
+
+  @override
+  String get financeErrorUpdateFailed => 'Could not update payment.';
+
+  @override
+  String get financeErrorDeleteFailed => 'Could not delete payment.';
+
+  @override
+  String get financeErrorUnknown => 'An unexpected finance error occurred.';
 }

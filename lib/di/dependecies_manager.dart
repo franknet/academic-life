@@ -1,6 +1,7 @@
 import 'package:academic_life/core/networking/http_client.dart';
 import 'package:academic_life/di/auth_di.dart';
 import 'package:academic_life/di/disciplines_di.dart';
+import 'package:academic_life/di/finance_di.dart';
 import 'package:academic_life/di/home_di.dart';
 import 'package:academic_life/di/profile_di.dart';
 import 'package:academic_life/di/subscription_di.dart';
@@ -34,5 +35,8 @@ class DependenciesManager {
 
     // Disciplines Feature
     DisciplinesDI.register(_getIt);
+
+    // Finance Feature
+    FinanceDI.register(_getIt);
   }
 }

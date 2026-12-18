@@ -1507,6 +1507,564 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ocorreu um erro inesperado no perfil.'**
   String get profileErrorUnknown;
+
+  /// Título principal da tela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Financeiro'**
+  String get financeTitle;
+
+  /// Subtítulo da tela financeira no mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Acompanhe seus pagamentos e boletos'**
+  String get financeMobileSubtitle;
+
+  /// Subtítulo da tela financeira no tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Acompanhe pagamentos, reajustes e situação dos seus boletos.'**
+  String get financeTabletSubtitle;
+
+  /// Botão de importar pagamentos
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar'**
+  String get financeImportAction;
+
+  /// Botão de adicionar novo pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo'**
+  String get financeNewAction;
+
+  /// Tooltip do botão de importar pagamentos
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar pagamentos'**
+  String get financeImportTooltip;
+
+  /// Tooltip do botão de adicionar pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar pagamento'**
+  String get financeAddTooltip;
+
+  /// Título de fallback do KPI de total pago
+  ///
+  /// In pt, this message translates to:
+  /// **'Total Gasto'**
+  String get financeKpiTotalPaidTitle;
+
+  /// Título de fallback do KPI de total em aberto
+  ///
+  /// In pt, this message translates to:
+  /// **'Em Aberto'**
+  String get financeKpiTotalOpenTitle;
+
+  /// Título de fallback do KPI de próximo vencimento
+  ///
+  /// In pt, this message translates to:
+  /// **'Próx. Vencimento'**
+  String get financeKpiNextDueTitle;
+
+  /// Título de fallback do KPI de boletos
+  ///
+  /// In pt, this message translates to:
+  /// **'Boletos'**
+  String get financeKpiBillsTitle;
+
+  /// Subtítulo de fallback quando não há registros
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem registros'**
+  String get financeKpiEmptySubtitle;
+
+  /// Subtítulo de fallback quando não há boletos em aberto
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum boleto'**
+  String get financeKpiEmptyBillsSubtitle;
+
+  /// Subtítulo de fallback quando não há vencimentos
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum vencimento'**
+  String get financeKpiEmptyDueSubtitle;
+
+  /// Placeholder do campo de busca de pagamentos
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar por parcela, tipo, plano ou data...'**
+  String get financeSearchHint;
+
+  /// Filtro padrão de todos os pagamentos
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos'**
+  String get financeFilterAll;
+
+  /// Filtro de pagamentos quitados
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagos'**
+  String get financeFilterPaid;
+
+  /// Filtro de pagamentos em aberto
+  ///
+  /// In pt, this message translates to:
+  /// **'Em aberto'**
+  String get financeFilterOpen;
+
+  /// Filtro de mensalidades CD
+  ///
+  /// In pt, this message translates to:
+  /// **'CD'**
+  String get financeFilterCd;
+
+  /// Filtro de taxas TX
+  ///
+  /// In pt, this message translates to:
+  /// **'TX'**
+  String get financeFilterTx;
+
+  /// Título da lista de pagamentos no mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de Pagamentos'**
+  String get financeListTitle;
+
+  /// Título da tabela de pagamentos no tablet
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico de Pagamentos'**
+  String get financeHistoryTitle;
+
+  /// Contagem de registros exibida na tela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 registro} other{{count} registros}}'**
+  String financeRecordsCount(int count);
+
+  /// Mensagem quando a busca ou filtro não retorna pagamentos
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum pagamento encontrado para os filtros selecionados.'**
+  String get financeNoFilterResults;
+
+  /// Coluna Sequência na tabela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Seq'**
+  String get financeColSeq;
+
+  /// Coluna Parcela na tabela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Parc'**
+  String get financeColInstallment;
+
+  /// Coluna Tipo na tabela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo'**
+  String get financeColType;
+
+  /// Coluna Plano de Pagamento na tabela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano Pgto'**
+  String get financeColPlan;
+
+  /// Coluna Vencimento na tabela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Vencimento'**
+  String get financeColDueDate;
+
+  /// Coluna Valor do Documento na tabela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor Doc'**
+  String get financeColDocValue;
+
+  /// Coluna Data de Pagamento na tabela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Data Pgto'**
+  String get financeColPaidDate;
+
+  /// Coluna Valor Pago na tabela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor Pago'**
+  String get financeColPaidValue;
+
+  /// Coluna Situação na tabela financeira
+  ///
+  /// In pt, this message translates to:
+  /// **'Situação'**
+  String get financeColStatus;
+
+  /// Prefixo de vencimento no card mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Venc: {date}'**
+  String financeDuePrefix(String date);
+
+  /// Rodapé com sequência e plano no card mobile
+  ///
+  /// In pt, this message translates to:
+  /// **'Seq {seq} • Plano {plan}'**
+  String financeSeqPlanFormat(String seq, String plan);
+
+  /// Título da tela de detalhes do pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhe do Pagamento'**
+  String get financeDetailTitle;
+
+  /// Rótulo do valor do documento no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor do Documento'**
+  String get financeDetailDocValueLabel;
+
+  /// Texto de vencimento no detalhe do pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Vencimento em {date}'**
+  String financeDetailDueOn(String date);
+
+  /// Título da seção de detalhamento do pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados do Lançamento'**
+  String get financeDetailSectionTitle;
+
+  /// Subtítulo da seção de detalhamento do pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Registro completo da parcela'**
+  String get financeDetailSectionSubtitle;
+
+  /// Rótulo Sequência no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Sequência (SEQ)'**
+  String get financeDetailSeq;
+
+  /// Rótulo Parcela no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Parcela (PARC)'**
+  String get financeDetailInstallment;
+
+  /// Rótulo Tipo no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo'**
+  String get financeDetailType;
+
+  /// Rótulo Plano de Pagamento no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano de Pagamento'**
+  String get financeDetailPlan;
+
+  /// Rótulo Vencimento no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Vencimento'**
+  String get financeDetailDueDate;
+
+  /// Rótulo Variação vs anterior no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Variação vs. anterior'**
+  String get financeDetailVariation;
+
+  /// Rótulo Data de Pagamento no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de Pagamento'**
+  String get financeDetailPaidDate;
+
+  /// Rótulo Valor Pago no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor Pago'**
+  String get financeDetailPaidValue;
+
+  /// Rótulo Estorno no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Estorno'**
+  String get financeDetailRefund;
+
+  /// Rótulo Observação no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Observação (OBS)'**
+  String get financeDetailNotes;
+
+  /// Título de campos adicionais no detalhe
+  ///
+  /// In pt, this message translates to:
+  /// **'Campos Adicionais'**
+  String get financeDetailAdditionalFields;
+
+  /// Botão para abrir edição do pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar'**
+  String get financeEditAction;
+
+  /// Título do estado vazio do financeiro
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum pagamento registrado'**
+  String get financeEmptyTitle;
+
+  /// Descrição do estado vazio do financeiro
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicione seus boletos e taxas manualmente ou importe automaticamente do portal da sua universidade para acompanhar vencimentos e situação financeira.'**
+  String get financeEmptyDescription;
+
+  /// CTA para importar do portal no estado vazio
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar do Portal'**
+  String get financeEmptyImportCta;
+
+  /// CTA para adicionar pagamento no estado vazio
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar Pagamento'**
+  String get financeEmptyAddCta;
+
+  /// Título do formulário de novo pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Pagamento'**
+  String get financeNewPaymentTitle;
+
+  /// Subtítulo do formulário de novo pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Registre um boleto, mensalidade ou taxa'**
+  String get financeNewPaymentSubtitle;
+
+  /// Título do formulário de edição de pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Pagamento'**
+  String get financeEditPaymentTitle;
+
+  /// Subtítulo do formulário de edição de pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualize os dados ou exclua este lançamento'**
+  String get financeEditPaymentSubtitle;
+
+  /// Cabeçalho da seção de dados principais do formulário
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados Principais'**
+  String get financeFormMainDataSection;
+
+  /// Rótulo do campo Tipo no formulário
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo'**
+  String get financeFormTypeLabel;
+
+  /// Opção CD no campo Tipo
+  ///
+  /// In pt, this message translates to:
+  /// **'CD — Mensalidade'**
+  String get financeFormTypeCd;
+
+  /// Opção TX no campo Tipo
+  ///
+  /// In pt, this message translates to:
+  /// **'TX — Taxa'**
+  String get financeFormTypeTx;
+
+  /// Opção Outro no campo Tipo
+  ///
+  /// In pt, this message translates to:
+  /// **'Outro'**
+  String get financeFormTypeOther;
+
+  /// Rótulo do campo Situação no formulário
+  ///
+  /// In pt, this message translates to:
+  /// **'Situação'**
+  String get financeFormStatusLabel;
+
+  /// Opção Em aberto no campo Situação
+  ///
+  /// In pt, this message translates to:
+  /// **'Em aberto (*DEVE)'**
+  String get financeFormStatusOpen;
+
+  /// Opção Pago no campo Situação
+  ///
+  /// In pt, this message translates to:
+  /// **'Pago (OK)'**
+  String get financeFormStatusPaid;
+
+  /// Rótulo do campo Valor do documento
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor do documento'**
+  String get financeFormDocValueLabel;
+
+  /// Rótulo do campo Data de vencimento
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de vencimento'**
+  String get financeFormDueDateLabel;
+
+  /// Rótulo do campo Valor pago
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor pago'**
+  String get financeFormPaidValueLabel;
+
+  /// Rótulo do campo Data de pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de pagamento'**
+  String get financeFormPaidDateLabel;
+
+  /// Etiqueta de campo opcional
+  ///
+  /// In pt, this message translates to:
+  /// **'Opcional'**
+  String get financeFormOptionalTag;
+
+  /// Título da seção de campos adicionais
+  ///
+  /// In pt, this message translates to:
+  /// **'Campos Adicionais'**
+  String get financeFormAdditionalSection;
+
+  /// Subtítulo da seção de campos adicionais
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicione informações extras como parcela ou plano'**
+  String get financeFormAdditionalSubtitle;
+
+  /// Placeholder do nome do campo adicional
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do campo'**
+  String get financeFormFieldNameHint;
+
+  /// Placeholder do valor do campo adicional
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor'**
+  String get financeFormFieldValueHint;
+
+  /// Botão para adicionar novo campo adicional
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar campo'**
+  String get financeFormAddFieldAction;
+
+  /// Tooltip para remover campo adicional
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover campo'**
+  String get financeFormRemoveFieldTooltip;
+
+  /// Botão cancelar no formulário
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get financeFormCancelAction;
+
+  /// Botão salvar no formulário
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get financeFormSaveAction;
+
+  /// Botão atualizar na edição
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizar'**
+  String get financeFormUpdateAction;
+
+  /// Botão excluir na edição
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get financeFormDeleteAction;
+
+  /// Texto de confirmação antes de excluir o lançamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar exclusão?'**
+  String get financeFormDeleteConfirmAction;
+
+  /// Mensagem de sucesso ao criar pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento registrado com sucesso!'**
+  String get financeFeedbackAdded;
+
+  /// Mensagem de sucesso ao atualizar pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento atualizado com sucesso!'**
+  String get financeFeedbackUpdated;
+
+  /// Mensagem de sucesso ao excluir pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento excluído com sucesso!'**
+  String get financeFeedbackDeleted;
+
+  /// Erro quando não há usuário autenticado
+  ///
+  /// In pt, this message translates to:
+  /// **'Sessão expirada. Faça login novamente.'**
+  String get financeErrorUnauthenticated;
+
+  /// Erro ao carregar pagamentos
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar os dados financeiros.'**
+  String get financeErrorLoadFailed;
+
+  /// Erro ao salvar pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar o pagamento.'**
+  String get financeErrorSaveFailed;
+
+  /// Erro ao atualizar pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível atualizar o pagamento.'**
+  String get financeErrorUpdateFailed;
+
+  /// Erro ao excluir pagamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível excluir o pagamento.'**
+  String get financeErrorDeleteFailed;
+
+  /// Erro desconhecido no financeiro
+  ///
+  /// In pt, this message translates to:
+  /// **'Ocorreu um erro inesperado no financeiro.'**
+  String get financeErrorUnknown;
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,8 @@ import 'package:academic_life/core/extensions/widget_extensions.dart';
 import 'package:academic_life/di/dependecies_manager.dart';
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_bloc.dart';
 import 'package:academic_life/features/disciplines/presentation/pages/disciplines_page.dart';
+import 'package:academic_life/features/finance/presentation/bloc/finance/finance_bloc.dart';
+import 'package:academic_life/features/finance/presentation/pages/finance_page.dart';
 import 'package:academic_life/features/home/domain/entities/home_tab.dart';
 import 'package:academic_life/features/home/presentation/bloc/home/home_bloc.dart';
 import 'package:academic_life/features/home/presentation/bloc/home/home_event.dart';
@@ -38,7 +40,10 @@ class _HomePageState extends State<HomePage> {
         child: const DisciplinesPage(),
       ),
       const _HomeTabPlaceholder(tab: HomeTab.schedule),
-      const _HomeTabPlaceholder(tab: HomeTab.finance),
+      BlocProvider(
+        create: (_) => DependenciesManager.instance.get<FinanceBloc>(),
+        child: const FinancePage(),
+      ),
       BlocProvider(
         create: (_) => DependenciesManager.instance.get<ProfileBloc>(),
         child: const ProfilePage(),

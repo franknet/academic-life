@@ -1303,5 +1303,400 @@
   "profileErrorUnknown": "Ocorreu um erro inesperado no perfil.",
   "@profileErrorUnknown": {
     "description": "Erro desconhecido no perfil"
+  },
+  "financeTitle": "Financeiro",
+  "@financeTitle": {
+    "description": "Título principal da tela financeira"
+  },
+  "financeMobileSubtitle": "Acompanhe seus pagamentos e boletos",
+  "@financeMobileSubtitle": {
+    "description": "Subtítulo da tela financeira no mobile"
+  },
+  "financeTabletSubtitle": "Acompanhe pagamentos, reajustes e situação dos seus boletos.",
+  "@financeTabletSubtitle": {
+    "description": "Subtítulo da tela financeira no tablet"
+  },
+  "financeImportAction": "Importar",
+  "@financeImportAction": {
+    "description": "Botão de importar pagamentos"
+  },
+  "financeNewAction": "Novo",
+  "@financeNewAction": {
+    "description": "Botão de adicionar novo pagamento"
+  },
+  "financeImportTooltip": "Importar pagamentos",
+  "@financeImportTooltip": {
+    "description": "Tooltip do botão de importar pagamentos"
+  },
+  "financeAddTooltip": "Adicionar pagamento",
+  "@financeAddTooltip": {
+    "description": "Tooltip do botão de adicionar pagamento"
+  },
+  "financeKpiTotalPaidTitle": "Total Gasto",
+  "@financeKpiTotalPaidTitle": {
+    "description": "Título de fallback do KPI de total pago"
+  },
+  "financeKpiTotalOpenTitle": "Em Aberto",
+  "@financeKpiTotalOpenTitle": {
+    "description": "Título de fallback do KPI de total em aberto"
+  },
+  "financeKpiNextDueTitle": "Próx. Vencimento",
+  "@financeKpiNextDueTitle": {
+    "description": "Título de fallback do KPI de próximo vencimento"
+  },
+  "financeKpiBillsTitle": "Boletos",
+  "@financeKpiBillsTitle": {
+    "description": "Título de fallback do KPI de boletos"
+  },
+  "financeKpiEmptySubtitle": "Sem registros",
+  "@financeKpiEmptySubtitle": {
+    "description": "Subtítulo de fallback quando não há registros"
+  },
+  "financeKpiEmptyBillsSubtitle": "Nenhum boleto",
+  "@financeKpiEmptyBillsSubtitle": {
+    "description": "Subtítulo de fallback quando não há boletos em aberto"
+  },
+  "financeKpiEmptyDueSubtitle": "Nenhum vencimento",
+  "@financeKpiEmptyDueSubtitle": {
+    "description": "Subtítulo de fallback quando não há vencimentos"
+  },
+  "financeSearchHint": "Buscar por parcela, tipo, plano ou data...",
+  "@financeSearchHint": {
+    "description": "Placeholder do campo de busca de pagamentos"
+  },
+  "financeFilterAll": "Todos",
+  "@financeFilterAll": {
+    "description": "Filtro padrão de todos os pagamentos"
+  },
+  "financeFilterPaid": "Pagos",
+  "@financeFilterPaid": {
+    "description": "Filtro de pagamentos quitados"
+  },
+  "financeFilterOpen": "Em aberto",
+  "@financeFilterOpen": {
+    "description": "Filtro de pagamentos em aberto"
+  },
+  "financeFilterCd": "CD",
+  "@financeFilterCd": {
+    "description": "Filtro de mensalidades CD"
+  },
+  "financeFilterTx": "TX",
+  "@financeFilterTx": {
+    "description": "Filtro de taxas TX"
+  },
+  "financeListTitle": "Lista de Pagamentos",
+  "@financeListTitle": {
+    "description": "Título da lista de pagamentos no mobile"
+  },
+  "financeHistoryTitle": "Histórico de Pagamentos",
+  "@financeHistoryTitle": {
+    "description": "Título da tabela de pagamentos no tablet"
+  },
+  "financeRecordsCount": "{count, plural, =1{1 registro} other{{count} registros}}",
+  "@financeRecordsCount": {
+    "description": "Contagem de registros exibida na tela financeira",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeNoFilterResults": "Nenhum pagamento encontrado para os filtros selecionados.",
+  "@financeNoFilterResults": {
+    "description": "Mensagem quando a busca ou filtro não retorna pagamentos"
+  },
+  "financeColSeq": "Seq",
+  "@financeColSeq": {
+    "description": "Coluna Sequência na tabela financeira"
+  },
+  "financeColInstallment": "Parc",
+  "@financeColInstallment": {
+    "description": "Coluna Parcela na tabela financeira"
+  },
+  "financeColType": "Tipo",
+  "@financeColType": {
+    "description": "Coluna Tipo na tabela financeira"
+  },
+  "financeColPlan": "Plano Pgto",
+  "@financeColPlan": {
+    "description": "Coluna Plano de Pagamento na tabela financeira"
+  },
+  "financeColDueDate": "Vencimento",
+  "@financeColDueDate": {
+    "description": "Coluna Vencimento na tabela financeira"
+  },
+  "financeColDocValue": "Valor Doc",
+  "@financeColDocValue": {
+    "description": "Coluna Valor do Documento na tabela financeira"
+  },
+  "financeColPaidDate": "Data Pgto",
+  "@financeColPaidDate": {
+    "description": "Coluna Data de Pagamento na tabela financeira"
+  },
+  "financeColPaidValue": "Valor Pago",
+  "@financeColPaidValue": {
+    "description": "Coluna Valor Pago na tabela financeira"
+  },
+  "financeColStatus": "Situação",
+  "@financeColStatus": {
+    "description": "Coluna Situação na tabela financeira"
+  },
+  "financeDuePrefix": "Venc: {date}",
+  "@financeDuePrefix": {
+    "description": "Prefixo de vencimento no card mobile",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "financeSeqPlanFormat": "Seq {seq} • Plano {plan}",
+  "@financeSeqPlanFormat": {
+    "description": "Rodapé com sequência e plano no card mobile",
+    "placeholders": {
+      "seq": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "financeDetailTitle": "Detalhe do Pagamento",
+  "@financeDetailTitle": {
+    "description": "Título da tela de detalhes do pagamento"
+  },
+  "financeDetailDocValueLabel": "Valor do Documento",
+  "@financeDetailDocValueLabel": {
+    "description": "Rótulo do valor do documento no detalhe"
+  },
+  "financeDetailDueOn": "Vencimento em {date}",
+  "@financeDetailDueOn": {
+    "description": "Texto de vencimento no detalhe do pagamento",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "financeDetailSectionTitle": "Dados do Lançamento",
+  "@financeDetailSectionTitle": {
+    "description": "Título da seção de detalhamento do pagamento"
+  },
+  "financeDetailSectionSubtitle": "Registro completo da parcela",
+  "@financeDetailSectionSubtitle": {
+    "description": "Subtítulo da seção de detalhamento do pagamento"
+  },
+  "financeDetailSeq": "Sequência (SEQ)",
+  "@financeDetailSeq": {
+    "description": "Rótulo Sequência no detalhe"
+  },
+  "financeDetailInstallment": "Parcela (PARC)",
+  "@financeDetailInstallment": {
+    "description": "Rótulo Parcela no detalhe"
+  },
+  "financeDetailType": "Tipo",
+  "@financeDetailType": {
+    "description": "Rótulo Tipo no detalhe"
+  },
+  "financeDetailPlan": "Plano de Pagamento",
+  "@financeDetailPlan": {
+    "description": "Rótulo Plano de Pagamento no detalhe"
+  },
+  "financeDetailDueDate": "Vencimento",
+  "@financeDetailDueDate": {
+    "description": "Rótulo Vencimento no detalhe"
+  },
+  "financeDetailVariation": "Variação vs. anterior",
+  "@financeDetailVariation": {
+    "description": "Rótulo Variação vs anterior no detalhe"
+  },
+  "financeDetailPaidDate": "Data de Pagamento",
+  "@financeDetailPaidDate": {
+    "description": "Rótulo Data de Pagamento no detalhe"
+  },
+  "financeDetailPaidValue": "Valor Pago",
+  "@financeDetailPaidValue": {
+    "description": "Rótulo Valor Pago no detalhe"
+  },
+  "financeDetailRefund": "Estorno",
+  "@financeDetailRefund": {
+    "description": "Rótulo Estorno no detalhe"
+  },
+  "financeDetailNotes": "Observação (OBS)",
+  "@financeDetailNotes": {
+    "description": "Rótulo Observação no detalhe"
+  },
+  "financeDetailAdditionalFields": "Campos Adicionais",
+  "@financeDetailAdditionalFields": {
+    "description": "Título de campos adicionais no detalhe"
+  },
+  "financeEditAction": "Editar",
+  "@financeEditAction": {
+    "description": "Botão para abrir edição do pagamento"
+  },
+  "financeEmptyTitle": "Nenhum pagamento registrado",
+  "@financeEmptyTitle": {
+    "description": "Título do estado vazio do financeiro"
+  },
+  "financeEmptyDescription": "Adicione seus boletos e taxas manualmente ou importe automaticamente do portal da sua universidade para acompanhar vencimentos e situação financeira.",
+  "@financeEmptyDescription": {
+    "description": "Descrição do estado vazio do financeiro"
+  },
+  "financeEmptyImportCta": "Importar do Portal",
+  "@financeEmptyImportCta": {
+    "description": "CTA para importar do portal no estado vazio"
+  },
+  "financeEmptyAddCta": "Adicionar Pagamento",
+  "@financeEmptyAddCta": {
+    "description": "CTA para adicionar pagamento no estado vazio"
+  },
+  "financeNewPaymentTitle": "Novo Pagamento",
+  "@financeNewPaymentTitle": {
+    "description": "Título do formulário de novo pagamento"
+  },
+  "financeNewPaymentSubtitle": "Registre um boleto, mensalidade ou taxa",
+  "@financeNewPaymentSubtitle": {
+    "description": "Subtítulo do formulário de novo pagamento"
+  },
+  "financeEditPaymentTitle": "Editar Pagamento",
+  "@financeEditPaymentTitle": {
+    "description": "Título do formulário de edição de pagamento"
+  },
+  "financeEditPaymentSubtitle": "Atualize os dados ou exclua este lançamento",
+  "@financeEditPaymentSubtitle": {
+    "description": "Subtítulo do formulário de edição de pagamento"
+  },
+  "financeFormMainDataSection": "Dados Principais",
+  "@financeFormMainDataSection": {
+    "description": "Cabeçalho da seção de dados principais do formulário"
+  },
+  "financeFormTypeLabel": "Tipo",
+  "@financeFormTypeLabel": {
+    "description": "Rótulo do campo Tipo no formulário"
+  },
+  "financeFormTypeCd": "CD — Mensalidade",
+  "@financeFormTypeCd": {
+    "description": "Opção CD no campo Tipo"
+  },
+  "financeFormTypeTx": "TX — Taxa",
+  "@financeFormTypeTx": {
+    "description": "Opção TX no campo Tipo"
+  },
+  "financeFormTypeOther": "Outro",
+  "@financeFormTypeOther": {
+    "description": "Opção Outro no campo Tipo"
+  },
+  "financeFormStatusLabel": "Situação",
+  "@financeFormStatusLabel": {
+    "description": "Rótulo do campo Situação no formulário"
+  },
+  "financeFormStatusOpen": "Em aberto (*DEVE)",
+  "@financeFormStatusOpen": {
+    "description": "Opção Em aberto no campo Situação"
+  },
+  "financeFormStatusPaid": "Pago (OK)",
+  "@financeFormStatusPaid": {
+    "description": "Opção Pago no campo Situação"
+  },
+  "financeFormDocValueLabel": "Valor do documento",
+  "@financeFormDocValueLabel": {
+    "description": "Rótulo do campo Valor do documento"
+  },
+  "financeFormDueDateLabel": "Data de vencimento",
+  "@financeFormDueDateLabel": {
+    "description": "Rótulo do campo Data de vencimento"
+  },
+  "financeFormPaidValueLabel": "Valor pago",
+  "@financeFormPaidValueLabel": {
+    "description": "Rótulo do campo Valor pago"
+  },
+  "financeFormPaidDateLabel": "Data de pagamento",
+  "@financeFormPaidDateLabel": {
+    "description": "Rótulo do campo Data de pagamento"
+  },
+  "financeFormOptionalTag": "Opcional",
+  "@financeFormOptionalTag": {
+    "description": "Etiqueta de campo opcional"
+  },
+  "financeFormAdditionalSection": "Campos Adicionais",
+  "@financeFormAdditionalSection": {
+    "description": "Título da seção de campos adicionais"
+  },
+  "financeFormAdditionalSubtitle": "Adicione informações extras como parcela ou plano",
+  "@financeFormAdditionalSubtitle": {
+    "description": "Subtítulo da seção de campos adicionais"
+  },
+  "financeFormFieldNameHint": "Nome do campo",
+  "@financeFormFieldNameHint": {
+    "description": "Placeholder do nome do campo adicional"
+  },
+  "financeFormFieldValueHint": "Valor",
+  "@financeFormFieldValueHint": {
+    "description": "Placeholder do valor do campo adicional"
+  },
+  "financeFormAddFieldAction": "Adicionar campo",
+  "@financeFormAddFieldAction": {
+    "description": "Botão para adicionar novo campo adicional"
+  },
+  "financeFormRemoveFieldTooltip": "Remover campo",
+  "@financeFormRemoveFieldTooltip": {
+    "description": "Tooltip para remover campo adicional"
+  },
+  "financeFormCancelAction": "Cancelar",
+  "@financeFormCancelAction": {
+    "description": "Botão cancelar no formulário"
+  },
+  "financeFormSaveAction": "Salvar",
+  "@financeFormSaveAction": {
+    "description": "Botão salvar no formulário"
+  },
+  "financeFormUpdateAction": "Atualizar",
+  "@financeFormUpdateAction": {
+    "description": "Botão atualizar na edição"
+  },
+  "financeFormDeleteAction": "Excluir",
+  "@financeFormDeleteAction": {
+    "description": "Botão excluir na edição"
+  },
+  "financeFormDeleteConfirmAction": "Confirmar exclusão?",
+  "@financeFormDeleteConfirmAction": {
+    "description": "Texto de confirmação antes de excluir o lançamento"
+  },
+  "financeFeedbackAdded": "Pagamento registrado com sucesso!",
+  "@financeFeedbackAdded": {
+    "description": "Mensagem de sucesso ao criar pagamento"
+  },
+  "financeFeedbackUpdated": "Pagamento atualizado com sucesso!",
+  "@financeFeedbackUpdated": {
+    "description": "Mensagem de sucesso ao atualizar pagamento"
+  },
+  "financeFeedbackDeleted": "Pagamento excluído com sucesso!",
+  "@financeFeedbackDeleted": {
+    "description": "Mensagem de sucesso ao excluir pagamento"
+  },
+  "financeErrorUnauthenticated": "Sessão expirada. Faça login novamente.",
+  "@financeErrorUnauthenticated": {
+    "description": "Erro quando não há usuário autenticado"
+  },
+  "financeErrorLoadFailed": "Não foi possível carregar os dados financeiros.",
+  "@financeErrorLoadFailed": {
+    "description": "Erro ao carregar pagamentos"
+  },
+  "financeErrorSaveFailed": "Não foi possível salvar o pagamento.",
+  "@financeErrorSaveFailed": {
+    "description": "Erro ao salvar pagamento"
+  },
+  "financeErrorUpdateFailed": "Não foi possível atualizar o pagamento.",
+  "@financeErrorUpdateFailed": {
+    "description": "Erro ao atualizar pagamento"
+  },
+  "financeErrorDeleteFailed": "Não foi possível excluir o pagamento.",
+  "@financeErrorDeleteFailed": {
+    "description": "Erro ao excluir pagamento"
+  },
+  "financeErrorUnknown": "Ocorreu um erro inesperado no financeiro.",
+  "@financeErrorUnknown": {
+    "description": "Erro desconhecido no financeiro"
   }
 }

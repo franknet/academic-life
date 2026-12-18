@@ -10,6 +10,8 @@ import 'package:academic_life/features/disciplines/presentation/bloc/discipline/
 import 'package:academic_life/features/disciplines/presentation/bloc/disciplines/disciplines_bloc.dart';
 import 'package:academic_life/features/disciplines/presentation/pages/discipline_page.dart';
 import 'package:academic_life/features/disciplines/presentation/pages/disciplines_page.dart';
+import 'package:academic_life/features/finance/presentation/bloc/finance/finance_bloc.dart';
+import 'package:academic_life/features/finance/presentation/pages/finance_page.dart';
 import 'package:academic_life/features/home/presentation/bloc/home/home_bloc.dart';
 import 'package:academic_life/features/home/presentation/pages/home_page.dart';
 import 'package:academic_life/features/profile/presentation/bloc/profile/profile_bloc.dart';
@@ -27,6 +29,7 @@ class MainNavigation {
   static const String disciplinesDiscipline = '/disciplines/discipline';
   static const String subscription = '/subscription';
   static const String profile = '/profile';
+  static const String finance = '/finance';
   static const String home = '/';
 }
 
@@ -93,6 +96,13 @@ GoRouter get mainRouter {
         builder: (context, state) => BlocProvider(
           create: (context) => di.get<ProfileBloc>(),
           child: const ProfilePage(),
+        ),
+      ),
+      GoRoute(
+        path: MainNavigation.finance,
+        builder: (context, state) => BlocProvider(
+          create: (context) => di.get<FinanceBloc>(),
+          child: const FinancePage(),
         ),
       ),
     ],
